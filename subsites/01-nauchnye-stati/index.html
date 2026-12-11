@@ -215,9 +215,22 @@ button{font-family:var(--font-body);}
   .card:hover{transform:none;}
   .modal-panel{transform:none;}
 }
+/* ——— 返回主站 · 常驻显眼通道 ——— */
+.back-bar{position:fixed;top:0;left:0;right:0;z-index:60;height:52px;display:flex;align-items:center;justify-content:center;gap:12px;background:var(--cobalt);color:var(--paper);border-bottom:3px solid var(--ink);font-family:var(--font-display);font-size:15px;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:background var(--motion) ease,color var(--motion) ease;}
+.back-bar:hover,.back-bar:focus-visible{background:var(--tomato);color:var(--ink);}
+.back-arrow{font-size:21px;line-height:1;transition:transform var(--motion) ease;}
+.back-bar:hover .back-arrow,.back-bar:focus-visible .back-arrow{transform:translateX(-6px);}
+body{padding-top:52px;}
+.site-head{top:52px;}
+@media (max-width:640px){.back-bar{height:46px;font-size:12px;letter-spacing:0.08em;}body{padding-top:46px;}.site-head{top:46px;}}
 </style>
 </head>
 <body>
+
+<a class="back-bar" href="https://eziocy.github.io/zozh-openfolio-site/">
+  <span class="back-arrow" aria-hidden="true">←</span>
+  <span class="tr"><span class="t-ru">Вернуться в главный зал</span><span class="t-zh">返回图书馆门厅</span></span>
+</a>
 
 <a class="sr-only" href="#catalog">Перейти к каталогу / 跳到目录</a>
 
