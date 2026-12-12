@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ЗОЖ — Программная библиотека / ЗОЖ 节目馆</title>
+<meta name="description" content="Программная библиотека ЗОЖ: шесть программ — шесть ритмов на каждый день. ЗОЖ 节目馆：六大节目，六个日常节律——晨间、呼吸、运动、睡眠、饮食、家庭。" />
+<style>
+/* ============================================================
+   ЗОЖ · Программная библиотека — Riso 母版 × 节目轴分馆（06）
+   几何 riso 封面体系（继承主站「平台节目」图）· 米/墨/红/蓝/桃
+   单文件 · 零外部依赖 · 俄中双语
+   ============================================================ */
+:root{
+  --cream:#FFF2D6;
+  --paper:#FFF8E8;
+  --ink:#111111;
+  --tomato:#FF452B;
+  --cobalt:#155BFF;
+  --peach:#FFB199;
+  --ink-soft:rgba(17,17,17,.78);
+  --ink-line:rgba(17,17,17,.22);
+  --radius:2px;
+  --radius-pill:9999px;
+  --fs-base:16.5px;
+  --dur:180ms;
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --bar-h:56px;
+  --shadow-sticker:6px 6px 0 rgba(17,17,17,.16);
+  --shadow-paper:0 1px #111111e6, 0 18px 34px -18px #1111118c;
+  --font-head:Oswald,"Arial Narrow","Noto Sans SC",sans-serif;
+  --font-body:"Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
+}
+@media (max-width:640px){ :root{ --bar-h:50px; --fs-base:16px; } }
+
+*,*::before,*::after{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; scroll-padding-top:132px; }
+body{
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:var(--fs-base);
+  line-height:1.72;
+  padding-top:var(--bar-h);
+  overflow-x:hidden;
+}
+img,svg{ display:block; max-width:100%; }
+a{ color:var(--ink); }
+button{ font:inherit; color:inherit; cursor:pointer; background:none; border:none; }
+ul,ol{ list-style:none; }
+.sr-only{
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap;
+}
+:focus-visible{ outline:3px solid var(--cobalt); outline-offset:3px; border-radius:var(--radius); }
+
+/* 复印机噪点（全局一层，静态） */
+.grain{
+  position:fixed; inset:0; z-index:70; pointer-events:none;
+  opacity:.06; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 0. 返回通道（固定基因） ---------- */
+.back-bar{
+  position:fixed; top:0; left:0; right:0; z-index:90;
+  height:var(--bar-h); display:flex; align-items:center; gap:10px;
+  padding:0 20px;
+  background:var(--ink); color:var(--cream);
+  font-family:var(--font-body); font-size:17px; font-weight:700;
+  text-decoration:none;
+  border-bottom:2px solid var(--ink);
+  transition:background var(--dur) var(--ease);
+}
+.back-bar:hover,.back-bar:focus-visible{ background:var(--cobalt); }
+
+/* ---------- 1. 顶部导航 ---------- */
+.site-head{
+  position:sticky; top:var(--bar-h); z-index:80;
+  background:var(--paper); border-bottom:2px solid var(--ink);
+}
+.head-inner{
+  max-width:1180px; margin:0 auto; padding:12px 22px;
+  display:flex; align-items:center; gap:18px;
+}
+.logo{
+  font-family:var(--font-head); font-size:1.35rem; font-weight:700;
+  letter-spacing:.02em; text-decoration:none; white-space:nowrap;
+  text-shadow:2px 2px 0 var(--tomato);
+}
+.nav{ margin-left:auto; display:flex; align-items:center; gap:20px; }
+.nav > a{
+  position:relative; text-decoration:none;
+  font-family:var(--font-body); font-size:1.02rem; font-weight:700;
+  padding:8px 2px; min-height:44px; display:flex; align-items:center;
+}
+.nav > a::after{
+  content:""; position:absolute; left:0; bottom:2px;
+  width:100%; height:3px; background:var(--cobalt);
+  transform:scaleX(0); transform-origin:left;
+}
+.nav > a:hover::after,.nav > a:focus-visible::after{ transform:scaleX(1); }
+.lang-switch{ display:flex; gap:6px; margin-left:6px; }
+.lang-btn{
+  min-width:52px; min-height:44px; padding:4px 12px;
+  font-family:var(--font-body); font-size:.95rem; font-weight:700;
+  border:2px solid var(--ink); border-radius:var(--radius); background:var(--paper);
+  transition:background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.lang-btn:hover{ background:var(--peach); }
+.lang-btn[aria-pressed="true"]{ background:var(--ink); color:var(--cream); }
+.menu-btn{
+  display:none; margin-left:auto;
+  width:52px; height:52px; border:2px solid var(--ink); border-radius:var(--radius); background:var(--paper);
+  font-size:1.5rem; line-height:1;
+}
+
+/* ---------- 2. 主视觉（套印大字 + 手撕丝带） ---------- */
+.hero{ padding:26px 18px 10px; }
+.hero-paper{
+  position:relative; max-width:1180px; margin:0 auto;
+  padding:clamp(28px,6vw,64px) clamp(20px,5vw,56px) clamp(22px,4vw,44px);
+  background:var(--cream);
+  border:2px solid var(--ink);
+  box-shadow:var(--shadow-sticker);
+  overflow:hidden;
+}
+.hero-field{
+  position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background-image:radial-gradient(rgba(17,17,17,.10) 1px, transparent 1.4px);
+  background-size:7px 7px;
+}
+.hero-title{
+  position:relative;
+  font-family:var(--font-head); font-weight:700;
+  font-size:clamp(3rem,11vw,7.5rem); line-height:.98;
+  letter-spacing:.01em; text-transform:uppercase;
+}
+/* 套印错位（misregistration）：红 + 蓝双色微错位 */
+.misreg{
+  color:var(--ink);
+  text-shadow:.045em .035em 0 var(--tomato), -.035em -.028em 0 var(--cobalt);
+}
+.ribbon-holder{ position:relative; margin:18px 0 6px; }
+.ribbon-svg{ width:100%; height:clamp(72px,11vw,120px); overflow:visible; }
+.ribbon-text{
+  font-family:var(--font-head); font-weight:700; fill:var(--cream);
+  letter-spacing:.14em; text-transform:uppercase;
+}
+.ribbon-text.main{ font-size:34px; }
+.ribbon-text.sub{ font-size:22px; letter-spacing:.3em; }
+.hero-copy{
+  position:relative; margin-top:14px;
+  font-family:var(--font-head); font-size:clamp(1.15rem,2.6vw,1.7rem);
+  font-weight:700; letter-spacing:.02em;
+}
+.hero-scroll{
+  position:relative; margin-top:6px;
+  font-size:.82rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--ink-soft);
+}
+/* 印刷标记：套准十字 / 色条 */
+.reg-cross{ position:absolute; top:18px; right:18px; opacity:.85; }
+.color-bar{
+  position:absolute; right:18px; bottom:16px;
+  display:flex; align-items:center; gap:6px;
+}
+.cb-chip{ width:22px; height:14px; border:2px solid var(--ink); }
+.cb-text{ font-size:.62rem; font-weight:700; letter-spacing:.18em; color:var(--ink-soft); }
+
+/* ---------- 3. 版块通用 ---------- */
+.section{ padding:56px 18px; }
+.section-inner{ max-width:1180px; margin:0 auto; }
+.section-head{ display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:26px; }
+.kicker{
+  font-size:.72rem; font-weight:800; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--cobalt);
+}
+.section-head h2{
+  margin-top:8px;
+  font-family:var(--font-head); font-weight:700; text-transform:uppercase;
+  font-size:clamp(1.9rem,5vw,3.2rem); line-height:1.02;
+}
+.section-note{ max-width:360px; font-size:.86rem; line-height:1.65; color:var(--ink-soft); }
+.chip-demo{
+  display:inline-block; margin-left:8px; padding:2px 10px;
+  border:2px solid var(--ink); border-radius:var(--radius-pill);
+  font-size:.68rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase;
+  background:var(--peach);
+}
+
+/* ---------- 4. 节目封面墙 ---------- */
+.filter-row{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:0 0 18px; }
+.filter-label{
+  font-size:.72rem; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-soft);
+}
+.chip{
+  display:inline-flex; align-items:center; gap:8px; min-height:40px;
+  padding:6px 14px; border:2px solid var(--ink); border-radius:var(--radius-pill);
+  background:var(--paper); font-size:.85rem; font-weight:700;
+  transition:background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.chip:hover{ background:var(--peach); }
+.chip[hidden]{ display:none; }
+.chip-clear{ background:var(--tomato); color:var(--cream); }
+.count-line{ font-size:.86rem; font-weight:700; color:var(--ink-soft); margin:0 0 18px; }
+
+.cover-wall{
+  display:grid; grid-template-columns:repeat(2,1fr);
+  grid-auto-rows:150px; gap:12px; grid-auto-flow:dense;
+}
+@media (min-width:760px){
+  .cover-wall{ grid-template-columns:repeat(4,1fr); grid-auto-rows:172px; }
+}
+.cover-card{
+  position:relative; display:block; width:100%; height:100%;
+  border:2px solid var(--ink); border-radius:var(--radius);
+  overflow:hidden; text-align:left; padding:0;
+  transition:transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.cover-card:hover,.cover-card:focus-visible{ transform:translate(-2px,-3px) rotate(-.6deg); box-shadow:var(--shadow-sticker); }
+.span2{ grid-column:span 2; }
+.span22{ grid-column:span 2; grid-row:span 2; }
+.cover-svg{ position:absolute; inset:0; width:100%; height:100%; }
+.cover-cap{
+  position:absolute; left:10px; bottom:10px; max-width:calc(100% - 20px);
+  background:var(--cream); border:2px solid var(--ink);
+  padding:3px 10px;
+  font-family:var(--font-head); font-size:.82rem; font-weight:700;
+  letter-spacing:.06em; text-transform:uppercase; line-height:1.5;
+}
+.cover-cap .zh{ display:block; font-family:var(--font-body); font-size:.72rem; letter-spacing:.08em; }
+.wall-empty{ padding:26px 4px; font-weight:700; color:var(--ink-soft); }
+.btn-reset{
+  margin-left:10px; min-height:40px; padding:6px 16px;
+  border:2px solid var(--ink); border-radius:var(--radius-pill); background:var(--ink); color:var(--cream);
+  font-size:.82rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+  transition:background var(--dur) var(--ease);
+}
+.btn-reset:hover{ background:var(--cobalt); }
+
+/* ---------- 5. 矩阵（5 生命阶段 × 7 健康要素） ---------- */
+.matrix-wrap{ overflow-x:auto; border:2px solid var(--ink); background:var(--paper); }
+.matrix{ display:grid; grid-template-columns:180px repeat(7,minmax(88px,1fr)); min-width:720px; }
+.mx-cell{
+  min-height:52px; display:flex; align-items:center; justify-content:center;
+  border-right:1px solid var(--ink-line); border-bottom:1px solid var(--ink-line);
+}
+.mx-corner{ background:var(--ink); }
+.mx-colhead,.mx-rowhead{
+  font-family:var(--font-head); font-weight:700; letter-spacing:.05em; text-transform:uppercase;
+  font-size:.78rem; padding:8px 10px; background:var(--cream);
+  transition:background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.mx-colhead:hover,.mx-rowhead:hover{ background:var(--peach); }
+.mx-colhead[aria-pressed="true"],.mx-rowhead[aria-pressed="true"]{ background:var(--cobalt); color:var(--cream); }
+.mx-dot{
+  width:14px; height:14px; border-radius:50%; background:var(--tomato); border:2px solid var(--ink);
+}
+.mx-dot.d2{ background:var(--cobalt); }
+.mx-dot.d3{ background:var(--peach); }
+.mx-cellsel{ background:var(--tomato); }
+.mx-cellsel .mx-dot{ background:var(--cream); }
+
+/* ---------- 6. 一周节律（示例） ---------- */
+.week-strip{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; }
+.day-card{
+  border:2px solid var(--ink); border-radius:var(--radius); background:var(--paper);
+  padding:14px; box-shadow:var(--shadow-sticker);
+}
+.day-name{
+  font-family:var(--font-head); font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  font-size:.85rem; color:var(--cobalt);
+}
+.day-card p{ margin-top:8px; font-size:.9rem; line-height:1.6; }
+
+/* ---------- 7. FAQ ---------- */
+.faq-list{ display:grid; gap:12px; }
+.faq-item{
+  border:2px solid var(--ink); border-radius:var(--radius); background:var(--paper);
+}
+.faq-item summary{
+  cursor:pointer; list-style:none; display:flex; align-items:center; gap:12px;
+  min-height:52px; padding:12px 16px;
+  font-family:var(--font-head); font-weight:700; font-size:1.05rem; letter-spacing:.02em;
+}
+.faq-item summary::-webkit-details-marker{ display:none; }
+.faq-item summary::after{ content:"+"; margin-left:auto; font-size:1.3rem; color:var(--tomato); }
+.faq-item[open] summary::after{ content:"–"; }
+.faq-item .faq-body{ padding:0 16px 14px; font-size:.94rem; line-height:1.75; color:var(--ink-soft); }
+
+/* ---------- 8. 页脚 ---------- */
+.site-foot{
+  border-top:2px solid var(--ink); background:var(--ink); color:var(--cream);
+  padding:44px 22px 38px;
+}
+.foot-inner{ max-width:1180px; margin:0 auto; display:grid; gap:12px; }
+.foot-brand{ font-family:var(--font-head); font-size:1.6rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+.foot-slogan{ font-family:var(--font-head); font-size:1.05rem; letter-spacing:.18em; text-transform:uppercase; color:var(--peach); }
+.foot-back{ color:var(--cream); font-weight:700; text-decoration:underline; text-underline-offset:4px; }
+.foot-links{ display:flex; flex-wrap:wrap; gap:16px; margin-top:6px; }
+.foot-links a{ color:var(--cream); font-size:.88rem; font-weight:700; text-decoration:none; border-bottom:2px solid var(--tomato); padding-bottom:2px; }
+.foot-note{ font-size:.8rem; line-height:1.7; color:rgba(255,242,214,.72); max-width:720px; }
+
+/* ---------- 9. 弹层 ---------- */
+.modal{ position:fixed; inset:0; z-index:100; display:flex; align-items:center; justify-content:center; padding:18px; }
+.modal[hidden]{ display:none; }
+.modal-overlay{ position:absolute; inset:0; background:rgba(17,17,17,.55); }
+.modal-panel{
+  position:relative; width:min(720px,100%); max-height:86vh; overflow-y:auto;
+  background:var(--paper); border:2px solid var(--ink); border-radius:var(--radius);
+  box-shadow:var(--shadow-paper);
+}
+.modal-close{
+  position:absolute; top:10px; right:10px; width:44px; height:44px;
+  border:2px solid var(--ink); border-radius:var(--radius); background:var(--cream);
+  font-size:1.15rem; line-height:1;
+  transition:background var(--dur) var(--ease);
+}
+.modal-close:hover{ background:var(--tomato); color:var(--cream); }
+.pm-cover{ position:relative; height:190px; border-bottom:2px solid var(--ink); overflow:hidden; }
+.pm-body{ padding:22px; }
+.pm-title{
+  font-family:var(--font-head); font-weight:700; text-transform:uppercase;
+  font-size:clamp(1.5rem,4vw,2.2rem); line-height:1.05;
+}
+.pm-lead{ margin-top:8px; font-size:1rem; line-height:1.7; color:var(--ink-soft); }
+.pm-tags{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px; }
+.tag{
+  display:inline-block; padding:3px 12px;
+  border:2px solid var(--ink); border-radius:var(--radius-pill);
+  font-size:.74rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+  background:var(--cream);
+}
+.tag.t-demo{ background:var(--peach); }
+.tag.t-el{ background:var(--cobalt); color:var(--cream); }
+.pm-h3{
+  margin:20px 0 10px;
+  font-family:var(--font-head); font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+  font-size:1.08rem; color:var(--cobalt);
+}
+.pm-weeks li{
+  display:flex; gap:12px; padding:10px 12px; border:2px solid var(--ink); border-radius:var(--radius);
+  background:var(--cream); margin-bottom:8px; font-size:.93rem; line-height:1.6;
+}
+.pm-weeks .wk{
+  flex:0 0 auto; width:30px; height:30px; display:flex; align-items:center; justify-content:center;
+  background:var(--tomato); color:var(--cream); border:2px solid var(--ink); border-radius:50%;
+  font-family:var(--font-head); font-weight:700; font-size:.85rem;
+}
+.pm-practice{
+  border:2px solid var(--ink); border-radius:var(--radius); background:var(--cream);
+  padding:12px 14px; margin-bottom:8px;
+}
+.pm-practice h4{ font-family:var(--font-head); font-size:1rem; letter-spacing:.03em; }
+.pm-practice p{ margin-top:6px; font-size:.9rem; line-height:1.65; color:var(--ink-soft); }
+.pm-halls{ display:flex; flex-wrap:wrap; gap:10px; }
+.pm-halls a{
+  display:inline-flex; align-items:center; min-height:44px; padding:8px 16px;
+  border:2px solid var(--ink); border-radius:var(--radius-pill); background:var(--cream);
+  font-size:.85rem; font-weight:800; text-decoration:none;
+  transition:background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+.pm-halls a:hover{ background:var(--cobalt); color:var(--cream); }
+
+/* ---------- 10. 滚动揭示（稳健形态） ---------- */
+.reveal.pre{ opacity:0; transform:translateY(22px); }
+.reveal.pre.in{
+  opacity:1; transform:none;
+  transition:opacity .55s var(--ease), transform .55s var(--ease);
+}
+
+/* ---------- 11. 响应式 ---------- */
+@media (max-width:860px){
+  .nav{
+    position:absolute; top:100%; left:0; right:0;
+    flex-direction:column; align-items:flex-start; gap:0;
+    background:var(--paper); border-bottom:2px solid var(--ink);
+    padding:8px 22px 14px; display:none;
+  }
+  .nav.open{ display:flex; }
+  .nav > a{ width:100%; border-bottom:1px solid var(--ink-line); }
+  .menu-btn{ display:block; }
+  .lang-switch{ margin-left:10px; }
+  .reg-cross{ display:none; }
+}
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ transition:none !important; animation:none !important; }
+  .reveal.pre{ opacity:1; transform:none; }
+}
+</style>
+</head>
+<body>
+
+<a class="back-bar" href="https://eziocy.github.io/zozh-openfolio-site/">← Вернуться в главный зал / 返回门厅</a>
+
+<header class="site-head">
+  <div class="head-inner">
+    <a class="logo" href="#top">ЗОЖ · Программы</a>
+    <nav class="nav" id="mainNav" aria-label="Основная навигация / 主导航">
+      <a href="#programs" data-ru="Программы" data-zh="节目">Программы</a>
+      <a href="#matrix" data-ru="Матрица" data-zh="矩阵">Матрица</a>
+      <a href="#week" data-ru="Неделя" data-zh="一周">Неделя</a>
+      <a href="#faq" data-ru="FAQ" data-zh="常见问题">FAQ</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Язык / 语言">
+      <button class="lang-btn" data-lang="ru" aria-pressed="true">RU</button>
+      <button class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-label="Меню / 菜单">☰</button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 1. 主视觉（套印大字 + 手撕丝带 + 印刷标记） -->
+  <section class="hero" aria-label="Главный экран / 主视觉">
+    <div class="hero-paper">
+      <div class="hero-field" aria-hidden="true"></div>
+
+      <h1 class="hero-title"><span class="misreg" data-ru="ВЫБЕРИ РИТМ!" data-zh="选好你的节律！">ВЫБЕРИ РИТМ!</span></h1>
+
+      <div class="ribbon-holder">
+        <svg class="ribbon-svg" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <path id="ribbonPath" d="M-20,66 C200,48 420,84 640,62 C840,42 1020,78 1220,54 L1220,106 C1020,130 840,94 640,114 C420,134 200,100 -20,118 Z" />
+            <path id="ribbonTextPath" d="M-20,98 C200,80 420,116 640,94 C840,74 1020,110 1220,86" />
+          </defs>
+          <use href="#ribbonPath" fill="#111111" transform="translate(8,8)" />
+          <use href="#ribbonPath" fill="#FF452B" />
+          <text class="ribbon-text main">
+            <textPath href="#ribbonTextPath" startOffset="6%">ПРОГРАММНАЯ БИБЛИОТЕКА</textPath>
+          </text>
+          <text class="ribbon-text sub">
+            <textPath href="#ribbonTextPath" startOffset="58%">节目馆</textPath>
+          </text>
+        </svg>
+      </div>
+
+      <svg class="reg-cross" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="12" fill="none" stroke="#111111" stroke-width="2"/>
+        <path d="M22 2 L22 42 M2 22 L42 22" stroke="#111111" stroke-width="2"/>
+      </svg>
+      <div class="color-bar" aria-hidden="true">
+        <span class="cb-chip" style="background:#FF452B"></span>
+        <span class="cb-chip" style="background:#155BFF"></span>
+        <span class="cb-chip" style="background:#111111"></span>
+        <span class="cb-chip" style="background:#FFF2D6"></span>
+        <span class="cb-text">CMYK · RISO / 2026</span>
+      </div>
+
+      <p class="hero-copy" data-ru="Шесть программ — шесть ритмов на каждый день. ↘" data-zh="六大节目，六个日常节律。↘">Шесть программ — шесть ритмов на каждый день. ↘</p>
+      <p class="hero-scroll" data-ru="Листай вниз ↓" data-zh="往下翻 ↓">Листай вниз ↓</p>
+    </div>
+  </section>
+
+  <!-- 2. 节目封面墙 -->
+  <section class="section" id="programs" aria-label="Программы / 节目">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <p class="kicker">programs · программы</p>
+          <h2><span data-ru="Программы платформы" data-zh="平台节目">Программы платформы</span></h2>
+        </div>
+        <p class="section-note" data-ru="Черновые обложки: пять жизненных этапов и семь элементов здоровья. Названия и структура — черновик." data-zh="节目封面草稿：五个生命阶段 + 七个健康要素。名称与结构为草案。">Черновые обложки: пять жизненных этапов и семь элементов здоровья. Названия и структура — черновик.</p>
+      </div>
+
+      <div class="filter-row" id="filterChips">
+        <span class="filter-label" data-ru="Фильтр" data-zh="筛选">Фильтр</span>
+      </div>
+      <p class="count-line" id="countLine"></p>
+
+      <div class="cover-wall" id="coverWall"></div>
+      <p class="wall-empty" id="wallEmpty" hidden>
+        <span data-ru="Ничего не найдено. Попробуйте сбросить фильтр." data-zh="没有匹配的节目。试试清空筛选。">Ничего не найдено. Попробуйте сбросить фильтр.</span>
+        <button class="btn-reset" id="btnReset" data-ru="Сбросить фильтр" data-zh="清空筛选">Сбросить фильтр</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. 矩阵：五个生命阶段 × 七个健康要素 -->
+  <section class="section" id="matrix" aria-label="Матрица / 矩阵" style="background:var(--paper); border-top:2px solid var(--ink); border-bottom:2px solid var(--ink);">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <p class="kicker">matrix · матрица</p>
+          <h2><span data-ru="Кто и что" data-zh="谁 · 什么">Кто и что</span></h2>
+        </div>
+        <p class="section-note" data-ru="Пять жизненных этапов × семь элементов здоровья. Нажмите строку, столбец или клетку — программа отфильтруется вверху." data-zh="五个生命阶段 × 七个健康要素。点行、列或格子——上面的节目墙即刻筛选。">Пять жизненных этапов × семь элементов здоровья. Нажмите строку, столбец или клетку — программа отфильтруется вверху.</p>
+      </div>
+      <div class="matrix-wrap">
+        <div class="matrix" id="matrixGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 一周节律（示例） -->
+  <section class="section" id="week" aria-label="Неделя / 一周">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <p class="kicker">week · неделя</p>
+          <h2><span data-ru="Ритм недели" data-zh="一周节律">Ритм недели</span><span class="chip-demo" data-ru="Пример" data-zh="示例">Пример</span></h2>
+        </div>
+        <p class="section-note" data-ru="Примерная неделя из шести программ. Соберите свою — по одному маленькому делу в день." data-zh="从六大节目拼出的示例一周。你也可以组自己的一周——每天一件小事。">Примерная неделя из шести программ. Соберите свою — по одному маленькому делу в день.</p>
+      </div>
+      <div class="week-strip" id="weekStrip"></div>
+    </div>
+  </section>
+
+  <!-- 5. FAQ -->
+  <section class="section" id="faq" aria-label="FAQ / 常见问题" style="background:var(--paper); border-top:2px solid var(--ink);">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <p class="kicker">FAQ</p>
+          <h2><span data-ru="Короткие вопросы" data-zh="常见问题">Короткие вопросы</span></h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary data-ru="Что такое программная библиотека?" data-zh="什么是节目馆？">Что такое программная библиотека?</summary>
+          <div class="faq-body" data-ru="Это раздел платформы, где собраны программы — наборы простых практик на каждый день. Пять библиотек по возрастам отвечают «для кого», программная — «что делать каждый день». Демонстрационная версия концепции." data-zh="平台的一个分馆，把「节目」——每天可做的小练习组合——集中成册。五个人群分馆回答「这是给谁的」，节目馆回答「今天做什么」。目前是概念演示版。">Это раздел платформы, где собраны программы — наборы простых практик на каждый день. Пять библиотек по возрастам отвечают «для кого», программная — «что делать каждый день». Демонстрационная версия концепции.</div>
+        </details>
+        <details class="faq-item">
+          <summary data-ru="Как это связано с возрастными библиотеками?" data-zh="和各年龄分馆是什么关系？">Как это связано с возрастными библиотеками?</summary>
+          <div class="faq-body" data-ru="Каждая программа отмечает, каким жизненным этапам она подходит, и ведёт в соответствующую библиотеку — за материалами для своего возраста." data-zh="每个节目都标注适合哪些生命阶段，并能跳到对应的人群分馆，去看适合自己年龄的内容。">Каждая программа отмечает, каким жизненным этапам она подходит, и ведёт в соответствующую библиотеку — за материалами для своего возраста.</div>
+        </details>
+        <details class="faq-item">
+          <summary data-ru="Как выбрать программу?" data-zh="怎么选节目？">Как выбрать программу?</summary>
+          <div class="faq-body" data-ru="Через матрицу: выберите свой этап и нужный элемент здоровья — или просто откройте обложку, которая откликается. Начинать лучше с одной программы в неделю." data-zh="用矩阵选：挑自己的生命阶段和关心的健康要素；或者干脆点一张有感觉的封面。建议一周先从一个节目开始。">Через матрицу: выберите свой этап и нужный элемент здоровья — или просто откройте обложку, которая откликается. Начинать лучше с одной программы в неделю.</div>
+        </details>
+        <details class="faq-item">
+          <summary data-ru="Материалы — медицинские рекомендации?" data-zh="内容是医疗建议吗？">Материалы — медицинские рекомендации?</summary>
+          <div class="faq-body" data-ru="Нет. Это демонстрационный контент справочного характера. При хронических заболеваниях и любых жалобах обсуждайте нагрузку с врачом." data-zh="不是。这是演示用的参考性示例内容。有慢性病或任何不适，请和医生讨论运动量。">Нет. Это демонстрационный контент справочного характера. При хронических заболеваниях и любых жалобах обсуждайте нагрузку с врачом.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 6. 页脚 -->
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p class="foot-brand">ЗОЖ · Программы</p>
+    <p class="foot-slogan">30 ЛЕТ — 70% ЗДОРОВЬЯ · 30岁 – 70%的健康</p>
+    <a class="foot-back" href="https://eziocy.github.io/zozh-openfolio-site/">← Вернуться в главный зал / 返回图书馆门厅</a>
+    <div class="foot-links">
+      <a href="../01-nauchnye-stati/index.html" data-ru="Библиотека статей" data-zh="科学文章库">Библиотека статей</a>
+      <a href="../02-detskaya/index.html" data-ru="Детская" data-zh="儿童馆">Детская</a>
+      <a href="../03-studencheskaya/index.html" data-ru="Студентам" data-zh="大学馆">Студентам</a>
+      <a href="../04-professionalnaya/index.html" data-ru="Специалистам" data-zh="职场馆">Специалистам</a>
+      <a href="../05-55plus/index.html" data-ru="55+" data-zh="55+馆">55+</a>
+    </div>
+    <p class="foot-note" data-ru="Информация носит справочный характер и не является медицинской рекомендацией. Демонстрационный контент: названия программ и структура матрицы — черновик." data-zh="健康内容仅供参考，不构成医疗建议。示例内容：节目名称与矩阵结构均为草案。">Информация носит справочный характер и не является медицинской рекомендацией. Демонстрационный контент: названия программ и структура матрицы — черновик.</p>
+  </div>
+</footer>
+
+<!-- 弹层：节目详情 -->
+<div class="modal" id="programModal" hidden>
+  <div class="modal-overlay" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <button class="modal-close" data-close aria-label="Закрыть / 关闭">✕</button>
+    <div class="pm-cover" id="pmCover"></div>
+    <div class="pm-body">
+      <h3 class="pm-title" id="pmTitle"></h3>
+      <p class="pm-lead" id="pmLead"></p>
+      <div class="pm-tags" id="pmTags"></div>
+      <p class="pm-h3" data-ru="Четыре недели ритма" data-zh="四周节律">Четыре недели ритма</p>
+      <ol class="pm-weeks" id="pmWeeks"></ol>
+      <p class="pm-h3" data-ru="Практики" data-zh="练习">Практики</p>
+      <div id="pmPractices"></div>
+      <p class="pm-h3" data-ru="Читайте в своих библиотеках" data-zh="去自己的分馆看看">Читайте в своих библиотеках</p>
+      <div class="pm-halls" id="pmHalls"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* 节目轴分馆：动效默认开，reduced-motion 全关（CSS 兜底 + JS 守卫） */
+  var MOTION_ON = true;
+
+  /* ================= 数据（示例内容 · 草案） ================= */
+  var STAGES = [
+    { key:'deti',   ru:'Дети 4–12',        zh:'儿童 4–12' },
+    { key:'stud',   ru:'Студенты 17–24',   zh:'大学生 17–24' },
+    { key:'rabota', ru:'Специалисты 25–45',zh:'职场人 25–45' },
+    { key:'plus55', ru:'55+',              zh:'55+' },
+    { key:'semya',  ru:'Вся семья',        zh:'全家' }
+  ];
+  var ELEMENTS = [
+    { key:'dvizhenie', ru:'Движение',  zh:'运动' },
+    { key:'pitanie',   ru:'Питание',   zh:'饮食' },
+    { key:'obschenie', ru:'Общение',   zh:'交流' },
+    { key:'dyhanie',   ru:'Дыхание',   zh:'呼吸' },
+    { key:'son',       ru:'Сон',       zh:'睡眠' },
+    { key:'privychki', ru:'Привычки',  zh:'习惯' },
+    { key:'otdykh',    ru:'Отдых',     zh:'休息' }
+  ];
+
+  var PROGRAMS = [
+    {
+      id:'p1', shape:'sun', bg:'#FFF2D6', span:'span22',
+      caption:{ ru:'Утренний круг', zh:'晨间圆环' },
+      lead:{ ru:'Начинай день без спешки: дыхание, свет и стакан воды.', zh:'从容开局：呼吸、阳光、一杯水。' },
+      stages:['deti','stud','rabota','plus55','semya'],
+      elements:['privychki','dyhanie'],
+      weeks:[
+        { ru:'Встаём на 15 минут раньше обычного.', zh:'比平时早起 15 分钟。' },
+        { ru:'После подъёма — дыхание и стакан воды.', zh:'起床后：几次呼吸 + 一杯水。' },
+        { ru:'Добавляем свет и движение: 5 минут у окна.', zh:'加上阳光和活动：窗边 5 分钟。' },
+        { ru:'Свой утренний порядок — закрепляем.', zh:'固定成自己的晨间顺序。' }
+      ],
+      practices:[
+        { title:{ ru:'Дыхание 4–6', zh:'呼吸 4–6' }, text:{ ru:'Вдох на четыре счёта, выдох на шесть. Пять циклов — и день начинается спокойнее.', zh:'吸气数 4 下，呼气数 6 下。做 5 组，一天的开局会更稳。' } },
+        { title:{ ru:'Стакан воды рядом с кроватью', zh:'床头一杯水' }, text:{ ru:'Поставьте воду с вечера: утром остаётся только выпить — без поисков и отговорок.', zh:'前一晚把水放在床边：早上只剩「喝掉」这一步，不用找借口。' } }
+      ]
+    },
+    {
+      id:'p2', shape:'wave', bg:'#155BFF', span:'span2',
+      caption:{ ru:'Дыхание и сердце', zh:'呼吸与心脏' },
+      lead:{ ru:'Простые дыхательные паузы для ритма дня и спокойствия.', zh:'一天里几次简单呼吸练习，稳住节奏。' },
+      stages:['stud','rabota','plus55'],
+      elements:['dyhanie','son'],
+      weeks:[
+        { ru:'Три короткие дыхательные паузы в день.', zh:'每天三次短呼吸暂停。' },
+        { ru:'Пауза перед важным разговором или делом.', zh:'重要谈话或事情之前先停一下呼吸。' },
+        { ru:'Дыхание и прогулка в одном темпе.', zh:'把呼吸和散步调成一个节奏。' },
+        { ru:'Вечернее дыхание перед сном — закрепляем.', zh:'睡前呼吸，固定下来。' }
+      ],
+      practices:[
+        { title:{ ru:'Пауза на четыре счёта', zh:'四拍暂停' }, text:{ ru:'Сядьте прямо, вдох на четыре, выдох на четыре. Десять циклов — плечи опускаются сами.', zh:'坐直，吸气 4 拍、呼气 4 拍。做 10 组，肩膀自己就松下来了。' } },
+        { title:{ ru:'Разговор с дыханием', zh:'带着呼吸说话' }, text:{ ru:'Перед трудным разговором сделайте три спокойных выдоха — так проще говорить по делу.', zh:'难开口的对话前，先做三次缓慢呼气——说话会更就事论事。' } }
+      ]
+    },
+    {
+      id:'p3', shape:'steps', bg:'#FF452B', span:'',
+      caption:{ ru:'Движение после 40', zh:'40岁后的运动' },
+      lead:{ ru:'Мягкая нагрузка, которая растёт ступень за ступенью.', zh:'一级一级慢慢加量的运动。' },
+      stages:['rabota','plus55'],
+      elements:['dvizhenie','otdykh'],
+      weeks:[
+        { ru:'10 минут движения в день — в своём темпе.', zh:'每天 10 分钟活动——按自己的节奏。' },
+        { ru:'15 минут: добавляем силовые у стены и стула.', zh:'15 分钟：靠墙和椅子加点力量。' },
+        { ru:'20 минут: прогулка или велосипед без спешки.', zh:'20 分钟：散步或骑车，不赶。' },
+        { ru:'Восстановление: день нагрузки — день отдыха.', zh:'恢复：练一天、歇一天。' }
+      ],
+      practices:[
+        { title:{ ru:'Лестница вместо лифта', zh:'走楼梯，量力而行' }, text:{ ru:'Если легко и нет ограничений от врача — поднимайтесь пешком на пару этажей выше обычного.', zh:'如果身体允许、医生也没反对——比平时多走一两层楼。' } },
+        { title:{ ru:'Растяжка у стены', zh:'靠墙拉伸' }, text:{ ru:'Пять минут после работы: икры, бёдра, спина. Медленно, без рывков, до лёгкого — не до боли.', zh:'下班后 5 分钟：小腿、大腿、背部。动作慢、不猛，拉到「有感觉」而不是疼。' } }
+      ]
+    },
+    {
+      id:'p4', shape:'moon', bg:'#111111', span:'',
+      caption:{ ru:'Сон и восстановление', zh:'睡眠与恢复' },
+      lead:{ ru:'Вечерний ритм, который готовит тело ко сну.', zh:'给身体一个睡前节奏。' },
+      stages:['deti','stud','rabota','plus55','semya'],
+      elements:['son','otdykh'],
+      weeks:[
+        { ru:'Одно время отхода ко сну — даже в выходные.', zh:'固定上床时间——周末也一样。' },
+        { ru:'Час без экрана перед сном.', zh:'睡前一小时不看屏幕。' },
+        { ru:'Прохладная тёмная комната.', zh:'房间凉一点、暗一点。' },
+        { ru:'Вечерний ритуал: книга, дыхание, тишина.', zh:'睡前仪式：书、呼吸、安静。' }
+      ],
+      practices:[
+        { title:{ ru:'Час без экрана', zh:'无屏幕一小时' }, text:{ ru:'Телефон — вне спальни или в режиме «не беспокоить». Мозгу нужен сигнал, что день закончился.', zh:'手机放卧室外或开免打扰。大脑需要一个「今天结束了」的信号。' } },
+        { title:{ ru:'Вечерний список', zh:'睡前清单' }, text:{ ru:'Запишите дела на завтра вечером — чтобы не держать их в голове перед сном.', zh:'晚上把明天的事写下来——别揣着一脑子待办睡觉。' } }
+      ]
+    },
+    {
+      id:'p5', shape:'circle', bg:'#FFB199', span:'span2',
+      caption:{ ru:'Питание без стресса', zh:'无压力饮食' },
+      lead:{ ru:'Ешь спокойно: режим, вода, овощи — без запретов.', zh:'吃得轻松：规律、水、蔬菜，不搞禁止。' },
+      stages:['deti','stud','rabota','plus55','semya'],
+      elements:['pitanie','privychki'],
+      weeks:[
+        { ru:'Один общий приём пищи в день по времени.', zh:'每天固定一顿饭，按点吃。' },
+        { ru:'Половина тарелки — овощи и фрукты.', zh:'一半盘子装蔬菜水果。' },
+        { ru:'Вода всегда на виду.', zh:'水放在看得见的地方。' },
+        { ru:'Сладкое — часть жизни, просто не вся.', zh:'甜食是生活的一部分，只是不该是全部。' }
+      ],
+      practices:[
+        { title:{ ru:'Половина тарелки', zh:'半个盘子' }, text:{ ru:'Сначала положите овощи — остальное добавится само. Никаких запретов, только баланс.', zh:'先往盘里装蔬菜——剩下的自然就平衡了。不用禁止什么，只要平衡。' } },
+        { title:{ ru:'Вода на виду', zh:'水放在眼前' }, text:{ ru:'Бутылка на столе — и питьё становится автоматическим в течение дня.', zh:'水瓶放桌上——一天里喝水就变成自动的事。' } }
+      ]
+    },
+    {
+      id:'p6', shape:'arc', bg:'#FFF2D6', span:'span2',
+      caption:{ ru:'Здоровье семьи', zh:'家庭健康' },
+      lead:{ ru:'Движение и разговоры, которые делаются вместе.', zh:'一起做、一起聊的运动和对话。' },
+      stages:['deti','semya'],
+      elements:['dvizhenie','obschenie'],
+      weeks:[
+        { ru:'Семейная прогулка после ужина.', zh:'晚饭后全家散步。' },
+        { ru:'Один общий приём пищи за столом.', zh:'每天一顿全家同桌的饭。' },
+        { ru:'Игры и движение вместо экрана в выходной.', zh:'周末用游戏和活动代替屏幕。' },
+        { ru:'Разговор по душам — без спешки.', zh:'不赶时间的真心话时间。' }
+      ],
+      practices:[
+        { title:{ ru:'Прогулка после ужина', zh:'晚饭后散步' }, text:{ ru:'Двадцать минут вокруг дома — и разговор за это время случается сам.', zh:'绕着家走 20 分钟——聊着聊着，话就说开了。' } },
+        { title:{ ru:'Общий стол', zh:'共同的餐桌' }, text:{ ru:'Хотя бы один приём пищи в день все вместе, в одно время. Это якорь для всей семьи.', zh:'每天至少一顿全家一起、按点吃。这是全家的锚。' } }
+      ]
+    }
+  ];
+
+  var HALLS = {
+    deti:   { href:'../02-detskaya/index.html',          ru:'В детскую',      zh:'去儿童馆' },
+    stud:   { href:'../03-studencheskaya/index.html',    ru:'К студентам',    zh:'去大学馆' },
+    rabota: { href:'../04-professionalnaya/index.html',  ru:'К специалистам', zh:'去职场馆' },
+    plus55: { href:'../05-55plus/index.html',            ru:'В библиотеку 55+', zh:'去 55+馆' },
+    semya:  { href:'https://eziocy.github.io/zozh-openfolio-site/', ru:'В главный зал', zh:'去门厅' }
+  };
+
+  var WEEK = [
+    { day:{ ru:'ПН', zh:'周一' }, text:{ ru:'Утренний круг: дыхание и вода.', zh:'晨间圆环：呼吸 + 一杯水。' } },
+    { day:{ ru:'ВТ', zh:'周二' }, text:{ ru:'Дыхательная пауза трижды в день.', zh:'一天三次呼吸暂停。' } },
+    { day:{ ru:'СР', zh:'周三' }, text:{ ru:'20 минут движения в своём темпе.', zh:'20 分钟活动，按自己的节奏。' } },
+    { day:{ ru:'ЧТ', zh:'周四' }, text:{ ru:'Половина тарелки — овощи.', zh:'半个盘子装蔬菜。' } },
+    { day:{ ru:'ПТ', zh:'周五' }, text:{ ru:'Вечер без экрана перед сном.', zh:'睡前一小时无屏幕。' } },
+    { day:{ ru:'СБ', zh:'周六' }, text:{ ru:'Семейная прогулка после ужина.', zh:'晚饭后全家散步。' } },
+    { day:{ ru:'ВС', zh:'周日' }, text:{ ru:'Отдых без планов — и так можно.', zh:'什么也不安排的休息日——也行。' } }
+  ];
+
+  /* ================= 双语 ================= */
+  var lang = 'ru';
+  try { lang = localStorage.getItem('zozh-program-lang') || 'ru'; } catch(e){}
+
+  function t(obj){ return obj[lang] || obj.ru; }
+
+  function applyLang(){
+    document.documentElement.lang = (lang === 'zh') ? 'zh' : 'ru';
+    document.querySelectorAll('[data-ru]').forEach(function(el){
+      var v = el.getAttribute('data-' + lang);
+      if (v !== null) el.textContent = v;
+    });
+    document.querySelectorAll('.lang-btn').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+    });
+    renderWall();
+    renderMatrix();
+    renderWeek();
+  }
+
+  /* ================= 几何 riso 图形（图三母题） ================= */
+  function shapeArt(shape, bg){
+    var r = (bg === '#111111' || bg === '#155BFF') ? '#FFF2D6' : '#111111';
+    var dot = (bg === '#155BFF') ? '#FFF2D6' : '#155BFF';
+    var head = '<svg class="cover-svg" viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<rect width="200" height="140" fill="' + bg + '"/>';
+    if (shape === 'sun'){
+      var rays = '';
+      for (var i = 0; i < 12; i++){
+        var a = i * Math.PI / 6;
+        rays += '<line x1="100" y1="72" x2="' + (100 + Math.cos(a) * 64).toFixed(1) + '" y2="' + (72 + Math.sin(a) * 64).toFixed(1) + '" stroke="' + r + '" stroke-width="3" stroke-linecap="round"/>';
+      }
+      return head + rays + '<circle cx="100" cy="72" r="38" fill="#FF452B" stroke="' + r + '" stroke-width="3"/></svg>';
+    }
+    if (shape === 'wave'){
+      var waves = '';
+      [38, 70, 102].forEach(function(y, o){
+        waves += '<path d="M-10 ' + y + ' C 30 ' + (y - 18) + ', 60 ' + (y + 18) + ', 100 ' + y + ' S 170 ' + (y - 18) + ', 210 ' + y + '" fill="none" stroke="' + r + '" stroke-width="5" stroke-linecap="round" opacity="' + (1 - o * 0.22) + '"/>';
+      });
+      return head + waves + '</svg>';
+    }
+    if (shape === 'steps'){
+      return head +
+        '<g fill="#FFF2D6" stroke="' + r + '" stroke-width="3">' +
+        '<rect x="24" y="96" width="42" height="34"/><rect x="66" y="72" width="42" height="58"/>' +
+        '<rect x="108" y="48" width="42" height="82"/><rect x="150" y="24" width="42" height="106"/></g></svg>';
+    }
+    if (shape === 'moon'){
+      return head +
+        '<circle cx="100" cy="70" r="42" fill="#FFF2D6"/><circle cx="122" cy="58" r="38" fill="' + bg + '"/>' +
+        '<circle cx="42" cy="34" r="3" fill="#FFF2D6"/><circle cx="164" cy="106" r="3" fill="#FFF2D6"/><circle cx="40" cy="112" r="2.5" fill="#FFF2D6"/></svg>';
+    }
+    if (shape === 'circle'){
+      return head +
+        '<g fill="none" stroke="' + r + '" stroke-width="4">' +
+        '<circle cx="100" cy="70" r="22"/><circle cx="100" cy="70" r="40"/><circle cx="100" cy="70" r="58"/></g>' +
+        '<circle cx="100" cy="70" r="8" fill="' + dot + '"/></svg>';
+    }
+    /* arc */
+    var arcs = '';
+    [30, 78, 126, 174].forEach(function(x){
+      arcs += '<path d="M' + (x - 22) + ' 95 A 22 22 0 0 1 ' + (x + 22) + ' 95" fill="none" stroke="#155BFF" stroke-width="5"/>';
+    });
+    return head + arcs + '<line x1="0" y1="95" x2="200" y2="95" stroke="#155BFF" stroke-width="5"/></svg>';
+  }
+
+  /* ================= 筛选状态 ================= */
+  var state = { stage:'all', element:'all' };
+
+  function stageByKey(k){ return STAGES.filter(function(s){ return s.key === k; })[0]; }
+  function elementByKey(k){ return ELEMENTS.filter(function(e){ return e.key === k; })[0]; }
+
+  function matches(p){
+    if (state.stage !== 'all' && p.stages.indexOf(state.stage) === -1) return false;
+    if (state.element !== 'all' && p.elements.indexOf(state.element) === -1) return false;
+    return true;
+  }
+
+  function renderWall(){
+    var list = PROGRAMS.filter(matches);
+    document.getElementById('coverWall').innerHTML = list.map(function(p){
+      return '<button class="cover-card reveal ' + p.span + '" data-id="' + p.id + '" aria-label="' + t(p.caption) + '">' +
+        shapeArt(p.shape, p.bg) +
+        '<span class="cover-cap">' + t(p.caption) + '<span class="zh">' + p.caption.zh + '</span></span>' +
+      '</button>';
+    }).join('');
+    document.getElementById('wallEmpty').hidden = list.length !== 0;
+    document.getElementById('countLine').textContent = lang === 'ru'
+      ? ('Программ: ' + list.length + ' из ' + PROGRAMS.length)
+      : ('节目：' + list.length + ' / ' + PROGRAMS.length);
+
+    /* 筛选 chips（可清除） */
+    var chips = document.getElementById('filterChips');
+    chips.querySelectorAll('.chip').forEach(function(c){ c.remove(); });
+    if (state.stage !== 'all'){
+      var st = stageByKey(state.stage);
+      chips.insertAdjacentHTML('beforeend', '<button class="chip chip-clear" data-clear="stage">' + t(st) + ' ✕</button>');
+    }
+    if (state.element !== 'all'){
+      var el = elementByKey(state.element);
+      chips.insertAdjacentHTML('beforeend', '<button class="chip chip-clear" data-clear="element">' + t(el) + ' ✕</button>');
+    }
+    chips.querySelectorAll('[data-clear]').forEach(function(b){
+      b.addEventListener('click', function(){
+        state[b.getAttribute('data-clear')] = 'all';
+        renderWall(); renderMatrix();
+      });
+    });
+
+    document.querySelectorAll('.cover-card').forEach(function(card){
+      card.addEventListener('click', function(){ openProgram(card.getAttribute('data-id')); });
+    });
+    observeReveals(document.getElementById('coverWall'));
+    sweepReveals();
+  }
+
+  /* ================= 矩阵 ================= */
+  function cellCount(sKey, eKey){
+    return PROGRAMS.filter(function(p){
+      return p.stages.indexOf(sKey) !== -1 && p.elements.indexOf(eKey) !== -1;
+    }).length;
+  }
+
+  function renderMatrix(){
+    var grid = document.getElementById('matrixGrid');
+    var html = '<div class="mx-cell mx-corner"></div>';
+    ELEMENTS.forEach(function(el){
+      html += '<button class="mx-cell mx-colhead" data-el="' + el.key + '" aria-pressed="' + (state.element === el.key) + '">' + t(el) + '</button>';
+    });
+    STAGES.forEach(function(st){
+      html += '<button class="mx-cell mx-rowhead" data-stage="' + st.key + '" aria-pressed="' + (state.stage === st.key) + '">' + t(st) + '</button>';
+      ELEMENTS.forEach(function(el){
+        var n = cellCount(st.key, el.key);
+        var sel = (state.stage === st.key && state.element === el.key);
+        var dot = n > 0 ? '<span class="mx-dot' + (n >= 3 ? ' d3' : (n >= 2 ? ' d2' : '')) + '" aria-hidden="true"></span>' : '';
+        html += '<button class="mx-cell' + (sel ? ' mx-cellsel' : '') + '" data-stage="' + st.key + '" data-el="' + el.key + '" aria-label="' + t(st) + ' × ' + t(el) + ': ' + n + '">' + dot + '</button>';
+      });
+    });
+    grid.innerHTML = html;
+
+    grid.querySelectorAll('.mx-colhead').forEach(function(b){
+      b.addEventListener('click', function(){
+        state.element = (state.element === b.getAttribute('data-el')) ? 'all' : b.getAttribute('data-el');
+        renderWall(); renderMatrix();
+      });
+    });
+    grid.querySelectorAll('.mx-rowhead').forEach(function(b){
+      b.addEventListener('click', function(){
+        state.stage = (state.stage === b.getAttribute('data-stage')) ? 'all' : b.getAttribute('data-stage');
+        renderWall(); renderMatrix();
+      });
+    });
+    grid.querySelectorAll('[data-el][data-stage]').forEach(function(b){
+      if (!b.hasAttribute('data-stage') || b.classList.contains('mx-rowhead')) return;
+      b.addEventListener('click', function(){
+        var s = b.getAttribute('data-stage'), e = b.getAttribute('data-el');
+        if (state.stage === s && state.element === e){ state.stage = 'all'; state.element = 'all'; }
+        else { state.stage = s; state.element = e; }
+        renderWall(); renderMatrix();
+        document.getElementById('programs').scrollIntoView({ behavior:'smooth', block:'start' });
+      });
+    });
+  }
+
+  /* ================= 一周节律 ================= */
+  function renderWeek(){
+    document.getElementById('weekStrip').innerHTML = WEEK.map(function(d){
+      return '<div class="day-card reveal"><span class="day-name">' + t(d.day) + '</span><p>' + t(d.text) + '</p></div>';
+    }).join('');
+    observeReveals(document.getElementById('weekStrip'));
+    sweepReveals();
+  }
+
+  /* ================= 弹层（Esc / 焦点锁） ================= */
+  var programModal = document.getElementById('programModal');
+  var lastFocus = null;
+
+  function openModal(modal){
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var closeBtn = modal.querySelector('.modal-close');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeModal(modal){
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('.modal').forEach(function(modal){
+    modal.querySelectorAll('[data-close]').forEach(function(el){
+      el.addEventListener('click', function(){ closeModal(modal); });
+    });
+    modal.addEventListener('keydown', function(ev){
+      if (ev.key === 'Escape'){ closeModal(modal); return; }
+      if (ev.key === 'Tab'){
+        var f = modal.querySelectorAll('button, input, [href], select, textarea, [tabindex]:not([tabindex="-1"])');
+        f = Array.prototype.filter.call(f, function(el){ return el.offsetParent !== null; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (ev.shiftKey && document.activeElement === first){ ev.preventDefault(); last.focus(); }
+        else if (!ev.shiftKey && document.activeElement === last){ ev.preventDefault(); first.focus(); }
+      }
+    });
+  });
+
+  function openProgram(id){
+    var p = PROGRAMS.filter(function(x){ return x.id === id; })[0];
+    if (!p) return;
+    document.getElementById('pmCover').innerHTML = shapeArt(p.shape, p.bg);
+    document.getElementById('pmTitle').textContent = t(p.caption);
+    document.getElementById('pmLead').textContent = t(p.lead);
+
+    var tags = p.stages.map(function(k){ return '<span class="tag">' + t(stageByKey(k)) + '</span>'; }).join('') +
+      p.elements.map(function(k){ return '<span class="tag t-el">' + t(elementByKey(k)) + '</span>'; }).join('') +
+      '<span class="tag t-demo">' + (lang === 'ru' ? 'Демо' : '示例') + '</span>';
+    document.getElementById('pmTags').innerHTML = tags;
+
+    document.getElementById('pmWeeks').innerHTML = p.weeks.map(function(w, i){
+      return '<li><span class="wk">' + (i + 1) + '</span><span>' + t(w) + '</span></li>';
+    }).join('');
+
+    document.getElementById('pmPractices').innerHTML = p.practices.map(function(pr){
+      return '<div class="pm-practice"><h4>' + t(pr.title) + '</h4><p>' + t(pr.text) + '</p></div>';
+    }).join('');
+
+    var halls = p.stages.map(function(k){ return HALLS[k]; }).filter(Boolean);
+    document.getElementById('pmHalls').innerHTML = halls.map(function(h){
+      return '<a href="' + h.href + '">' + t(h) + ' →</a>';
+    }).join('');
+
+    openModal(programModal);
+  }
+
+  /* ================= 交互绑定 ================= */
+  document.getElementById('btnReset').addEventListener('click', function(){
+    state.stage = 'all'; state.element = 'all';
+    renderWall(); renderMatrix();
+  });
+
+  document.querySelectorAll('.lang-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      lang = btn.getAttribute('data-lang');
+      try { localStorage.setItem('zozh-program-lang', lang); } catch(e){}
+      applyLang();
+    });
+  });
+
+  var menuBtn = document.getElementById('menuBtn');
+  var mainNav = document.getElementById('mainNav');
+  menuBtn.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ================= 滚动揭示（稳健形态） ================= */
+  var revealIO = (MOTION_ON && 'IntersectionObserver' in window && window.innerHeight > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    ? new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting){ en.target.classList.add('in'); revealIO.unobserve(en.target); }
+        });
+      }, { threshold:.12, rootMargin:'0px 0px -6% 0px' })
+    : null;
+  function observeReveals(root){
+    if (!revealIO) return;
+    (root || document).querySelectorAll('.reveal:not(.pre)').forEach(function(el){
+      el.classList.add('pre');
+      revealIO.observe(el);
+    });
+  }
+  function sweepReveals(){
+    if (!revealIO) return;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    document.querySelectorAll('.reveal.pre:not(.in)').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.94 && r.bottom > 0){ el.classList.add('in'); revealIO.unobserve(el); }
+    });
+  }
+  window.addEventListener('scroll', sweepReveals, { passive:true });
+  window.addEventListener('resize', sweepReveals);
+
+  /* ================= 启动 ================= */
+  applyLang();
+  observeReveals(document);
+  sweepReveals();
+})();
+</script>
+</body>
+</html>
