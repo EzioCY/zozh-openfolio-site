@@ -174,9 +174,395 @@ Error generating stack: `+s.message+`
 /* fix(2026-12-12): 长单词（ПРОФЕССИОНАЛЬНАЯ…）撑破馆横幅 —— flex 文字块允许收缩 + 断行/连字符 */
 .lib-banner>div{min-width:0;}
 .lb-kicker,.lb-title,.lb-text{overflow-wrap:anywhere;hyphens:auto;}
+
+/* ===== 分馆 06《节目馆》交互复用：节目封面墙可点击 + 弹层 ===== */
+#community figure{ cursor:pointer; transition:box-shadow .22s cubic-bezier(.2,.8,.2,1); }
+#community figure:hover,#community figure:focus-visible{
+  transform:translate(-2px,-3px) rotate(-.6deg) !important;
+  box-shadow:6px 6px 0 rgba(17,17,17,.18);
+  outline:3px solid #155BFF; outline-offset:3px; z-index:2;
+}
+#community figure figcaption{ pointer-events:none; }
+.prog-modal{ position:fixed; inset:0; z-index:120; display:flex; align-items:center; justify-content:center; padding:18px; }
+.prog-modal[hidden]{ display:none; }
+.prog-modal .pm-overlay{ position:absolute; inset:0; background:rgba(17,17,17,.55); }
+.prog-modal .pm-panel{
+  position:relative; width:min(720px,100%); max-height:86vh; overflow-y:auto;
+  background:#FFF8E8; border:2px solid #111111;
+  box-shadow:0 1px #111111e6, 0 18px 34px -18px #1111118c;
+}
+.prog-modal .pm-close{
+  position:absolute; top:10px; right:10px; width:44px; height:44px; line-height:1;
+  border:2px solid #111111; background:#FFF2D6; font-size:1.15rem;
+}
+.prog-modal .pm-close:hover{ background:#FF452B; color:#FFF2D6; }
+.prog-modal .pm-cover{ position:relative; height:190px; border-bottom:2px solid #111111; overflow:hidden; }
+.prog-modal .pm-body{ padding:22px; }
+.prog-modal .pm-title{
+  font-family:Oswald,"Arial Narrow",sans-serif; font-weight:700; text-transform:uppercase;
+  font-size:clamp(1.5rem,4vw,2.2rem); line-height:1.05; color:#111111;
+}
+.prog-modal .pm-sub{ margin-top:2px; font-size:.82rem; letter-spacing:.06em; color:rgba(17,17,17,.55); }
+.prog-modal .pm-lead{ margin-top:10px; font-size:1rem; line-height:1.7; color:rgba(17,17,17,.78); }
+.prog-modal .pm-tags{ display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px; }
+.prog-modal .pm-tag{
+  display:inline-block; padding:3px 12px; border:2px solid #111111; border-radius:9999px;
+  font-size:.74rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; background:#FFF2D6; color:#111111;
+}
+.prog-modal .pm-tag.el{ background:#155BFF; color:#FFF2D6; }
+.prog-modal .pm-tag.demo{ background:#FFB199; }
+.prog-modal .pm-h3{
+  margin:20px 0 10px; font-family:Oswald,"Arial Narrow",sans-serif; font-weight:700;
+  letter-spacing:.06em; text-transform:uppercase; font-size:1.08rem; color:#155BFF;
+}
+.prog-modal .pm-weeks li{
+  display:flex; gap:12px; padding:10px 12px; border:2px solid #111111;
+  background:#FFF2D6; margin-bottom:8px; font-size:.93rem; line-height:1.6; list-style:none;
+}
+.prog-modal .pm-weeks .wk{
+  flex:0 0 auto; width:30px; height:30px; display:flex; align-items:center; justify-content:center;
+  background:#FF452B; color:#FFF2D6; border:2px solid #111111; border-radius:50%;
+  font-family:Oswald,"Arial Narrow",sans-serif; font-weight:700; font-size:.85rem;
+}
+.prog-modal .pm-practice{ border:2px solid #111111; background:#FFF2D6; padding:12px 14px; margin-bottom:8px; }
+.prog-modal .pm-practice h4{ font-family:Oswald,"Arial Narrow",sans-serif; font-size:1rem; letter-spacing:.03em; }
+.prog-modal .pm-practice p{ margin-top:6px; font-size:.9rem; line-height:1.65; color:rgba(17,17,17,.7); }
+.prog-modal .pm-halls{ display:flex; flex-wrap:wrap; gap:10px; }
+.prog-modal .pm-halls a{
+  display:inline-flex; align-items:center; min-height:44px; padding:8px 16px;
+  border:2px solid #111111; border-radius:9999px; background:#FFF2D6; color:#111111;
+  font-size:.85rem; font-weight:800; text-decoration:none;
+}
+.prog-modal .pm-halls a:hover{ background:#155BFF; color:#FFF2D6; }
+@media (prefers-reduced-motion:reduce){
+  #community figure{ transition:none !important; }
+  #community figure:hover,#community figure:focus-visible{ transform:none !important; }
+}
 </style>
   </head>
   <body>
     <div id="root"></div>
-  </body>
+  <script>
+/* ============================================================
+   ЗОЖ 主站 · 节目墙交互复用（来自分馆 06《节目馆》）
+   点击「Программы платформы」封面 → 弹出节目内容
+   原生 JS + 事件委托，不依赖打包 React 内部结构
+   ============================================================ */
+(function(){
+  'use strict';
+
+  var STAGES = {
+    deti:{ ru:'Дети 4–12', zh:'儿童 4–12' },
+    stud:{ ru:'Студенты 17–24', zh:'大学生 17–24' },
+    rabota:{ ru:'Специалисты 25–45', zh:'职场人 25–45' },
+    plus55:{ ru:'55+', zh:'55+' },
+    semya:{ ru:'Вся семья', zh:'全家' }
+  };
+  var ELEMENTS = {
+    dvizhenie:{ ru:'Движение', zh:'运动' },
+    pitanie:{ ru:'Питание', zh:'饮食' },
+    obschenie:{ ru:'Общение', zh:'交流' },
+    dyhanie:{ ru:'Дыхание', zh:'呼吸' },
+    son:{ ru:'Сон', zh:'睡眠' },
+    privychki:{ ru:'Привычки', zh:'习惯' },
+    otdykh:{ ru:'Отдых', zh:'休息' }
+  };
+
+  /* 与分馆 06 相同的节目内容（示例 · 草案） */
+  var PROG = [
+    {
+      shape:'sun', bg:'#FFF2D6',
+      cap:{ ru:'Утренний круг', zh:'晨间圆环' },
+      lead:{ ru:'Начинай день без спешки: дыхание, свет и стакан воды.', zh:'从容开局：呼吸、阳光、一杯水。' },
+      stages:['deti','stud','rabota','plus55','semya'], elements:['privychki','dyhanie'],
+      weeks:[
+        { ru:'Встаём на 15 минут раньше обычного.', zh:'比平时早起 15 分钟。' },
+        { ru:'После подъёма — дыхание и стакан воды.', zh:'起床后：几次呼吸 + 一杯水。' },
+        { ru:'Добавляем свет и движение: 5 минут у окна.', zh:'加上阳光和活动：窗边 5 分钟。' },
+        { ru:'Свой утренний порядок — закрепляем.', zh:'固定成自己的晨间顺序。' }
+      ],
+      practices:[
+        { title:{ ru:'Дыхание 4–6', zh:'呼吸 4–6' }, text:{ ru:'Вдох на четыре счёта, выдох на шесть. Пять циклов — и день начинается спокойнее.', zh:'吸气数 4 下，呼气数 6 下。做 5 组，一天的开局会更稳。' } },
+        { title:{ ru:'Стакан воды рядом с кроватью', zh:'床头一杯水' }, text:{ ru:'Поставьте воду с вечера: утром остаётся только выпить — без поисков и отговорок.', zh:'前一晚把水放在床边：早上只剩「喝掉」这一步。' } }
+      ]
+    },
+    {
+      shape:'wave', bg:'#155BFF',
+      cap:{ ru:'Дыхание и сердце', zh:'呼吸与心脏' },
+      lead:{ ru:'Простые дыхательные паузы для ритма дня и спокойствия.', zh:'一天里几次简单呼吸练习，稳住节奏。' },
+      stages:['stud','rabota','plus55'], elements:['dyhanie','son'],
+      weeks:[
+        { ru:'Три короткие дыхательные паузы в день.', zh:'每天三次短呼吸暂停。' },
+        { ru:'Пауза перед важным разговором или делом.', zh:'重要谈话或事情之前先停一下呼吸。' },
+        { ru:'Дыхание и прогулка в одном темпе.', zh:'把呼吸和散步调成一个节奏。' },
+        { ru:'Вечернее дыхание перед сном — закрепляем.', zh:'睡前呼吸，固定下来。' }
+      ],
+      practices:[
+        { title:{ ru:'Пауза на четыре счёта', zh:'四拍暂停' }, text:{ ru:'Сядьте прямо, вдох на четыре, выдох на четыре. Десять циклов — плечи опускаются сами.', zh:'坐直，吸气 4 拍、呼气 4 拍。做 10 组，肩膀自己就松下来了。' } },
+        { title:{ ru:'Разговор с дыханием', zh:'带着呼吸说话' }, text:{ ru:'Перед трудным разговором сделайте три спокойных выдоха — так проще говорить по делу.', zh:'难开口的对话前，先做三次缓慢呼气。' } }
+      ]
+    },
+    {
+      shape:'steps', bg:'#FF452B',
+      cap:{ ru:'Движение после 40', zh:'40岁后的运动' },
+      lead:{ ru:'Мягкая нагрузка, которая растёт ступень за ступенью.', zh:'一级一级慢慢加量的运动。' },
+      stages:['rabota','plus55'], elements:['dvizhenie','otdykh'],
+      weeks:[
+        { ru:'10 минут движения в день — в своём темпе.', zh:'每天 10 分钟活动——按自己的节奏。' },
+        { ru:'15 минут: добавляем силовые у стены и стула.', zh:'15 分钟：靠墙和椅子加点力量。' },
+        { ru:'20 минут: прогулка или велосипед без спешки.', zh:'20 分钟：散步或骑车，不赶。' },
+        { ru:'Восстановление: день нагрузки — день отдыха.', zh:'恢复：练一天、歇一天。' }
+      ],
+      practices:[
+        { title:{ ru:'Лестница вместо лифта', zh:'走楼梯，量力而行' }, text:{ ru:'Если легко и нет ограничений от врача — поднимайтесь пешком на пару этажей выше обычного.', zh:'如果身体允许、医生也没反对——比平时多走一两层楼。' } },
+        { title:{ ru:'Растяжка у стены', zh:'靠墙拉伸' }, text:{ ru:'Пять минут после работы: икры, бёдра, спина. Медленно, без рывков — до лёгкого, не до боли.', zh:'下班后 5 分钟：小腿、大腿、背部。拉到「有感觉」而不是疼。' } }
+      ]
+    },
+    {
+      shape:'moon', bg:'#111111',
+      cap:{ ru:'Сон и восстановление', zh:'睡眠与恢复' },
+      lead:{ ru:'Вечерний ритм, который готовит тело ко сну.', zh:'给身体一个睡前节奏。' },
+      stages:['deti','stud','rabota','plus55','semya'], elements:['son','otdykh'],
+      weeks:[
+        { ru:'Одно время отхода ко сну — даже в выходные.', zh:'固定上床时间——周末也一样。' },
+        { ru:'Час без экрана перед сном.', zh:'睡前一小时不看屏幕。' },
+        { ru:'Прохладная тёмная комната.', zh:'房间凉一点、暗一点。' },
+        { ru:'Вечерний ритуал: книга, дыхание, тишина.', zh:'睡前仪式：书、呼吸、安静。' }
+      ],
+      practices:[
+        { title:{ ru:'Час без экрана', zh:'无屏幕一小时' }, text:{ ru:'Телефон — вне спальни или в режиме «не беспокоить». Мозгу нужен сигнал, что день закончился.', zh:'手机放卧室外或开免打扰。大脑需要「今天结束了」的信号。' } },
+        { title:{ ru:'Вечерний список', zh:'睡前清单' }, text:{ ru:'Запишите дела на завтра вечером — чтобы не держать их в голове перед сном.', zh:'晚上把明天的事写下来——别揣着一脑子待办睡觉。' } }
+      ]
+    },
+    {
+      shape:'circle', bg:'#FFB199',
+      cap:{ ru:'Питание без стресса', zh:'无压力饮食' },
+      lead:{ ru:'Ешь спокойно: режим, вода, овощи — без запретов.', zh:'吃得轻松：规律、水、蔬菜，不搞禁止。' },
+      stages:['deti','stud','rabota','plus55','semya'], elements:['pitanie','privychki'],
+      weeks:[
+        { ru:'Один общий приём пищи в день по времени.', zh:'每天固定一顿饭，按点吃。' },
+        { ru:'Половина тарелки — овощи и фрукты.', zh:'一半盘子装蔬菜水果。' },
+        { ru:'Вода всегда на виду.', zh:'水放在看得见的地方。' },
+        { ru:'Сладкое — часть жизни, просто не вся.', zh:'甜食是生活的一部分，只是不该是全部。' }
+      ],
+      practices:[
+        { title:{ ru:'Половина тарелки', zh:'半个盘子' }, text:{ ru:'Сначала положите овощи — остальное добавится само. Никаких запретов, только баланс.', zh:'先往盘里装蔬菜——自然就平衡了。不用禁止什么，只要平衡。' } },
+        { title:{ ru:'Вода на виду', zh:'水放在眼前' }, text:{ ru:'Бутылка на столе — и питьё становится автоматическим в течение дня.', zh:'水瓶放桌上——喝水就变成自动的事。' } }
+      ]
+    },
+    {
+      shape:'arc', bg:'#FFF2D6',
+      cap:{ ru:'Здоровье семьи', zh:'家庭健康' },
+      lead:{ ru:'Движение и разговоры, которые делаются вместе.', zh:'一起做、一起聊的运动和对话。' },
+      stages:['deti','semya'], elements:['dvizhenie','obschenie'],
+      weeks:[
+        { ru:'Семейная прогулка после ужина.', zh:'晚饭后全家散步。' },
+        { ru:'Один общий приём пищи за столом.', zh:'每天一顿全家同桌的饭。' },
+        { ru:'Игры и движение вместо экрана в выходной.', zh:'周末用游戏和活动代替屏幕。' },
+        { ru:'Разговор по душам — без спешки.', zh:'不赶时间的真心话时间。' }
+      ],
+      practices:[
+        { title:{ ru:'Прогулка после ужина', zh:'晚饭后散步' }, text:{ ru:'Двадцать минут вокруг дома — и разговор за это время случается сам.', zh:'绕着家走 20 分钟——聊着聊着，话就说开了。' } },
+        { title:{ ru:'Общий стол', zh:'共同的餐桌' }, text:{ ru:'Хотя бы один приём пищи в день все вместе, в одно время. Это якорь для всей семьи.', zh:'每天至少一顿全家一起、按点吃。这是全家的锚。' } }
+      ]
+    }
+  ];
+
+  var HALLS = [
+    { href:'./subsites/02-detskaya/index.html', ru:'В детскую', zh:'去儿童馆', stages:['deti'] },
+    { href:'./subsites/03-studencheskaya/index.html', ru:'К студентам', zh:'去大学馆', stages:['stud'] },
+    { href:'./subsites/04-professionalnaya/index.html', ru:'К специалистам', zh:'去职场馆', stages:['rabota'] },
+    { href:'./subsites/05-55plus/index.html', ru:'В библиотеку 55+', zh:'去 55+馆', stages:['plus55'] },
+    { href:'./subsites/06-programnaya/index.html', ru:'Все программы →', zh:'去节目馆看全部 →', stages:['semya','deti','stud','rabota','plus55'] }
+  ];
+
+  /* ================= 双语（随主站语言） ================= */
+  function detectLang(){
+    var f = document.querySelector('#community figure figcaption span');
+    if (f && f.textContent && f.textContent.indexOf(PROG[0].cap.zh) !== -1) return 'zh';
+    return 'ru';
+  }
+  function t(o, L){ return o[L] || o.ru; }
+
+  /* ================= 几何 riso 图形（与分馆 06 一致） ================= */
+  function shapeArt(shape, bg){
+    var r = (bg === '#111111' || bg === '#155BFF') ? '#FFF2D6' : '#111111';
+    var dot = (bg === '#155BFF') ? '#FFF2D6' : '#155BFF';
+    var head = '<svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true" style="width:100%;height:100%;display:block">' +
+      '<rect width="200" height="140" fill="' + bg + '"/>';
+    if (shape === 'sun'){
+      var rays = '';
+      for (var i = 0; i < 12; i++){
+        var a = i * Math.PI / 6;
+        rays += '<line x1="100" y1="72" x2="' + (100 + Math.cos(a) * 64).toFixed(1) + '" y2="' + (72 + Math.sin(a) * 64).toFixed(1) + '" stroke="' + r + '" stroke-width="3" stroke-linecap="round"/>';
+      }
+      return head + rays + '<circle cx="100" cy="72" r="38" fill="#FF452B" stroke="' + r + '" stroke-width="3"/></svg>';
+    }
+    if (shape === 'wave'){
+      var waves = '';
+      [38, 70, 102].forEach(function(y, o){
+        waves += '<path d="M-10 ' + y + ' C 30 ' + (y - 18) + ', 60 ' + (y + 18) + ', 100 ' + y + ' S 170 ' + (y - 18) + ', 210 ' + y + '" fill="none" stroke="' + r + '" stroke-width="5" stroke-linecap="round" opacity="' + (1 - o * 0.22) + '"/>';
+      });
+      return head + waves + '</svg>';
+    }
+    if (shape === 'steps'){
+      return head +
+        '<g fill="#FFF2D6" stroke="' + r + '" stroke-width="3">' +
+        '<rect x="24" y="96" width="42" height="34"/><rect x="66" y="72" width="42" height="58"/>' +
+        '<rect x="108" y="48" width="42" height="82"/><rect x="150" y="24" width="42" height="106"/></g></svg>';
+    }
+    if (shape === 'moon'){
+      return head +
+        '<circle cx="100" cy="70" r="42" fill="#FFF2D6"/><circle cx="122" cy="58" r="38" fill="' + bg + '"/>' +
+        '<circle cx="42" cy="34" r="3" fill="#FFF2D6"/><circle cx="164" cy="106" r="3" fill="#FFF2D6"/><circle cx="40" cy="112" r="2.5" fill="#FFF2D6"/></svg>';
+    }
+    if (shape === 'circle'){
+      return head +
+        '<g fill="none" stroke="' + r + '" stroke-width="4">' +
+        '<circle cx="100" cy="70" r="22"/><circle cx="100" cy="70" r="40"/><circle cx="100" cy="70" r="58"/></g>' +
+        '<circle cx="100" cy="70" r="8" fill="' + dot + '"/></svg>';
+    }
+    var arcs = '';
+    [30, 78, 126, 174].forEach(function(x){
+      arcs += '<path d="M' + (x - 22) + ' 95 A 22 22 0 0 1 ' + (x + 22) + ' 95" fill="none" stroke="#155BFF" stroke-width="5"/>';
+    });
+    return head + arcs + '<line x1="0" y1="95" x2="200" y2="95" stroke="#155BFF" stroke-width="5"/></svg>';
+  }
+
+  /* ================= 弹层 ================= */
+  var modalEl = null, lastFocus = null;
+
+  function ensureModal(){
+    if (modalEl) return;
+    modalEl = document.createElement('div');
+    modalEl.className = 'prog-modal';
+    modalEl.hidden = true;
+    modalEl.innerHTML =
+      '<div class="pm-overlay" data-close></div>' +
+      '<div class="pm-panel" role="dialog" aria-modal="true" aria-labelledby="progPmTitle">' +
+        '<button class="pm-close" data-close aria-label="Закрыть / 关闭">✕</button>' +
+        '<div class="pm-cover" id="progPmCover"></div>' +
+        '<div class="pm-body">' +
+          '<h3 class="pm-title" id="progPmTitle"></h3>' +
+          '<p class="pm-sub" id="progPmSub"></p>' +
+          '<p class="pm-lead" id="progPmLead"></p>' +
+          '<div class="pm-tags" id="progPmTags"></div>' +
+          '<p class="pm-h3" id="progPmWeeksH"></p>' +
+          '<ol class="pm-weeks" id="progPmWeeks"></ol>' +
+          '<p class="pm-h3" id="progPmPracH"></p>' +
+          '<div id="progPmPractices"></div>' +
+          '<p class="pm-h3" id="progPmHallsH"></p>' +
+          '<div class="pm-halls" id="progPmHalls"></div>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(modalEl);
+    modalEl.querySelectorAll('[data-close]').forEach(function(el){
+      el.addEventListener('click', closeProgModal);
+    });
+    modalEl.addEventListener('keydown', function(ev){
+      if (ev.key === 'Tab'){
+        var f = modalEl.querySelectorAll('button, input, [href], select, textarea, [tabindex]:not([tabindex="-1"])');
+        f = Array.prototype.filter.call(f, function(el){ return el.offsetParent !== null; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (ev.shiftKey && document.activeElement === first){ ev.preventDefault(); last.focus(); }
+        else if (!ev.shiftKey && document.activeElement === last){ ev.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+  function closeProgModal(){
+    if (!modalEl || modalEl.hidden) return;
+    modalEl.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  function openProgram(idx){
+    var p = PROG[idx];
+    if (!p) return;
+    ensureModal();
+    var L = detectLang();
+    var O = (L === 'zh') ? 'ru' : 'zh';
+    document.getElementById('progPmCover').innerHTML = shapeArt(p.shape, p.bg);
+    document.getElementById('progPmTitle').textContent = t(p.cap, L);
+    document.getElementById('progPmSub').textContent = t(p.cap, O);
+    document.getElementById('progPmLead').textContent = t(p.lead, L);
+    document.getElementById('progPmTags').innerHTML =
+      p.stages.map(function(k){ return '<span class="pm-tag">' + t(STAGES[k], L) + '</span>'; }).join('') +
+      p.elements.map(function(k){ return '<span class="pm-tag el">' + t(ELEMENTS[k], L) + '</span>'; }).join('') +
+      '<span class="pm-tag demo">' + (L === 'zh' ? '示例' : 'Демо') + '</span>';
+    document.getElementById('progPmWeeksH').textContent = (L === 'zh') ? '四周节律' : 'Четыре недели ритма';
+    document.getElementById('progPmWeeks').innerHTML = p.weeks.map(function(w, i){
+      return '<li><span class="wk">' + (i + 1) + '</span><span>' + t(w, L) + '</span></li>';
+    }).join('');
+    document.getElementById('progPmPracH').textContent = (L === 'zh') ? '练习' : 'Практики';
+    document.getElementById('progPmPractices').innerHTML = p.practices.map(function(pr){
+      return '<div class="pm-practice"><h4>' + t(pr.title, L) + '</h4><p>' + t(pr.text, L) + '</p></div>';
+    }).join('');
+    document.getElementById('progPmHallsH').textContent = (L === 'zh') ? '去自己的分馆看看' : 'Читайте в своих библиотеках';
+    var links = HALLS.filter(function(h){
+      return h.stages.some(function(s){ return p.stages.indexOf(s) !== -1; });
+    });
+    document.getElementById('progPmHalls').innerHTML = links.map(function(h){
+      return '<a href="' + h.href + '">' + t(h, L) + '</a>';
+    }).join('');
+
+    lastFocus = document.activeElement;
+    modalEl.hidden = false;
+    document.body.style.overflow = 'hidden';
+    modalEl.querySelector('.pm-close').focus();
+  }
+
+  /* ================= 事件委托（抗 React 重渲染） ================= */
+  function figureIndex(fig){
+    var figs = document.querySelectorAll('#community figure');
+    for (var i = 0; i < figs.length; i++){ if (figs[i] === fig) return i; }
+    return -1;
+  }
+
+  document.addEventListener('click', function(ev){
+    var el = ev.target;
+    if (!el || !el.closest) return;
+    var fig = el.closest('#community figure');
+    if (fig){
+      var idx = figureIndex(fig);
+      if (idx >= 0) openProgram(idx);
+      return;
+    }
+  });
+
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape'){ closeProgModal(); return; }
+    var act = document.activeElement;
+    if ((ev.key === 'Enter' || ev.key === ' ') && act && act.closest && act.closest('#community figure') === act){
+      ev.preventDefault();
+      var idx = figureIndex(act);
+      if (idx >= 0) openProgram(idx);
+    }
+  });
+
+  /* ================= 可点击 affordance（role/tabindex，自动补挂） ================= */
+  function affix(){
+    document.querySelectorAll('#community figure').forEach(function(f){
+      if (f.getAttribute('role') !== 'button'){
+        f.setAttribute('role', 'button');
+        f.setAttribute('tabindex', '0');
+        var cap = f.querySelector('figcaption span');
+        f.setAttribute('aria-label', (cap ? cap.textContent : 'Программа') + ' — открыть / 查看节目');
+      }
+    });
+  }
+  if ('MutationObserver' in window){
+    var mo = new MutationObserver(function(){ affix(); });
+    mo.observe(document.documentElement, { childList:true, subtree:true });
+  }
+  if (document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', affix);
+  }
+  affix();
+})();
+
+</script>
+</body>
 </html>
