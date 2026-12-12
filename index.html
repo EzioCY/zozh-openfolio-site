@@ -171,6 +171,9 @@ Error generating stack: `+s.message+`
 @keyframes vt-out{to{opacity:0;}}
 @keyframes vt-in{from{opacity:0;transform:translateY(12px);}}
 @media(prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none !important;}}
+/* fix(2026-12-12): 长单词（ПРОФЕССИОНАЛЬНАЯ…）撑破馆横幅 —— flex 文字块允许收缩 + 断行/连字符 */
+.lib-banner>div{min-width:0;}
+.lb-kicker,.lb-title,.lb-text{overflow-wrap:anywhere;hyphens:auto;}
 </style>
   </head>
   <body>
