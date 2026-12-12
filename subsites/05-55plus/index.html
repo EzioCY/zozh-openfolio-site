@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ЗОЖ — Библиотека 55+ / ЗОЖ 55+分馆</title>
+<meta name="description" content="Библиотека ЗОЖ 55+: движение, питание и общение для тех, кому за 55. ЗОЖ 55+分馆：给 55 岁以上朋友的运动、饮食、交流小知识。" />
+<style>
+/* ============================================================
+   ЗОЖ · Библиотека 55+ — Riso 母版 × 年龄主题④（55+）
+   米色大字 · 暖木色系 · 动效默认关（reduced-motion 默认）
+   单文件 · 零外部依赖 · 俄中双语
+   ============================================================ */
+:root{
+  --bg:#F2E5C6;
+  --cream:#F2E5C6;
+  --paper:#FBF4E2;
+  --sand:#E8D5A6;
+  --green:#2F6B4F;
+  --red:#D6522F;
+  --ochre:#E0A32E;
+  --ink:#2A2018;
+  --ink-soft:rgba(42,32,24,.76);
+  --ink-line:rgba(42,32,24,.22);
+  --radius:8px;
+  --radius-tiny:4px;
+  --fs-base:19px;
+  --dur:120ms;
+  --dur-fast:120ms;
+  --ease:ease;
+  --bar-h:56px;
+  --shadow-paper:6px 6px 0 rgba(42,32,24,.12);
+  --shadow-green:6px 6px 0 rgba(47,107,79,.35);
+  --shadow-red:6px 6px 0 rgba(214,82,47,.35);
+  --font-head:Georgia,"Times New Roman","Songti SC",serif;
+  --font-body:"Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
+}
+@media (max-width:640px){ :root{ --bar-h:50px; --fs-base:18px; } }
+
+*,*::before,*::after{ margin:0; padding:0; box-sizing:border-box; }
+html{ scroll-behavior:smooth; scroll-padding-top:132px; }
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:var(--fs-base);
+  line-height:1.72;
+  padding-top:var(--bar-h);
+  overflow-x:hidden;
+}
+img,svg{ display:block; max-width:100%; }
+a{ color:var(--ink); }
+button{ font:inherit; color:inherit; cursor:pointer; background:none; border:none; }
+ul{ list-style:none; }
+.sr-only{
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap;
+}
+:focus-visible{ outline:3px solid var(--ink); outline-offset:3px; }
+
+/* 复印机噪点（低对比，全局一层，静态不动） */
+.grain{
+  position:fixed; inset:0; z-index:70; pointer-events:none;
+  opacity:.05; mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- 0. 返回通道（固定基因） ---------- */
+.back-bar{
+  position:fixed; top:0; left:0; right:0; z-index:90;
+  height:var(--bar-h); display:flex; align-items:center; gap:10px;
+  padding:0 20px;
+  background:var(--green); color:var(--paper);
+  font-family:var(--font-body); font-size:18px; font-weight:700;
+  text-decoration:none;
+  border-bottom:2px solid var(--ink);
+  transition:background var(--dur-fast) var(--ease);
+}
+.back-bar:hover,.back-bar:focus-visible{ background:var(--red); }
+
+/* ---------- 1. 顶部导航 ---------- */
+.site-head{
+  position:sticky; top:var(--bar-h); z-index:80;
+  background:var(--paper); border-bottom:2px solid var(--ink);
+}
+.head-inner{
+  max-width:1180px; margin:0 auto; padding:12px 22px;
+  display:flex; align-items:center; gap:18px;
+}
+.logo{
+  font-family:var(--font-head); font-size:1.35rem; font-weight:700;
+  letter-spacing:0; text-decoration:none; white-space:nowrap;
+  text-shadow:2px 2px 0 var(--red);
+}
+.nav{ margin-left:auto; display:flex; align-items:center; gap:20px; }
+.nav > a{
+  position:relative; text-decoration:none;
+  font-family:var(--font-body); font-size:1.02rem; font-weight:700;
+  padding:8px 2px;
+}
+.nav > a::after{
+  content:""; position:absolute; left:0; bottom:2px;
+  width:100%; height:3px; background:var(--green);
+  transform:scaleX(0); transform-origin:left;
+}
+.nav > a:hover::after,.nav > a:focus-visible::after{ transform:scaleX(1); }
+.lang-switch{ display:flex; gap:6px; margin-left:6px; }
+.lang-btn{
+  min-width:52px; min-height:44px; padding:4px 12px;
+  font-family:var(--font-body); font-size:.95rem; font-weight:700;
+  border:2px solid var(--ink); border-radius:var(--radius); background:var(--paper);
+  transition:background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.lang-btn:hover{ background:var(--sand); }
+.lang-btn[aria-pressed="true"]{ background:var(--ink); color:var(--paper); }
+.menu-btn{
+  display:none; margin-left:auto;
+  width:52px; height:52px; border:2px solid var(--ink); border-radius:var(--radius); background:var(--paper);
+  font-size:1.5rem; line-height:1;
+}
+.menu-btn:hover{ background:var(--sand); }
+
+/* ---------- 2. 主视觉（米色大字 + 手撕丝带） ---------- */
+.hero{ border-bottom:3px solid var(--ink); overflow:hidden; }
+.hero-paper{
+  position:relative;
+  min-height:85vh;
+  display:flex; align-items:center; justify-content:center;
+  padding:96px 22px 128px;
+}
+/* 暖砂色横带：平直，托住大字 */
+.hero-field{
+  position:absolute; left:0; right:0; top:22%; bottom:16%;
+  background:var(--sand);
+}
+.hero-title{
+  position:relative; z-index:3;
+  font-family:var(--font-head); font-weight:700;
+  font-size:clamp(3.2rem,10.5vw,8.6rem);
+  line-height:1.02; letter-spacing:.01em;
+  text-align:center;
+  color:var(--green);
+  text-shadow:6px 6px 0 var(--red);
+}
+
+/* 手撕丝带（赤陶红，暖木色套色错位影） */
+.ribbon-holder{ position:absolute; z-index:4; left:-2%; right:-2%; top:56%; pointer-events:none; }
+.ribbon-svg{ width:104%; height:150px; overflow:visible; }
+.ribbon-text{ font-family:var(--font-head); font-weight:700; fill:var(--paper); letter-spacing:.05em; }
+.ribbon-text.main{ font-size:31px; }
+.ribbon-text.sub{ font-size:21px; }
+
+/* 大字信息卡（圆角纸片，不旋转） */
+.info-cards{ position:absolute; inset:0; z-index:5; pointer-events:none; }
+.info-card{
+  position:absolute; pointer-events:auto;
+  background:var(--paper); border:2px solid var(--ink-line); border-radius:var(--radius);
+  padding:16px 20px 14px; max-width:260px;
+  box-shadow:var(--shadow-paper);
+  transition:border-color var(--dur-fast) var(--ease);
+}
+.info-card:hover{ border-color:var(--green); }
+.ic-main{
+  display:block; font-family:var(--font-head); font-size:1.18rem; font-weight:700;
+  line-height:1.3;
+}
+.ic-sub{ display:block; margin-top:4px; font-size:.95rem; color:var(--ink-soft); }
+.ic-1{ left:5%; top:10%; }
+.ic-2{ right:5%; top:13%; }
+.ic-3{ right:9%; bottom:19%; }
+
+/* 印刷标记（静态） */
+.reg-cross{ position:absolute; z-index:6; top:18px; left:22px; }
+.color-bar{
+  position:absolute; z-index:6; bottom:18px; right:22px;
+  display:flex; align-items:center; gap:6px;
+}
+.color-bar .cb-chip{ width:22px; height:14px; border:1.5px solid var(--ink); }
+.color-bar .cb-text{
+  margin-left:6px; font-family:var(--font-body); font-size:.72rem;
+  letter-spacing:.14em; text-transform:uppercase; color:var(--ink);
+}
+
+.hero-copy{
+  position:absolute; z-index:6; left:24px; bottom:22px;
+  font-family:var(--font-head); font-size:1.22rem; font-weight:700;
+}
+.hero-scroll{
+  position:absolute; z-index:6; right:24px; bottom:64px;
+  font-family:var(--font-body); font-size:.98rem; font-weight:700;
+  letter-spacing:.06em; color:var(--ink-soft);
+}
+
+/* 跨页过渡：保留基因，但按主题④即时切换（动效默认关） */
+@view-transition{ navigation:auto; }
+::view-transition-old(root),::view-transition-new(root){ animation:none !important; }
+
+/* ---------- 内容区 ---------- */
+.zone{ padding:72px 22px; border-bottom:2px solid var(--ink-line); }
+.wrap{ max-width:1180px; margin:0 auto; }
+.zone-head{
+  display:flex; align-items:flex-end; justify-content:space-between;
+  gap:16px; flex-wrap:wrap; margin-bottom:32px;
+  border-top:3px solid var(--ink); padding-top:20px;
+}
+.zone-title{
+  font-family:var(--font-head); font-weight:700;
+  font-size:clamp(2rem,4.6vw,2.95rem); line-height:1.18;
+  letter-spacing:.01em;
+}
+.zone-title .zh{
+  display:block; margin-top:8px;
+  font-family:var(--font-body); font-size:1.08rem; font-weight:400;
+  letter-spacing:0; color:var(--ink-soft);
+}
+.chip-demo{
+  font-family:var(--font-body); font-size:.82rem; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase;
+  border:2px solid var(--ink); border-radius:var(--radius); padding:8px 14px; color:var(--ink);
+  background:var(--paper); box-shadow:3px 3px 0 var(--ochre);
+}
+
+/* ---------- 4a. 大搜索框（大字大触控） ---------- */
+.search-row{ display:flex; gap:14px; align-items:stretch; }
+.search-input{
+  flex:1; min-height:76px; padding:12px 26px;
+  font-family:var(--font-body); font-size:1.38rem; color:var(--ink);
+  background:var(--paper); border:2.5px solid var(--ink); border-radius:var(--radius);
+}
+.search-input::placeholder{ color:var(--ink-soft); }
+.search-input:focus{ outline:none; border-color:var(--green); box-shadow:0 0 0 3px rgba(47,107,79,.28); }
+.btn-clear{
+  width:76px; min-height:76px; border:2.5px solid var(--ink); border-radius:var(--radius); background:var(--paper);
+  font-family:var(--font-body); font-size:1.4rem;
+  transition:background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.btn-clear:hover{ background:var(--green); color:var(--paper); }
+
+.filters{ margin-top:26px; display:flex; flex-direction:column; gap:14px; }
+.pill-row{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.row-label{
+  font-family:var(--font-body); font-size:.88rem; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft);
+  min-width:110px;
+}
+.pill{
+  min-height:52px; padding:8px 20px;
+  font-family:var(--font-body); font-size:1.02rem; font-weight:700;
+  border:2px solid var(--ink); border-radius:var(--radius); background:var(--paper); color:var(--ink);
+  transition:background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
+}
+.pill:hover{ background:var(--sand); border-color:var(--green); }
+.pill[aria-pressed="true"]{ background:var(--green); color:var(--paper); border-color:var(--ink); }
+.count-line{
+  margin-top:22px; font-size:1.08rem; color:var(--ink-soft);
+  border-left:5px solid var(--green); padding-left:14px;
+}
+
+/* ---------- 4b. 三支柱大卡 ---------- */
+.pillar-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.pillar-card{
+  border:2px solid var(--ink); border-radius:var(--radius); padding:30px 26px 32px;
+  box-shadow:var(--shadow-paper);
+  transition:border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.pillar-card:hover{ box-shadow:var(--shadow-green); }
+.p-move{ background:var(--green); }
+.p-eat{ background:var(--paper); }
+.p-eat .pillar-body h3{ color:var(--ink); }
+.p-eat .pillar-body .lead{ color:var(--ink-soft); }
+.p-eat .pillar-body li{ color:var(--ink); }
+.p-eat .pillar-body li::before{ background:var(--red); }
+.p-eat .pillar-menu-btn{ border-color:var(--ink); color:var(--ink); }
+.p-eat .pillar-menu-btn:hover{ background:var(--ink); color:var(--paper); }
+.p-friend{ background:var(--red); }
+.p-friend:hover{ box-shadow:var(--shadow-red); }
+.pillar-art{ margin-bottom:20px; }
+.pillar-body h3{
+  font-family:var(--font-head); font-size:1.85rem; font-weight:700;
+  letter-spacing:.01em; color:var(--paper);
+}
+.pillar-body .lead{ margin:10px 0 18px; font-size:1.14rem; color:rgba(251,244,226,.95); }
+.pillar-body ul{ display:flex; flex-direction:column; gap:11px; }
+.pillar-body li{
+  position:relative; padding-left:26px;
+  color:var(--paper); font-size:1.08rem; line-height:1.6;
+}
+.pillar-body li::before{
+  content:""; position:absolute; left:0; top:.62em;
+  width:12px; height:12px; border-radius:50%; background:var(--paper);
+}
+
+/* ---------- 4c. 本周新内容 ---------- */
+.cards-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.content-card{
+  display:flex; flex-direction:column; text-align:left;
+  border:2px solid var(--ink-line); border-radius:var(--radius); background:var(--paper);
+  box-shadow:var(--shadow-paper);
+  transition:border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.content-card:hover{ border-color:var(--green); box-shadow:var(--shadow-green); }
+.cc-cover{
+  position:relative; display:flex; align-items:center; justify-content:center;
+  min-height:132px; border-bottom:2px solid var(--ink-line);
+  border-radius:6px 6px 0 0;
+}
+.c-move{ background:var(--green); }
+.c-eat{ background:var(--sand); }
+.c-friend{ background:var(--red); }
+.cc-badge{
+  position:absolute; top:12px; left:12px;
+  background:var(--red); color:var(--paper);
+  font-family:var(--font-body); font-size:.82rem; font-weight:700;
+  letter-spacing:.1em; text-transform:uppercase;
+  padding:5px 12px; border:2px solid var(--ink); border-radius:var(--radius-tiny);
+}
+.c-move .cc-badge{ background:var(--paper); color:var(--ink); }
+.cc-body{ padding:22px 22px 24px; display:flex; flex-direction:column; gap:12px; flex:1; }
+.cc-body h3{
+  font-family:var(--font-head); font-size:1.42rem; font-weight:700;
+  line-height:1.32; letter-spacing:.01em;
+}
+.cc-summary{ font-size:1.05rem; line-height:1.65; color:var(--ink-soft); flex:1; }
+.cc-tags{ display:flex; gap:9px; flex-wrap:wrap; }
+.tag{
+  font-family:var(--font-body); font-size:.82rem; font-weight:700;
+  border:2px solid var(--ink-line); border-radius:var(--radius-tiny); padding:4px 11px; background:var(--cream);
+}
+.tag.t-ctx{ background:var(--ink); color:var(--paper); border-color:var(--ink); }
+
+.empty-state{
+  margin-top:30px; padding:36px 26px; text-align:center;
+  border:3px dashed var(--ink-line); border-radius:var(--radius); background:var(--paper);
+}
+.empty-state p{ font-size:1.18rem; margin-bottom:18px; }
+.btn-reset{
+  min-height:56px; padding:10px 28px;
+  font-family:var(--font-body); font-size:1.08rem; font-weight:700;
+  border:2px solid var(--ink); border-radius:var(--radius); background:var(--green); color:var(--paper);
+  transition:background var(--dur-fast) var(--ease);
+}
+.btn-reset:hover{ background:var(--ink); }
+
+/* ---------- 4d. 活动 ---------- */
+.event-list{ display:flex; flex-direction:column; gap:20px; }
+.event-row{
+  display:flex; align-items:center; gap:26px;
+  border:2px solid var(--ink-line); border-radius:var(--radius); background:var(--paper); padding:22px 26px;
+  box-shadow:var(--shadow-paper);
+}
+.event-date{
+  flex:0 0 104px; text-align:center;
+  background:var(--green); color:var(--paper);
+  border:2px solid var(--ink); border-radius:var(--radius); padding:12px 8px;
+}
+.ed-day{
+  display:block; font-family:var(--font-head); font-size:2.4rem; font-weight:700; line-height:1;
+}
+.ed-mon{
+  display:block; margin-top:5px;
+  font-family:var(--font-body); font-size:.86rem; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase;
+}
+.event-info{ flex:1; }
+.event-info h3{
+  font-family:var(--font-head); font-size:1.45rem; font-weight:700;
+  letter-spacing:.01em;
+}
+.ev-place{ margin-top:5px; font-size:1.05rem; color:var(--ink-soft); }
+.ev-seats{
+  margin-top:8px; display:inline-block;
+  font-family:var(--font-body); font-size:.92rem; font-weight:700;
+  border-bottom:3px solid var(--red); padding-bottom:2px;
+}
+.btn-signup{
+  flex:0 0 auto; min-height:60px; padding:12px 30px;
+  font-family:var(--font-body); font-size:1.18rem; font-weight:700;
+  background:var(--green); color:var(--paper); border:2px solid var(--ink); border-radius:var(--radius);
+  transition:background var(--dur-fast) var(--ease);
+}
+.btn-signup:hover:not(:disabled){ background:var(--ink); }
+.btn-signup:disabled{
+  background:var(--paper); color:var(--ink-soft); cursor:not-allowed;
+  border-style:dashed;
+}
+
+/* ---------- 4e. 自己人提示（米色纸底，暖色点缀） ---------- */
+.tips-zone{ background:var(--cream); }
+.tips-box{
+  background:var(--paper); border:2px solid var(--ink-line); border-radius:var(--radius);
+  padding:42px 38px 44px; box-shadow:var(--shadow-paper);
+}
+.tips-box h2{
+  font-family:var(--font-head); font-size:clamp(1.9rem,4vw,2.6rem);
+  font-weight:700; letter-spacing:.01em;
+  color:var(--ink);
+}
+.tips-box .pb-lead{ margin:12px 0 30px; color:var(--ink-soft); font-size:1.14rem; }
+.tips-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.tip{ border:2px solid var(--ink-line); border-radius:var(--radius); padding:24px 24px 26px; background:rgba(47,107,79,.07); }
+.tip-num{
+  display:inline-flex; align-items:center; justify-content:center;
+  width:46px; height:46px; margin-bottom:14px; border-radius:50%;
+  background:var(--red); color:var(--paper);
+  font-family:var(--font-head); font-size:1.4rem; font-weight:700;
+}
+.tip h3{
+  font-family:var(--font-head); font-size:1.38rem; font-weight:700;
+  letter-spacing:.01em; color:var(--ink);
+}
+.tip p{ margin-top:10px; font-size:1.05rem; line-height:1.65; color:var(--ink-soft); }
+
+/* ---------- 4f. 公告 + 4g. 编辑部说明 ---------- */
+.announce-list{ display:flex; flex-direction:column; }
+.announce{
+  display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;
+  padding:18px 4px; border-bottom:1.5px solid var(--ink-line);
+}
+.announce:first-child{ border-top:2px solid var(--ink); }
+.an-pin{
+  font-family:var(--font-body); font-size:.82rem; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase;
+  background:var(--ochre); color:var(--ink); border:2px solid var(--ink); border-radius:var(--radius-tiny);
+  padding:4px 12px;
+}
+.an-date{
+  font-family:var(--font-body); font-size:.92rem; font-weight:700;
+  letter-spacing:.1em; color:var(--ink-soft);
+}
+.an-title{ flex:1; min-width:220px; font-size:1.14rem; }
+.editorial{
+  margin-top:42px; border:2px solid var(--ink-line); border-radius:var(--radius); background:var(--paper);
+  padding:32px 32px 34px; box-shadow:var(--shadow-paper);
+}
+.editorial h2{
+  font-family:var(--font-head); font-size:1.65rem; font-weight:700;
+  letter-spacing:.01em; margin-bottom:16px;
+}
+.editorial ul{ display:flex; flex-direction:column; gap:10px; }
+.editorial li{ position:relative; padding-left:26px; font-size:1.08rem; }
+.editorial li::before{
+  content:""; position:absolute; left:0; top:.62em;
+  width:11px; height:11px; background:var(--green); border-radius:2px;
+}
+
+/* ---------- 5. 页脚 ---------- */
+.site-foot{
+  background:var(--ink); color:var(--paper);
+  border-top:6px solid var(--red);
+}
+.foot-inner{
+  max-width:1180px; margin:0 auto; padding:48px 22px 56px;
+  display:flex; flex-direction:column; gap:12px;
+}
+.foot-brand{
+  font-family:var(--font-head); font-size:1.6rem; font-weight:700;
+  letter-spacing:.01em;
+}
+.foot-slogan{
+  font-family:var(--font-body); font-size:.98rem; font-weight:700;
+  letter-spacing:.12em; text-transform:uppercase; color:rgba(251,244,226,.85);
+}
+.foot-back{
+  align-self:flex-start; margin-top:10px;
+  color:var(--paper); font-family:var(--font-body); font-size:1.02rem; font-weight:700;
+  text-decoration:none; border-bottom:3px solid var(--red); padding-bottom:2px;
+}
+.foot-back:hover{ border-bottom-color:var(--ochre); }
+.foot-note{
+  margin-top:16px; font-size:.98rem; line-height:1.65;
+  color:rgba(251,244,226,.75); max-width:760px;
+}
+
+/* ---------- 三支柱二级菜单 + 主题筛选 chip ---------- */
+.pillar-card{ cursor:pointer; }
+.pillar-menu-btn{
+  margin-top:22px; width:100%; min-height:56px;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:12px 18px; border:2px solid var(--paper); border-radius:var(--radius);
+  font-family:var(--font-body); font-size:1.02rem; font-weight:700;
+  color:var(--paper); background:transparent;
+  transition:background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.pillar-menu-btn:hover{ background:var(--paper); color:var(--ink); }
+.topic-chip{
+  display:inline-flex; align-items:center; gap:8px; margin-top:14px;
+  min-height:48px; padding:6px 18px;
+  font-family:var(--font-body); font-size:.92rem; font-weight:700;
+  border:2px solid var(--ink); border-radius:var(--radius); background:var(--ochre); color:var(--ink);
+  transition:background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.topic-chip:hover{ background:var(--ink); color:var(--paper); }
+.pmenu-hint{ margin:12px 0 4px; color:var(--ink-soft); font-size:1.05rem; }
+.pmenu-list{ display:flex; flex-direction:column; gap:12px; margin:20px 0 26px; }
+.pmenu-item{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  width:100%; min-height:62px; padding:12px 18px; text-align:left;
+  border:2px solid var(--ink); border-radius:var(--radius); background:var(--paper);
+  font-family:var(--font-body); font-size:1.12rem; font-weight:700;
+  transition:background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.pmenu-item:hover{ background:var(--green); color:var(--paper); }
+.pmenu-item .pm-count{ font-size:.88rem; letter-spacing:.06em; border:2px solid currentColor; border-radius:var(--radius-tiny); padding:3px 11px; }
+.pmenu-all{
+  width:100%; min-height:58px; padding:12px 24px;
+  display:flex; align-items:center; justify-content:space-between;
+  font-family:var(--font-body); font-size:1.08rem; font-weight:700;
+  border:2px solid var(--ink); border-radius:var(--radius); background:var(--ink); color:var(--paper);
+  transition:background var(--dur-fast) var(--ease);
+}
+.pmenu-all:hover{ background:var(--green); }
+
+/* ---------- 弹层 ---------- */
+.modal{
+  position:fixed; inset:0; z-index:100;
+  display:flex; align-items:center; justify-content:center; padding:22px;
+}
+.modal[hidden]{ display:none; }
+.modal-overlay{ position:absolute; inset:0; background:rgba(42,32,24,.58); }
+.modal-panel{
+  position:relative; z-index:1;
+  width:min(700px,100%); max-height:84vh; overflow-y:auto;
+  background:var(--paper); border:3px solid var(--ink); border-radius:12px;
+  padding:40px 36px 42px; box-shadow:10px 10px 0 rgba(47,107,79,.3);
+}
+.modal-close{
+  position:absolute; top:16px; right:16px;
+  width:52px; height:52px; border:2px solid var(--ink); border-radius:var(--radius); background:var(--red);
+  color:var(--paper); font-family:var(--font-body); font-size:1.25rem; font-weight:700;
+  transition:background var(--dur-fast) var(--ease);
+}
+.modal-close:hover{ background:var(--ink); }
+.modal-panel h2{
+  font-family:var(--font-head); font-size:clamp(1.8rem,3.6vw,2.35rem);
+  font-weight:700; line-height:1.25; letter-spacing:.01em;
+}
+.modal-tags{ display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 20px; }
+.modal-body p{ margin-bottom:16px; font-size:1.12rem; line-height:1.7; }
+.hack-note{
+  margin-top:26px; background:var(--green); color:var(--paper);
+  border:2px solid var(--ink); border-radius:var(--radius); padding:22px 24px;
+}
+.hack-note h3{
+  font-family:var(--font-head); font-size:1.28rem; font-weight:700;
+  letter-spacing:.01em; margin-bottom:8px;
+}
+.hack-note p{ font-size:1.08rem; line-height:1.65; }
+
+/* 表单（大字大触控） */
+.form-field{ display:flex; flex-direction:column; gap:7px; margin-bottom:18px; }
+.form-field label{ font-family:var(--font-body); font-size:1rem; font-weight:700; }
+.form-field input{
+  min-height:60px; padding:10px 18px; font-family:var(--font-body); font-size:1.22rem;
+  border:2px solid var(--ink); border-radius:6px; background:var(--cream);
+}
+.form-field input:focus{ outline:none; border-color:var(--green); box-shadow:0 0 0 3px rgba(47,107,79,.28); }
+.form-field input.err{ border-color:var(--red); box-shadow:0 0 0 3px rgba(214,82,47,.28); }
+.form-ok{
+  margin-top:18px; padding:20px 22px;
+  background:var(--green); color:var(--paper); border:2px solid var(--ink); border-radius:var(--radius);
+  font-family:var(--font-body); font-size:1.08rem; font-weight:700; line-height:1.6;
+}
+
+/* ---------- 滚动揭示（主题④：动效默认关，代码基因保留、默认不启用） ---------- */
+.reveal.pre{ opacity:0; transform:translateY(22px); }
+.reveal.pre.in{
+  opacity:1; transform:none;
+  transition:opacity var(--dur) var(--ease), transform var(--dur) var(--ease);
+  transition-delay:var(--rd,0s);
+}
+
+/* ---------- 减少动态偏好（主题④默认即此状态） ---------- */
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  .reveal.pre{ opacity:1; transform:none; transition:none; }
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1020px){
+  .pillar-grid{ grid-template-columns:1fr; }
+  .cards-grid{ grid-template-columns:repeat(2,1fr); }
+  .tips-grid{ grid-template-columns:1fr; }
+}
+@media (max-width:860px){
+  .nav{
+    display:none; position:absolute; top:100%; left:0; right:0;
+    flex-direction:column; align-items:stretch; gap:0;
+    background:var(--paper); border-bottom:2px solid var(--ink);
+    padding:8px 18px 16px;
+  }
+  .nav.open{ display:flex; }
+  .nav > a{ padding:16px 4px; min-height:56px; border-bottom:1.5px solid var(--ink-line); }
+  .menu-btn{ display:block; }
+  .lang-switch{ margin:14px 0 0; }
+  .lang-btn{ flex:1; min-height:56px; }
+  .hero-paper{ min-height:78vh; padding:84px 18px 116px; }
+  .hero-field{ top:18%; bottom:18%; }
+  .info-card{ max-width:200px; padding:13px 15px 12px; }
+  .ic-main{ font-size:1.02rem; }
+  .ic-sub{ font-size:.86rem; }
+  .ribbon-text.main{ font-size:23px; }
+  .ribbon-text.sub{ font-size:15px; }
+}
+@media (max-width:760px){
+  .ic-3{ display:none; }
+  .ic-1{ left:4%; top:8%; }
+  .ic-2{ right:4%; top:10%; }
+}
+@media (max-width:640px){
+  .zone{ padding:52px 16px; }
+  .hero-title{ text-shadow:4px 4px 0 var(--red); }
+  .hero-copy{ font-size:1.02rem; left:16px; bottom:18px; }
+  .hero-scroll{ right:16px; bottom:56px; }
+  .search-row{ flex-direction:column; }
+  .btn-clear{ width:100%; min-height:60px; }
+  .pill-row{ flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; }
+  .pill-row .row-label{ position:sticky; left:0; background:var(--bg); z-index:1; min-width:92px; }
+  .pill{ flex:0 0 auto; }
+  .cards-grid{ grid-template-columns:1fr; }
+  .event-row{ flex-direction:column; align-items:stretch; gap:16px; }
+  .event-date{ flex:none; display:flex; align-items:baseline; gap:12px; justify-content:center; }
+  .btn-signup{ width:100%; }
+  .modal-panel{ padding:32px 22px 34px; }
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- 0. 返回通道 -->
+<a class="back-bar" href="https://eziocy.github.io/zozh-openfolio-site/">
+  <span class="back-arrow">←</span>
+  <span>Вернуться в главный зал / 返回图书馆门厅</span>
+</a>
+
+<!-- 1. 顶部导航 -->
+<header class="site-head">
+  <div class="head-inner">
+    <a class="logo" href="#top">ЗОЖ · 55+</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" aria-label="Меню / 菜单">☰</button>
+    <nav class="nav" id="mainNav" aria-label="Основная навигация / 主导航">
+      <a href="#dvizhenie" data-ru="Движение" data-zh="运动">Движение</a>
+      <a href="#pitanie" data-ru="Питание" data-zh="饮食">Питание</a>
+      <a href="#obschenie" data-ru="Общение" data-zh="交流">Общение</a>
+      <a href="#new-content" data-jump-context="progulki" data-ru="Прогулки" data-zh="散步">Прогулки</a>
+      <a href="#events" data-ru="Мероприятия" data-zh="活动">Мероприятия</a>
+      <div class="lang-switch" role="group" aria-label="Язык / 语言">
+        <button class="lang-btn" data-lang="ru" aria-pressed="true">RU</button>
+        <button class="lang-btn" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 2. 主视觉（米色大字 + 手撕丝带） -->
+  <section class="hero" aria-label="Главный экран / 主视觉">
+    <div class="hero-paper" id="heroPaper">
+      <div class="hero-field" aria-hidden="true"></div>
+
+      <h1 class="hero-title"><span id="heroWord" data-ru="ЦВЕТИТЕ!" data-zh="越活越精神！">ЦВЕТИТЕ!</span></h1>
+
+      <div class="ribbon-holder" id="ribbonHolder">
+        <svg class="ribbon-svg" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <path id="ribbonPath" d="M-20,66 C200,48 420,84 640,62 C840,42 1020,78 1220,54 L1220,106 C1020,130 840,94 640,114 C420,134 200,100 -20,118 Z" />
+            <path id="ribbonTextPath" d="M-20,98 C200,80 420,116 640,94 C840,74 1020,110 1220,86" />
+          </defs>
+          <use href="#ribbonPath" fill="#2A2018" transform="translate(8,8)" />
+          <use href="#ribbonPath" fill="#D6522F" />
+          <text class="ribbon-text main">
+            <textPath href="#ribbonTextPath" startOffset="8%">БИБЛИОТЕКА 55+</textPath>
+          </text>
+          <text class="ribbon-text sub">
+            <textPath href="#ribbonTextPath" startOffset="52%">55+分馆</textPath>
+          </text>
+        </svg>
+      </div>
+
+      <div class="info-cards" id="infoCards">
+        <figure class="info-card ic-1">
+          <span class="ic-main">Прогулка каждый день</span>
+          <span class="ic-sub">每天散步</span>
+        </figure>
+        <figure class="info-card ic-2">
+          <span class="ic-main">Зарядка по утрам</span>
+          <span class="ic-sub">早起动一动</span>
+        </figure>
+        <figure class="info-card ic-3">
+          <span class="ic-main">Встречи с друзьями</span>
+          <span class="ic-sub">常和朋友见面</span>
+        </figure>
+      </div>
+
+      <!-- 印刷标记：套准十字 / 色条 -->
+      <svg class="reg-cross" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="12" fill="none" stroke="#2A2018" stroke-width="2"/>
+        <path d="M22 2 L22 42 M2 22 L42 22" stroke="#2A2018" stroke-width="2"/>
+      </svg>
+      <div class="color-bar" aria-hidden="true">
+        <span class="cb-chip" style="background:#D6522F"></span>
+        <span class="cb-chip" style="background:#2F6B4F"></span>
+        <span class="cb-chip" style="background:#2A2018"></span>
+        <span class="cb-chip" style="background:#F2E5C6"></span>
+        <span class="cb-text">CMYK · RISO / 2026</span>
+      </div>
+
+      <p class="hero-copy" data-ru="Живи. Двигайся. Улыбайся. ↘" data-zh="生活。动起来。笑一笑。↘">Живи. Двигайся. Улыбайся. ↘</p>
+      <p class="hero-scroll" data-ru="Листай вниз ↓" data-zh="往下翻 ↓">Листай вниз ↓</p>
+    </div>
+  </section>
+
+  <!-- 4a. 大搜索框 -->
+  <section class="zone" id="search" aria-label="Поиск / 搜索">
+    <div class="wrap">
+      <div class="zone-head reveal">
+        <h2 class="zone-title">
+          <span data-ru="Найди своё" data-zh="找到适合你的">Найди своё</span>
+          <span class="zh" data-ru="Поиск · Фильтры · Находки" data-zh="搜索 · 筛选 · 发现">搜索 · 筛选 · 发现</span>
+        </h2>
+        <span class="chip-demo" data-ru="Демонстрационный контент" data-zh="示例内容">Демонстрационный контент</span>
+      </div>
+      <div class="search-row reveal">
+        <input class="search-input" id="searchInput" type="search" autocomplete="off"
+               placeholder="Найди своё…" data-ru-ph="Найди своё…" data-zh-ph="找找看…"
+               aria-label="Поиск по материалам / 搜索内容" />
+        <button class="btn-clear" id="btnClearTop" aria-label="Очистить / 清空">✕</button>
+      </div>
+      <div class="filters reveal">
+        <div class="pill-row" id="pillarFilters" role="group" aria-label="Направление / 方向">
+          <span class="row-label" data-ru="Направление" data-zh="方向">Направление</span>
+          <button class="pill pill-pillar" data-pillar="all" aria-pressed="true" data-ru="Всё" data-zh="全部">Всё</button>
+          <button class="pill pill-pillar" data-pillar="move" aria-pressed="false" data-ru="Движение · 运动" data-zh="运动 · Движение">Движение · 运动</button>
+          <button class="pill pill-pillar" data-pillar="eat" aria-pressed="false" data-ru="Питание · 饮食" data-zh="饮食 · Питание">Питание · 饮食</button>
+          <button class="pill pill-pillar" data-pillar="obschenie" aria-pressed="false" data-ru="Общение · 交流" data-zh="交流 · Общение">Общение · 交流</button>
+        </div>
+        <div class="pill-row" id="contextFilters" role="group" aria-label="Ситуация / 情境">
+          <span class="row-label" data-ru="Ситуация" data-zh="情境">Ситуация</span>
+          <button class="pill pill-context" data-context="all" aria-pressed="true" data-ru="Всё" data-zh="全部">Всё</button>
+          <button class="pill pill-context" data-context="doma" aria-pressed="false" data-ru="Дом · 家里" data-zh="家里 · Дом">Дом · 家里</button>
+          <button class="pill pill-context" data-context="progulki" aria-pressed="false" data-ru="Прогулки · 散步" data-zh="散步 · Прогулки">Прогулки · 散步</button>
+          <button class="pill pill-context" data-context="dacha" aria-pressed="false" data-ru="Дача · 菜园" data-zh="菜园 · Дача">Дача · 菜园</button>
+          <button class="pill pill-context" data-context="vnuchata" aria-pressed="false" data-ru="Внучата · 带孙" data-zh="带孙 · Внучата">Внучата · 带孙</button>
+        </div>
+      </div>
+      <p class="count-line" id="countLine" aria-live="polite"></p>
+      <button class="topic-chip" id="topicChip" hidden></button>
+    </div>
+  </section>
+
+  <!-- 4b. 三支柱大卡 -->
+  <section class="zone" id="pillars" aria-label="Три опоры / 三支柱">
+    <div class="wrap">
+      <h2 class="sr-only">Три опоры / 三支柱</h2>
+      <div class="pillar-grid">
+        <article class="pillar-card p-move reveal" id="dvizhenie" data-pillar="move">
+          <div class="pillar-art">
+            <svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true">
+              <path d="M12 90 C36 66 46 42 60 30 C78 14 104 18 122 34" stroke="#FBF4E2" stroke-width="7" fill="none" stroke-linecap="round"/>
+              <circle cx="118" cy="34" r="15" fill="none" stroke="#FBF4E2" stroke-width="5"/>
+              <path d="M30 96 L60 96 M84 96 L114 96" stroke="#FBF4E2" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="pillar-body">
+            <h3 data-ru="Движение" data-zh="运动">Движение</h3>
+            <p class="lead" data-ru="Двигайся в своём темпе" data-zh="按自己的节奏动">Двигайся в своём темпе</p>
+            <ul>
+              <li data-ru="Прогулка каждый день" data-zh="每天散步">Прогулка каждый день</li>
+              <li data-ru="Зарядка без спешки" data-zh="晨练慢慢来">Зарядка без спешки</li>
+              <li data-ru="Лестница — если легко" data-zh="走楼梯，量力而行">Лестница — если легко</li>
+            </ul>
+            <button class="pillar-menu-btn" data-pillar-menu="move"><span data-ru="Меню направления" data-zh="方向二级菜单">Меню направления</span> →</button>
+          </div>
+        </article>
+
+        <article class="pillar-card p-eat reveal" id="pitanie" data-pillar="eat">
+          <div class="pillar-art">
+            <svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true">
+              <circle cx="75" cy="55" r="38" fill="none" stroke="#2A2018" stroke-width="6"/>
+              <path d="M75 17 L75 93 M37 55 L113 55" stroke="#2A2018" stroke-width="5"/>
+              <rect x="97" y="30" width="18" height="18" fill="#D6522F" stroke="#2A2018" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="pillar-body">
+            <h3 data-ru="Питание" data-zh="饮食">Питание</h3>
+            <p class="lead" data-ru="Ешь с удовольствием" data-zh="吃得开心">Ешь с удовольствием</p>
+            <ul>
+              <li data-ru="Завтрак каждый день" data-zh="每天吃早餐">Завтрак каждый день</li>
+              <li data-ru="Овощи и фрукты каждый день" data-zh="每天有蔬果">Овощи и фрукты каждый день</li>
+              <li data-ru="Вода всегда под рукой" data-zh="水就在手边">Вода всегда под рукой</li>
+            </ul>
+            <button class="pillar-menu-btn" data-pillar-menu="eat"><span data-ru="Меню направления" data-zh="方向二级菜单">Меню направления</span> →</button>
+          </div>
+        </article>
+
+        <article class="pillar-card p-friend reveal" id="obschenie" data-pillar="obschenie">
+          <div class="pillar-art">
+            <svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true">
+              <rect x="14" y="16" width="62" height="40" fill="none" stroke="#FBF4E2" stroke-width="5"/>
+              <rect x="58" y="44" width="62" height="40" fill="#FBF4E2" stroke="#2A2018" stroke-width="4"/>
+              <path d="M30 56 L30 70 L46 56" fill="none" stroke="#FBF4E2" stroke-width="5"/>
+              <rect x="70" y="56" width="38" height="5" fill="#2A2018"/>
+              <rect x="70" y="67" width="24" height="5" fill="#2A2018"/>
+            </svg>
+          </div>
+          <div class="pillar-body">
+            <h3 data-ru="Общение" data-zh="交流">Общение</h3>
+            <p class="lead" data-ru="Не оставайся один" data-zh="别一个人闷着">Не оставайся один</p>
+            <ul>
+              <li data-ru="Звони старым друзьям" data-zh="常给老朋友打电话">Звони старым друзьям</li>
+              <li data-ru="Хобби и кружки" data-zh="找个爱好或社团">Хобби и кружки</li>
+              <li data-ru="Проси о помощи" data-zh="需要帮忙就开口">Проси о помощи</li>
+            </ul>
+            <button class="pillar-menu-btn" data-pillar-menu="obschenie"><span data-ru="Меню направления" data-zh="方向二级菜单">Меню направления</span> →</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4c. 本周新内容 -->
+  <section class="zone" id="new-content" aria-label="Новое на неделе / 本周新内容">
+    <div class="wrap">
+      <div class="zone-head reveal">
+        <h2 class="zone-title">
+          <span data-ru="Новое на неделе" data-zh="本周新内容">Новое на неделе</span>
+          <span class="zh" data-ru="Открой карточку — внутри всё" data-zh="点开小卡，读完整内容">点开小卡，读完整内容</span>
+        </h2>
+      </div>
+      <div class="cards-grid" id="cardsGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <p data-ru="Ничего. Попробуй другой запрос" data-zh="没有。换个词试试">Ничего. Попробуй другой запрос</p>
+        <button class="btn-reset" id="btnReset" data-ru="Сбросить фильтры" data-zh="清空筛选">Сбросить фильтры</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4d. 活动 -->
+  <section class="zone" id="events" aria-label="Мероприятия / 活动">
+    <div class="wrap">
+      <div class="zone-head reveal">
+        <h2 class="zone-title">
+          <span data-ru="Мероприятия" data-zh="活动">Мероприятия</span>
+          <span class="zh" data-ru="Встречаемся вживую" data-zh="见面聚一聚">见面聚一聚</span>
+        </h2>
+      </div>
+      <div class="event-list" id="eventList"></div>
+    </div>
+  </section>
+
+  <!-- 4e. 自己人提示 -->
+  <section class="zone tips-zone" id="tips" aria-label="Советы от своих / 自己人的提示">
+    <div class="wrap">
+      <div class="tips-box reveal">
+        <h2 data-ru="Советы от своих" data-zh="自己人的提示">Советы от своих</h2>
+        <p class="pb-lead" data-ru="То, что помогает нам. Без нравоучений." data-zh="都是自己用得上的。不说教。">То, что помогает нам. Без нравоучений.</p>
+        <div class="tips-grid">
+          <div class="tip reveal">
+            <span class="tip-num">1</span>
+            <h3 data-ru="В своём темпе" data-zh="按自己的节奏">В своём темпе</h3>
+            <p data-ru="Не гонись за чужими нормами: регулярная прогулка в удобном ритме лучше, чем «через не могу»." data-zh="别跟别人的标准较劲：按舒服的节奏常走走，比咬牙硬撑强。">Не гонись за чужими нормами: регулярная прогулка в удобном ритме лучше, чем «через не могу».</p>
+          </div>
+          <div class="tip reveal">
+            <span class="tip-num">2</span>
+            <h3 data-ru="Распорядок дня" data-zh="一天的节奏">Распорядок дня</h3>
+            <p data-ru="Сон, еда и прогулка примерно в одно время — так телу проще, а день складывается сам." data-zh="睡觉、吃饭、散步大致固定时间——身体省力，一天自己就顺了。">Сон, еда и прогулка примерно в одно время — так телу проще, а день складывается сам.</p>
+          </div>
+          <div class="tip reveal">
+            <span class="tip-num">3</span>
+            <h3 data-ru="Если тревожно" data-zh="心里不安的时候">Если тревожно</h3>
+            <p data-ru="Поговори с близким или с врачом. Просить помощь — нормально, а не слабость." data-zh="跟家人聊聊，或者找医生谈谈。求助很正常，不是软弱。">Поговори с близким или с врачом. Просить помощь — нормально, а не слабость.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4f. 公告 + 4g. 编辑部说明 -->
+  <section class="zone" id="announcements" aria-label="Объявления / 公告">
+    <div class="wrap">
+      <div class="zone-head reveal">
+        <h2 class="zone-title">
+          <span data-ru="Объявления" data-zh="公告">Объявления</span>
+          <span class="zh" data-ru="Новости библиотеки" data-zh="图书馆的消息">图书馆的消息</span>
+        </h2>
+      </div>
+      <div class="announce-list" id="announceList"></div>
+
+      <div class="editorial reveal">
+        <h2 data-ru="Как устроена библиотека" data-zh="编辑部说明">Как устроена библиотека</h2>
+        <ul>
+          <li data-ru="Материалы проверяет редакция библиотеки (демонстрационный пример)." data-zh="内容由图书馆编辑部审校（示例）。">Материалы проверяет редакция библиотеки (демонстрационный пример).</li>
+          <li data-ru="Новое появляется каждый понедельник." data-zh="每周一更新新内容。">Новое появляется каждый понедельник.</li>
+          <li data-ru="Нашли ошибку? Напишите нам через главный зал библиотеки." data-zh="发现错误？请通过图书馆门厅告诉我们。">Нашли ошибку? Напишите нам через главный зал библиотеки.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 5. 页脚 -->
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p class="foot-brand">ЗОЖ · 55+</p>
+    <p class="foot-slogan">30 ЛЕТ — 70% ЗДОРОВЬЯ · 30岁 – 70%的健康</p>
+    <a class="foot-back" href="https://eziocy.github.io/zozh-openfolio-site/">← Вернуться в главный зал / 返回图书馆门厅</a>
+    <p class="foot-note" data-ru="Информация носит справочный характер и не является медицинской рекомендацией. Демонстрационный контент." data-zh="健康内容仅供参考，不构成医疗建议。示例内容。">Информация носит справочный характер и не является медицинской рекомендацией. Демонстрационный контент.</p>
+  </div>
+</footer>
+
+<!-- 弹层：内容详情 -->
+<div class="modal" id="articleModal" hidden>
+  <div class="modal-overlay" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="articleTitle">
+    <button class="modal-close" data-close aria-label="Закрыть / 关闭">✕</button>
+    <h2 id="articleTitle"></h2>
+    <div class="modal-tags" id="articleTags"></div>
+    <div class="modal-body" id="articleBody"></div>
+    <div class="hack-note">
+      <h3 data-ru="Лайфхак" data-zh="小妙招">Лайфхак</h3>
+      <p id="articleHack"></p>
+    </div>
+  </div>
+</div>
+
+<!-- 弹层：三支柱二级菜单 -->
+<div class="modal" id="pillarModal" hidden>
+  <div class="modal-overlay" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <button class="modal-close" data-close aria-label="Закрыть / 关闭">✕</button>
+    <h2 id="pmTitle"></h2>
+    <p id="pmLead" style="margin:10px 0 2px; color:var(--ink-soft);"></p>
+    <p class="pmenu-hint" data-ru="Выберите тему — покажем материалы направления." data-zh="选一个主题，直接看该方向的内容。">Выберите тему — покажем материалы направления.</p>
+    <div class="pmenu-list" id="pmList"></div>
+    <button class="pmenu-all" id="pmAll"><span data-ru="Все материалы направления" data-zh="该方向全部内容">Все материалы направления</span> →</button>
+  </div>
+</div>
+
+<!-- 弹层：活动报名 -->
+<div class="modal" id="signupModal" hidden>
+  <div class="modal-overlay" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
+    <button class="modal-close" data-close aria-label="Закрыть / 关闭">✕</button>
+    <h2 id="signupTitle" data-ru="Записаться на мероприятие" data-zh="活动报名">Записаться на мероприятие</h2>
+    <p id="signupEventName" style="font-weight:800; margin:8px 0 18px;"></p>
+    <form id="signupForm" novalidate>
+      <div class="form-field">
+        <label for="fName" data-ru="Имя / 名字" data-zh="名字 / Имя">Имя / 名字</label>
+        <input id="fName" name="fname" required />
+      </div>
+      <div class="form-field">
+        <label for="fPhone" data-ru="Телефон / 电话" data-zh="电话 / Телефон">Телефон / 电话</label>
+        <input id="fPhone" name="fphone" required />
+      </div>
+      <div class="form-field">
+        <label for="fContact" data-ru="Другой контакт / 其他联系方式" data-zh="其他联系方式 / Другой контакт">Другой контакт / 其他联系方式</label>
+        <input id="fContact" name="fcontact" required />
+      </div>
+      <button class="btn-signup" type="submit" data-ru="Отправить / 提交" data-zh="提交 / Отправить">Отправить / 提交</button>
+    </form>
+    <div class="form-ok" id="signupOk" hidden></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* 主题④：动效默认关（reduced-motion 默认）。代码基因保留，默认不启用。 */
+  var MOTION_ON = false;
+
+  /* ================= 数据（示例内容） ================= */
+  var CONTENT = [
+    {
+      id:'c1', pillar:'move', context:['progulki'], topic:['progulka'], badge:true,
+      title:{ru:'Прогулка в своём ритме', zh:'按自己的节奏散步'},
+      summary:{ru:'Прогулка — самый простой способ двигаться каждый день. Идите так, чтобы потом было легко говорить.', zh:'散步是最简单的每日运动。走到还能轻松说话的程度就好。'},
+      body:{
+        ru:['Прогулка не требует формы, абонемента и подготовки. Выйдите из дома и идите в удобном темпе — вокруг квартала, до парка, до магазина длинной дорогой.',
+            'Если тяжело — замедлитесь или отдохните на скамейке. Регулярность важнее скорости: телу нужна привычка, а не рекорд.'],
+        zh:['散步不需要运动服、不需要办卡、不需要准备。出了门按舒服的速度走就好——绕着小区、走到公园、去超市绕个远路。',
+            '累了就放慢，或者在长椅上歇歇。规律比速度重要：身体需要的是习惯，不是纪录。']
+      },
+      hack:{ru:'Гуляйте в одно и то же время — после обеда или перед ужином. Так проще превратить прогулку в привычку.', zh:'每天固定时间走——午饭后或晚饭前。散步更容易变成习惯。'}
+    },
+    {
+      id:'c2', pillar:'move', context:['doma'], topic:['zaryadka'], badge:true,
+      title:{ru:'Утренняя зарядка дома', zh:'在家做晨练'},
+      summary:{ru:'Десять минут утром: потянуться, размять плечи и спину. Всё — рядом со стеной и стулом.', zh:'早上十分钟：伸伸懒肩、活动活动背。扶着墙和椅子就能做。'},
+      body:{
+        ru:['Утренняя зарядка — не тренировка, а разбудить тело после сна. Начните с дыхания, потом медленные наклоны, круги плечами, подъёмы на носки с опорой на стул.',
+            'Двигайтесь плавно, без рывков. Если что-то вызывает дискомфорт — пропустите это упражнение; при устойчивых жалобах обсудите нагрузку с врачом.'],
+        zh:['晨练不是训练，是把睡了一夜的身体叫醒。先做几次深呼吸，然后慢慢弯腰、绕肩、扶着椅子踮脚尖。',
+            '动作要缓，不要猛。某个动作不舒服就跳过；要是总不舒服，跟医生聊聊运动量。']
+      },
+      hack:{ru:'Положите коврик рядом с кроватью с вечера — утром не нужно искать повод не начинать.', zh:'前一晚把垫子放在床边——早上就少一个「不练」的借口。'}
+    },
+    {
+      id:'c3', pillar:'move', context:['dacha'], topic:['silovye','progulka'], badge:true,
+      title:{ru:'Работы на даче без спешки', zh:'菜园干活，不着急'},
+      summary:{ru:'Грядки — тоже нагрузка. Планируйте работу с перерывами и следите за спиной.', zh:'种菜也是体力活。干干歇歇，护着点腰。'},
+      body:{
+        ru:['На даче легко увлечься и работать три часа без остановки. Лучше разбить дело на части: полчаса работы — пятиминутный перерыв, встаньте, пройдитесь, выпейте воды.',
+            'Поднимайте тяжёлое ближе к телу, приседайте вместо наклона, а грядки высокие — чтобы реже гнуться. Усталость после дачи — норма, боль в спине — нет.'],
+        zh:['一进菜园容易刹不住车，一干三小时。不如把活分段：干半小时歇五分钟，起身走走、喝口水。',
+            '搬重物贴近身体、蹲下去代替弯腰，菜畦做高些就少弯腰。干活累了正常，腰疼就不正常。']
+      },
+      hack:{ru:'Поставьте будильник на телефоне: каждые 30–40 минут — перерыв. Сад никуда не денется.', zh:'手机设个闹钟：每 30–40 分钟歇一下。菜园又跑不掉。'}
+    },
+    {
+      id:'c4', pillar:'eat', context:['doma'], topic:['zavtrak'], badge:true,
+      title:{ru:'Завтрак каждый день', zh:'每天好好吃早餐'},
+      summary:{ru:'Завтрак — не сложные блюда, а привычка есть утром. Простой вариант лучше, чем пропущенный.', zh:'早餐不在于复杂，在于早上吃点东西。简单吃，也比不吃强。'},
+      body:{
+        ru:['После сна телу нужна энергия. Подойдёт простое: каша, творог, яйцо, хлеб с сыром, чай. Важно не меню, а регулярность — завтракать каждый день примерно в одно время.',
+            'Если утром совсем нет аппетита — начните с малого: стакан воды, ложка творога, половина бутерброда. Аппетит проснётся вместе с привычкой.'],
+        zh:['睡了一夜，身体需要能量。简单的就行：粥、酸奶、鸡蛋、面包加奶酪、一杯茶。菜单不重要，规律重要——每天差不多时间吃。',
+            '早上实在没胃口，就从小份开始：一杯水、一勺酸奶、半个面包。胃口会跟着习惯一起来。']
+      },
+      hack:{ru:'Готовьте завтрак с вечера: каша замочена, стол накрыт — утром остаётся только сесть и есть.', zh:'头天晚上把早餐备好：粥泡上、桌子摆好——早上坐下就吃。'}
+    },
+    {
+      id:'c5', pillar:'eat', context:['doma','progulki'], topic:['voda'], badge:false,
+      title:{ru:'Вода всегда под рукой', zh:'水就在手边'},
+      summary:{ru:'Жажда — не лучший сигнал. Держите воду на виду и пейте понемногу в течение дня.', zh:'别等渴了才喝。水放在看得见的地方，一天里小口常喝。'},
+      body:{
+        ru:['С возрастом ощущение жажды становится менее заметным, а вода нужна по-прежнему. Поставьте стакан или бутылку на стол — видите воду, значит, вспоминаете о ней.',
+            'Пейте понемногу: утром после сна, перед прогулкой, во время готовки. Если у вас есть ограничения по питьевому режиму — следуйте рекомендациям врача.'],
+        zh:['年纪大了，渴的感觉会变迟钝，但水还是得喝。把杯子或水壶放在桌上——看见水，就想起来喝。',
+            '小口慢喝：早上起床后、出门散步前、做饭的时候。如果医生对喝水有嘱咐，听医生的。']
+      },
+      hack:{ru:'Рядом с чайником держите кружку-напоминание: закипел чайник — выпили стакан воды.', zh:'水壶边放个「提醒杯」：烧水的功夫，先喝一杯水。'}
+    },
+    {
+      id:'c6', pillar:'eat', context:['vnuchata'], topic:['appetit'], badge:false,
+      title:{ru:'Общий стол с внуками', zh:'和孙辈一桌吃饭'},
+      summary:{ru:'Дети вносят в рацион хаос и сладкое. Общий стол держит и вас, и их в нормальном ритме.', zh:'孩子一来，饮食就乱套，甜食也多了。一张共同的餐桌，把大人小孩都拉回正轨。'},
+      body:{
+        ru:['Когда внуки приезжают, режим смещается: перекусы на бегу, сладкое вместо обеда. Договоритесь о простом — едим вместе, за столом, в одно время.',
+            'Не устраивайте из еды запрет: и вам, и детям полезнее спокойный стол без споров. Сладкое — часть жизни, просто не вся.'],
+        zh:['孙辈一来，作息就偏了：零食当饭、甜食代替正餐。定个简单的规矩——一起吃、在桌上、固定时间。',
+            '别把吃饭变成禁止游戏：大人孩子都受益的是安安静静的餐桌，不是争吵。甜食是生活的一部分，只是不该是全部。']
+      },
+      hack:{ru:'Один общий приём пищи в день по расписанию — якорь для всех, даже в шумные внучатные дни.', zh:'每天固定一顿全家一起吃——再闹腾的带孙日也有个锚。'}
+    },
+    {
+      id:'c7', pillar:'obschenie', context:['doma'], topic:['druzya'], badge:false,
+      title:{ru:'Звонок старому другу', zh:'给老朋友打个电话'},
+      summary:{ru:'Дружба не исчезает сама — ей нужен повод. Звонок занимает пять минут, а держит годами.', zh:'友谊不会自己保鲜——它需要一个由头。五分钟的电话，能撑好几年。'},
+      body:{
+        ru:['Список контактов со временем уменьшается, и это нормально. Но один звонок в неделю — уже поддержка: поговорить о жизни, вспомнить хорошее, посмеяться.',
+            'Не откладывайте «на потом» и не ждите особого повода. «Просто так» — лучший повод из существующих.'],
+        zh:['年纪渐长，通讯录会变短，这很正常。但每周一个电话就是支撑：聊聊近况、回忆旧事、一起笑一笑。',
+            '别「等有空再说」，也别等特别的理由。「就是想聊聊」——就是最好的理由。']
+      },
+      hack:{ru:'Заведите привычку: звонок в понедельник после обеда. День, время, человек — и всё уже не забудется.', zh:'养成习惯：每周一午饭后打一个电话。日子、时间、对象固定，就不会忘。'}
+    },
+    {
+      id:'c8', pillar:'obschenie', context:['vnuchata'], topic:['vnuchata','hobbi'], badge:false,
+      title:{ru:'Внучата — и свои увлечения', zh:'带孙，也保留自己的爱好'},
+      summary:{ru:'Помогать семье — здорово, но своё дело тоже держит в тонусе. Совмещайте без чувства вины.', zh:'帮衬家人很好，但自己的事也让人有精气神。两头兼顾，不用愧疚。'},
+      body:{
+        ru:['Бабушки и дедушки часто отдают внукам всё свободное время — и через пару лет обнаруживают, что свои увлечения забыты. Сад, шахматы, хор, рукоделие, прогулки с камерой — оставьте себе хотя бы пару часов в неделю.',
+            'Своё дело — это не эгоизм. Оно возвращает энергию, которой вы делитесь с семьёй. И внукам полезно видеть, что у бабушки и дедушки есть своя жизнь.'],
+        zh:['爷爷奶奶常常把空闲时间全给了孙辈——过两年才发现自己的爱好都丢了。种花、下棋、合唱、手工、背着相机散步……每周至少给自己留几个小时。',
+            '有自己的事不是自私。它把你付出给家人的能量补回来。而且孙辈看到爷爷奶奶有自己的生活，也会更懂得尊重人。']
+      },
+      hack:{ru:'Впишите своё увлечение в семейный календарь так же, как запись к врачу — как обязательное дело.', zh:'把自己的爱好写进家庭日历，像挂号一样认真——它是正经事。'}
+    }
+  ];
+
+  var EVENTS = [
+    {
+      id:'e1', day:'21', month:{ru:'МАРТА', zh:'3月'},
+      title:{ru:'Утренняя зарядка в парке', zh:'公园晨练'},
+      place:{ru:'Городской парк, главный вход', zh:'市民公园正门'},
+      total:20, left:6, open:true
+    },
+    {
+      id:'e2', day:'28', month:{ru:'МАРТА', zh:'3月'},
+      title:{ru:'Лекция: крепкий сон', zh:'讲座：睡个好觉'},
+      place:{ru:'Читальный зал библиотеки', zh:'图书馆阅览室'},
+      total:30, left:0, open:true
+    },
+    {
+      id:'e3', day:'04', month:{ru:'АПРЕЛЯ', zh:'4月'},
+      title:{ru:'Мастер-класс: здоровый завтрак', zh:'工作坊：健康早餐'},
+      place:{ru:'Кухня библиотеки', zh:'图书馆小厨房'},
+      total:12, left:12, open:false
+    }
+  ];
+
+  var ANNOUNCEMENTS = [
+    { pinned:true, date:'2026-03-12', title:{ru:'Библиотека 55+ открылась! Добро пожаловать.', zh:'55+分馆开馆啦！欢迎欢迎。'} },
+    { pinned:false, date:'2026-03-07', title:{ru:'Материалы о прогулках — ждём ваши отзывы.', zh:'散步主题内容上线，欢迎反馈。'} },
+    { pinned:false, date:'2026-03-02', title:{ru:'Обновлён раздел про сон и отдых.', zh:'睡眠与休息相关内容已更新。'} }
+  ];
+
+  /* ================= 双语 ================= */
+  var lang = 'ru';
+  try { lang = localStorage.getItem('zozh-55plus-lang') || 'ru'; } catch(e){}
+
+  function t(obj){ return obj[lang] || obj.ru; }
+
+  function applyLang(){
+    document.documentElement.lang = (lang === 'zh') ? 'zh' : 'ru';
+    document.querySelectorAll('[data-ru]').forEach(function(el){
+      var v = el.getAttribute('data-' + lang);
+      if (v !== null) el.textContent = v;
+    });
+    document.querySelectorAll('[data-ru-ph]').forEach(function(el){
+      var v = el.getAttribute('data-' + lang + '-ph');
+      if (v !== null) el.setAttribute('placeholder', v);
+    });
+    document.querySelectorAll('.lang-btn').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
+    });
+    renderCards();
+    renderEvents();
+    renderAnnouncements();
+  }
+
+  /* ================= 搜索 / 筛选 ================= */
+  var state = { q:'', pillar:'all', context:'all', topic:'all' };
+  var debounceTimer = null;
+  var searchInput = document.getElementById('searchInput');
+  var cardsGrid = document.getElementById('cardsGrid');
+  var emptyState = document.getElementById('emptyState');
+  var countLine = document.getElementById('countLine');
+
+  function matches(item){
+    if (state.pillar !== 'all' && item.pillar !== state.pillar) return false;
+    if (state.context !== 'all' && item.context.indexOf(state.context) === -1) return false;
+    if (state.topic !== 'all' && item.topic.indexOf(state.topic) === -1) return false;
+    if (state.q){
+      var q = state.q.toLowerCase();
+      var hay = [t(item.title), t(item.summary), item.title.ru, item.title.zh, item.summary.ru, item.summary.zh]
+        .concat(item.body.ru).concat(item.body.zh).join(' ').toLowerCase();
+      if (hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  }
+
+  function pillarTag(p){
+    return p === 'move' ? {ru:'Движение', zh:'运动'} : p === 'eat' ? {ru:'Питание', zh:'饮食'} : {ru:'Общение', zh:'交流'};
+  }
+  function contextTag(c){
+    return c === 'doma' ? {ru:'Дом', zh:'家里'}
+      : c === 'progulki' ? {ru:'Прогулки', zh:'散步'}
+      : c === 'dacha' ? {ru:'Дача', zh:'菜园'}
+      : {ru:'Внучата', zh:'带孙'};
+  }
+
+  function coverArt(p){
+    if (p === 'move') return '<svg width="86" height="86" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 50 C20 38 24 24 34 18 C44 12 52 16 58 24" stroke="#FBF4E2" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="50" cy="22" r="7" fill="none" stroke="#FBF4E2" stroke-width="4"/><path d="M12 54 L26 54 M36 54 L50 54" stroke="#FBF4E2" stroke-width="4" stroke-linecap="round"/></svg>';
+    if (p === 'eat') return '<svg width="86" height="86" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="19" fill="none" stroke="#2A2018" stroke-width="5"/><path d="M32 13 L32 51 M13 32 L51 32" stroke="#2A2018" stroke-width="4"/><rect x="42" y="14" width="9" height="9" fill="#D6522F" stroke="#2A2018" stroke-width="2.5"/></svg>';
+    return '<svg width="86" height="86" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="30" height="19" fill="none" stroke="#FBF4E2" stroke-width="4.5"/><rect x="25" y="30" width="30" height="19" fill="#FBF4E2" stroke="#2A2018" stroke-width="3"/><rect x="31" y="37" width="18" height="2.6" fill="#2A2018"/><rect x="31" y="42" width="11" height="2.6" fill="#2A2018"/></svg>';
+  }
+
+  function renderCards(){
+    var list = CONTENT.filter(matches);
+    cardsGrid.innerHTML = list.map(function(item, idx){
+      var pt = pillarTag(item.pillar);
+      var coverClass = item.pillar === 'move' ? 'c-move' : item.pillar === 'eat' ? 'c-eat' : 'c-friend';
+      var ctxTags = item.context.map(function(c){
+        return '<span class="tag t-ctx">' + t(contextTag(c)) + '</span>';
+      }).join('');
+      return '<button class="content-card reveal" data-id="' + item.id + '" aria-label="' + t(item.title) + '">' +
+        '<div class="cc-cover ' + coverClass + '">' +
+          (item.badge ? '<span class="cc-badge">' + (lang === 'ru' ? 'новое' : '新') + '</span>' : '') +
+          coverArt(item.pillar) +
+        '</div>' +
+        '<div class="cc-body">' +
+          '<h3>' + t(item.title) + '</h3>' +
+          '<p class="cc-summary">' + t(item.summary) + '</p>' +
+          '<div class="cc-tags">' +
+            '<span class="tag">' + t(pt) + '</span>' +
+            ctxTags +
+          '</div>' +
+        '</div>' +
+      '</button>';
+    }).join('');
+    emptyState.hidden = list.length !== 0;
+    countLine.textContent = lang === 'ru'
+      ? ('Показано материалов: ' + list.length + ' из ' + CONTENT.length)
+      : ('显示内容：' + list.length + ' / ' + CONTENT.length);
+    var chip = document.getElementById('topicChip');
+    if (state.topic !== 'all'){
+      var tm = findTopicMenu(state.topic);
+      chip.hidden = false;
+      chip.textContent = (lang === 'ru' ? 'Тема: ' : '主题：') + (tm ? t(tm) : state.topic) + ' ✕';
+    } else {
+      chip.hidden = true;
+    }
+    cardsGrid.querySelectorAll('.content-card').forEach(function(card){
+      card.addEventListener('click', function(){ openArticle(card.getAttribute('data-id')); });
+    });
+  }
+
+  function renderEvents(){
+    document.getElementById('eventList').innerHTML = EVENTS.map(function(ev){
+      var seatsText, disabled = false;
+      if (!ev.open){
+        seatsText = lang === 'ru' ? 'Регистрация скоро откроется · 报名即将开放' : '报名即将开放 · Регистрация скоро откроется';
+        disabled = true;
+      } else if (ev.left <= 0){
+        seatsText = lang === 'ru' ? 'Мест нет · 报名已满' : '报名已满 · Мест нет';
+        disabled = true;
+      } else {
+        seatsText = lang === 'ru' ? ('осталось ' + ev.left + ' мест · 剩 ' + ev.left + ' 个名额') : ('剩 ' + ev.left + ' 个名额 · осталось ' + ev.left + ' мест');
+      }
+      return '<div class="event-row reveal">' +
+        '<div class="event-date"><span class="ed-day">' + ev.day + '</span><span class="ed-mon">' + t(ev.month) + '</span></div>' +
+        '<div class="event-info">' +
+          '<h3>' + t(ev.title) + '</h3>' +
+          '<p class="ev-place">' + t(ev.place) + '</p>' +
+          '<p class="ev-seats">' + seatsText + '</p>' +
+        '</div>' +
+        '<button class="btn-signup" data-event="' + ev.id + '"' + (disabled ? ' disabled' : '') + '>' +
+          (disabled ? (lang === 'ru' ? 'Недоступно' : '暂不可报名') : (lang === 'ru' ? 'Записаться / 报名' : '报名 / Записаться')) +
+        '</button>' +
+      '</div>';
+    }).join('');
+    document.querySelectorAll('.btn-signup[data-event]').forEach(function(btn){
+      if (!btn.disabled) btn.addEventListener('click', function(){ openSignup(btn.getAttribute('data-event')); });
+    });
+  }
+
+  function renderAnnouncements(){
+    var sorted = ANNOUNCEMENTS.slice().sort(function(a,b){
+      if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
+      return a.date < b.date ? 1 : -1;
+    });
+    document.getElementById('announceList').innerHTML = sorted.map(function(an){
+      return '<div class="announce reveal">' +
+        (an.pinned ? '<span class="an-pin">' + (lang === 'ru' ? 'закреплено' : '置顶') + '</span>' : '') +
+        '<span class="an-date">' + an.date + '</span>' +
+        '<span class="an-title">' + t(an.title) + '</span>' +
+      '</div>';
+    }).join('');
+  }
+
+  /* ================= 弹层 ================= */
+  var articleModal = document.getElementById('articleModal');
+  var signupModal = document.getElementById('signupModal');
+  var lastFocus = null;
+
+  function openModal(modal){
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var closeBtn = modal.querySelector('.modal-close');
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeModal(modal){
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('.modal').forEach(function(modal){
+    modal.querySelectorAll('[data-close]').forEach(function(el){
+      el.addEventListener('click', function(){ closeModal(modal); });
+    });
+    modal.addEventListener('keydown', function(ev){
+      if (ev.key === 'Escape'){ closeModal(modal); return; }
+      if (ev.key === 'Tab'){
+        var f = modal.querySelectorAll('button, input, [href], select, textarea, [tabindex]:not([tabindex="-1"])');
+        f = Array.prototype.filter.call(f, function(el){ return el.offsetParent !== null; });
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (ev.shiftKey && document.activeElement === first){ ev.preventDefault(); last.focus(); }
+        else if (!ev.shiftKey && document.activeElement === last){ ev.preventDefault(); first.focus(); }
+      }
+    });
+  });
+
+  function openArticle(id){
+    var item = CONTENT.filter(function(c){ return c.id === id; })[0];
+    if (!item) return;
+    document.getElementById('articleTitle').textContent = t(item.title);
+    var pt = pillarTag(item.pillar);
+    var ctxTags = item.context.map(function(c){
+      return '<span class="tag t-ctx">' + t(contextTag(c)) + '</span>';
+    }).join('');
+    document.getElementById('articleTags').innerHTML =
+      '<span class="tag">' + t(pt) + '</span>' + ctxTags +
+      '<span class="tag">' + (lang === 'ru' ? 'Демо' : '示例') + '</span>';
+    document.getElementById('articleBody').innerHTML = item.body[lang].map(function(p){ return '<p>' + p + '</p>'; }).join('');
+    document.getElementById('articleHack').textContent = item.hack[lang];
+    openModal(articleModal);
+  }
+
+  function openSignup(evId){
+    var ev = EVENTS.filter(function(e){ return e.id === evId; })[0];
+    if (!ev) return;
+    document.getElementById('signupEventName').textContent = t(ev.title) + ' · ' + ev.day + ' ' + t(ev.month);
+    document.getElementById('signupForm').hidden = false;
+    document.getElementById('signupForm').reset();
+    document.getElementById('signupForm').querySelectorAll('input').forEach(function(inp){
+      inp.classList.remove('err');
+    });
+    document.getElementById('signupOk').hidden = true;
+    openModal(signupModal);
+  }
+
+  document.getElementById('signupForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var nameV = document.getElementById('fName').value.trim();
+    var phoneV = document.getElementById('fPhone').value.trim();
+    var contactV = document.getElementById('fContact').value.trim();
+    if (!nameV || !phoneV || !contactV){
+      [['fName',nameV],['fPhone',phoneV],['fContact',contactV]].forEach(function(pair){
+        var inp = document.getElementById(pair[0]);
+        if (!pair[1]) inp.classList.add('err'); else inp.classList.remove('err');
+      });
+      return;
+    }
+    ev.target.hidden = true;
+    var ok = document.getElementById('signupOk');
+    ok.textContent = lang === 'ru'
+      ? 'Готово! Это демонстрационная форма — данные не сохраняются. / 完成！这是示例表单，不会保存数据。'
+      : '完成！这是示例表单，不会保存数据。 / Готово! Это демонстрационная форма — данные не сохраняются.';
+    ok.hidden = false;
+  });
+
+  /* ================= 交互绑定 ================= */
+  searchInput.addEventListener('input', function(){
+    clearTimeout(debounceTimer);
+    debounceTimer = setTimeout(function(){
+      state.q = searchInput.value.trim();
+      renderCards();
+    }, 300);
+  });
+
+  function syncPills(){
+    document.querySelectorAll('.pill-pillar').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-pillar') === state.pillar));
+    });
+    document.querySelectorAll('.pill-context').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-context') === state.context));
+    });
+  }
+  function resetFilters(){
+    state.q = ''; state.pillar = 'all'; state.context = 'all'; state.topic = 'all';
+    searchInput.value = '';
+    syncPills();
+    renderCards();
+  }
+  document.getElementById('btnClearTop').addEventListener('click', resetFilters);
+  document.getElementById('btnReset').addEventListener('click', resetFilters);
+
+  document.querySelectorAll('.pill-pillar').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      state.pillar = btn.getAttribute('data-pillar');
+      state.topic = 'all';
+      syncPills();
+      renderCards();
+    });
+  });
+  document.querySelectorAll('.pill-context').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      state.context = btn.getAttribute('data-context');
+      state.topic = 'all';
+      syncPills();
+      renderCards();
+    });
+  });
+
+  /* 导航「Прогулки」= 跳到内容区并套用情境筛选 */
+  document.querySelectorAll('[data-jump-context]').forEach(function(link){
+    link.addEventListener('click', function(){
+      state.context = link.getAttribute('data-jump-context');
+      state.topic = 'all';
+      syncPills();
+      renderCards();
+    });
+  });
+
+  document.querySelectorAll('.lang-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      lang = btn.getAttribute('data-lang');
+      try { localStorage.setItem('zozh-55plus-lang', lang); } catch(e){}
+      applyLang();
+    });
+  });
+
+  var menuBtn = document.getElementById('menuBtn');
+  var mainNav = document.getElementById('mainNav');
+  menuBtn.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      mainNav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ================= 三支柱二级菜单 ================= */
+  var PILLAR_MENUS = {
+    move:[
+      { topic:'progulka', ru:'Прогулки', zh:'散步' },
+      { topic:'zaryadka', ru:'Зарядка утром', zh:'晨练' },
+      { topic:'silovye', ru:'Сила и баланс', zh:'力量与平衡' }
+    ],
+    eat:[
+      { topic:'zavtrak', ru:'Завтрак', zh:'早餐' },
+      { topic:'voda', ru:'Вода и режим', zh:'喝水与规律' },
+      { topic:'appetit', ru:'Аппетит и стол', zh:'胃口与餐桌' }
+    ],
+    obschenie:[
+      { topic:'druzya', ru:'Старые друзья', zh:'老朋友' },
+      { topic:'vnuchata', ru:'Внучата', zh:'带孙' },
+      { topic:'hobbi', ru:'Хобби и кружки', zh:'爱好与社团' }
+    ]
+  };
+  var PILLAR_LEADS = {
+    move:{ ru:'Двигайся в своём темпе', zh:'按自己的节奏动' },
+    eat:{ ru:'Ешь с удовольствием', zh:'吃得开心' },
+    obschenie:{ ru:'Не оставайся один', zh:'别一个人闷着' }
+  };
+  var pmKey = 'all';
+
+  function findTopicMenu(topic){
+    var keys = Object.keys(PILLAR_MENUS);
+    for (var i = 0; i < keys.length; i++){
+      var list = PILLAR_MENUS[keys[i]];
+      for (var j = 0; j < list.length; j++){
+        if (list[j].topic === topic) return list[j];
+      }
+    }
+    return null;
+  }
+  function topicCount(topic){
+    return CONTENT.filter(function(c){ return c.topic.indexOf(topic) !== -1; }).length;
+  }
+
+  function openPillarMenu(key){
+    if (!PILLAR_MENUS[key]) return;
+    pmKey = key;
+    document.getElementById('pmTitle').textContent = t(pillarTag(key));
+    document.getElementById('pmLead').textContent = t(PILLAR_LEADS[key]);
+    document.getElementById('pmList').innerHTML = PILLAR_MENUS[key].map(function(m){
+      return '<button class="pmenu-item" data-topic="' + m.topic + '">' +
+        '<span>' + t(m) + '</span>' +
+        '<span class="pm-count">' + (lang === 'ru' ? (topicCount(m.topic) + ' мат.') : (topicCount(m.topic) + ' 篇')) + '</span>' +
+      '</button>';
+    }).join('');
+    document.querySelectorAll('#pmList .pmenu-item').forEach(function(b){
+      b.addEventListener('click', function(){ applyTopic(pmKey, b.getAttribute('data-topic')); });
+    });
+    openModal(document.getElementById('pillarModal'));
+  }
+
+  function applyTopic(pillarKey, topic){
+    state.pillar = pillarKey;
+    state.topic = topic || 'all';
+    state.q = '';
+    searchInput.value = '';
+    syncPills();
+    renderCards();
+    closeModal(document.getElementById('pillarModal'));
+    document.getElementById('new-content').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  document.querySelectorAll('.pillar-card').forEach(function(card){
+    card.addEventListener('click', function(){ openPillarMenu(card.getAttribute('data-pillar')); });
+  });
+  document.getElementById('pmAll').addEventListener('click', function(){ applyTopic(pmKey, 'all'); });
+  document.getElementById('topicChip').addEventListener('click', function(){ state.topic = 'all'; renderCards(); });
+
+  /* ================= 滚动揭示（稳健形态；主题④默认不启用） ================= */
+  var revealIO = (MOTION_ON && 'IntersectionObserver' in window && window.innerHeight > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    ? new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting){ en.target.classList.add('in'); revealIO.unobserve(en.target); }
+        });
+      }, { threshold:.12, rootMargin:'0px 0px -6% 0px' })
+    : null;
+  function observeReveals(root){
+    if (!revealIO) return;
+    (root || document).querySelectorAll('.reveal:not(.pre)').forEach(function(el){
+      el.classList.add('pre');
+      revealIO.observe(el);
+    });
+  }
+  function sweepReveals(){
+    if (!revealIO) return;
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    document.querySelectorAll('.reveal.pre:not(.in)').forEach(function(el){
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.94 && r.bottom > 0){ el.classList.add('in'); revealIO.unobserve(el); }
+    });
+  }
+  window.addEventListener('scroll', sweepReveals, { passive:true });
+  window.addEventListener('resize', sweepReveals);
+
+  /* ================= 启动 ================= */
+  applyLang();
+  observeReveals(document);
+  sweepReveals();
+})();
+</script>
+</body>
+</html>
