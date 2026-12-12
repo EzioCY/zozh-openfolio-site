@@ -285,6 +285,45 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
 .pillar-card.p-eat .pillar-body li::before{ background:var(--accent); border:2px solid var(--ink); }
 .pillar-card.p-friend .pillar-body li::before{ background:var(--sky); border:2px solid var(--ink); }
 
+/* ---------- 三支柱二级菜单 + 主题筛选 chip（交互回灌自 04/05） ---------- */
+.pillar-card{ cursor:pointer; }
+.pillar-menu-btn{
+  margin-top:18px; width:100%; min-height:52px;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:12px 18px; border:2px solid var(--ink); border-radius:var(--radius-md);
+  font-family:inherit; font-size:1rem; font-weight:800;
+  color:var(--ink); background:var(--paper);
+  transition:transform var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.pillar-menu-btn:hover{ transform:translateY(-3px); box-shadow:var(--shadow-card); background:var(--accent); }
+.topic-chip{
+  display:inline-flex; align-items:center; gap:8px; margin-top:12px;
+  min-height:44px; padding:6px 16px;
+  font-size:.92rem; font-weight:800;
+  border:2px solid var(--ink); border-radius:999px; background:var(--sky); color:var(--ink);
+  transition:transform var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.topic-chip:hover{ transform:translateY(-2px); background:var(--accent); }
+.pmenu-hint{ margin:10px 0 4px; color:var(--ink-soft); font-size:.98rem; }
+.pmenu-list{ display:flex; flex-direction:column; gap:12px; margin:18px 0 24px; }
+.pmenu-item{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  width:100%; min-height:58px; padding:12px 18px; text-align:left;
+  border:2px solid var(--ink); border-radius:var(--radius-md); background:var(--paper);
+  font-size:1.05rem; font-weight:800;
+  transition:transform var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.pmenu-item:hover{ background:var(--accent); transform:translateY(-3px); box-shadow:var(--shadow-card); }
+.pmenu-item .pm-count{ font-size:.82rem; border:2px solid currentColor; border-radius:999px; padding:2px 12px; }
+.pmenu-all{
+  width:100%; min-height:56px; padding:12px 22px;
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:1.02rem; font-weight:800;
+  border:2px solid var(--ink); border-radius:var(--radius-md); background:var(--primary); color:var(--cream);
+  transition:transform var(--dur) var(--ease), background var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.pmenu-all:hover{ transform:translateY(-3px); box-shadow:var(--shadow-card); background:var(--primary-deep); }
+
 /* ---------- 4c. 新内容卡片 ---------- */
 .cards-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:22px; }
 @media (max-width:980px){ .cards-grid{ grid-template-columns:repeat(2,1fr); } }
@@ -592,6 +631,7 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
         </div>
       </div>
       <p class="count-line" id="countLine" aria-live="polite"></p>
+      <button class="topic-chip" id="topicChip" hidden></button>
     </div>
   </section>
 
@@ -599,7 +639,7 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
   <section class="zone" id="pillars" aria-label="Три опоры / 三支柱">
     <div class="wrap">
       <div class="pillar-grid">
-        <article class="pillar-card p-move reveal" id="dvizhenie" style="--rd:.05s">
+        <article class="pillar-card p-move reveal" id="dvizhenie" data-pillar="move" style="--rd:.05s">
           <div class="pillar-art a-move">
             <svg width="140" height="120" viewBox="0 0 140 120" aria-hidden="true">
               <circle cx="70" cy="26" r="13" fill="#FFF6E6" stroke="#3A2A22" stroke-width="4"/>
@@ -617,10 +657,11 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
               <li data-ru="Зарядка вместе с родителями" data-zh="和爸妈一起做早操">Зарядка вместе с родителями</li>
               <li data-ru="Прогулка после школы" data-zh="放学后去散散步">Прогулка после школы</li>
             </ul>
+            <button class="pillar-menu-btn" data-pillar-menu="move"><span data-ru="Меню направления" data-zh="方向二级菜单">Меню направления</span> →</button>
           </div>
         </article>
 
-        <article class="pillar-card p-eat reveal" id="pitanie" style="--rd:.15s">
+        <article class="pillar-card p-eat reveal" id="pitanie" data-pillar="eat" style="--rd:.15s">
           <div class="pillar-art a-eat">
             <svg width="150" height="120" viewBox="0 0 150 120" aria-hidden="true">
               <path d="M38 46 C26 42 16 52 18 66 C20 82 30 88 38 84 C46 88 56 82 58 66 C60 52 50 42 38 46 Z" fill="#F0604A" stroke="#3A2A22" stroke-width="4"/>
@@ -639,10 +680,11 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
               <li data-ru="Завтрак — до школы" data-zh="上学前吃早餐">Завтрак — до школы</li>
               <li data-ru="Вода вместо сладкой газировки" data-zh="喝水，少喝甜汽水">Вода вместо сладкой газировки</li>
             </ul>
+            <button class="pillar-menu-btn" data-pillar-menu="eat"><span data-ru="Меню направления" data-zh="方向二级菜单">Меню направления</span> →</button>
           </div>
         </article>
 
-        <article class="pillar-card p-friend reveal" id="obschenie" style="--rd:.25s">
+        <article class="pillar-card p-friend reveal" id="obschenie" data-pillar="friend" style="--rd:.25s">
           <div class="pillar-art a-friend">
             <svg width="150" height="120" viewBox="0 0 150 120" aria-hidden="true">
               <circle cx="42" cy="30" r="12" fill="#FFF6E6" stroke="#3A2A22" stroke-width="4"/>
@@ -661,6 +703,7 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
               <li data-ru="Помогаем тем, кто рядом" data-zh="帮助身边的人">Помогаем тем, кто рядом</li>
               <li data-ru="Рассказываем о своих чувствах" data-zh="把感受说出来">Рассказываем о своих чувствах</li>
             </ul>
+            <button class="pillar-menu-btn" data-pillar-menu="friend"><span data-ru="Меню направления" data-zh="方向二级菜单">Меню направления</span> →</button>
           </div>
         </article>
       </div>
@@ -775,6 +818,19 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
 </div>
 
 <!-- 弹层：活动报名 -->
+<!-- 弹层：三支柱二级菜单（交互回灌自 04/05） -->
+<div class="modal" id="pillarModal" hidden>
+  <div class="modal-overlay" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <button class="modal-close" data-close aria-label="Закрыть / 关闭">✕</button>
+    <h2 id="pmTitle"></h2>
+    <p id="pmLead" style="font-weight:800; margin:8px 0 2px;"></p>
+    <p class="pmenu-hint" data-ru="Выбери тему — покажем материалы направления." data-zh="选一个主题，直接看该方向的内容。">Выбери тему — покажем материалы направления.</p>
+    <div class="pmenu-list" id="pmList"></div>
+    <button class="pmenu-all" id="pmAll"><span data-ru="Все материалы направления" data-zh="该方向全部内容">Все материалы направления</span> →</button>
+  </div>
+</div>
+
 <div class="modal" id="signupModal" hidden>
   <div class="modal-overlay" data-close></div>
   <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
@@ -807,7 +863,7 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
   /* ================= 数据（示例内容） ================= */
   var CONTENT = [
     {
-      id:'c1', pillar:'move', age:['7-12'], badge:true,
+      id:'c1', pillar:'move', age:['7-12'], topic:['skakalka','zaryadka'], badge:true,
       title:{ru:'Прыгаем через скакалку', zh:'一起来跳绳'},
       summary:{ru:'Прыгалка — самый простой способ стать ловким и выносливым.', zh:'跳绳是让自己更灵巧、更有力气的最简单办法。'},
       body:{
@@ -819,7 +875,7 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
       parents:{ru:'Проверьте длину скакалки: встаньте на середину — ручки должны доходить до подмышек.', zh:'检查绳长：踩住绳子中间，两端手柄应该到腋下的位置。'}
     },
     {
-      id:'c2', pillar:'eat', age:['4-6','7-12'], badge:true,
+      id:'c2', pillar:'eat', age:['4-6','7-12'], topic:['zavtrak','privychki'], badge:true,
       title:{ru:'Завтрак — суперсила', zh:'早餐是超能力'},
       summary:{ru:'Утренняя еда даёт мозгу энергию на весь учебный день.', zh:'早上的食物给大脑一整天的能量。'},
       body:{
@@ -831,7 +887,7 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
       parents:{ru:'Дети лучше едят, когда завтрак красиво подан и не спешит.', zh:'把早餐摆得好看一点、不催促，孩子会吃得更好。'}
     },
     {
-      id:'c3', pillar:'friend', age:['4-6'], badge:true,
+      id:'c3', pillar:'friend', age:['4-6'], topic:['druzba','ssory'], badge:true,
       title:{ru:'Как подружиться', zh:'怎么交到朋友'},
       summary:{ru:'Дружба начинается с простого «привет» и умения делиться.', zh:'友谊从一句简单的「你好」和愿意分享开始。'},
       body:{
@@ -843,7 +899,7 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
       parents:{ru:'Ролевые игры дома («в гости», «в магазин») помогают ребёнку чувствовать себя увереннее в детском коллективе.', zh:'在家玩过家家（做客、小卖部）能让孩子在同伴中更自信。'}
     },
     {
-      id:'c4', pillar:'eat', age:['7-12'], badge:false,
+      id:'c4', pillar:'eat', age:['7-12'], topic:['voda','privychki'], badge:false,
       title:{ru:'Водяной герой', zh:'水小英雄'},
       summary:{ru:'Вода помогает думать, бегать и не уставать так быстро.', zh:'水帮我们思考、跑步，还不容易累。'},
       body:{
@@ -855,7 +911,7 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
       parents:{ru:'Поставьте графин с водой на видное место — дети пьют чаще, когда вода под рукой.', zh:'把水壶放在显眼的地方——水就在手边，孩子会喝得更多。'}
     },
     {
-      id:'c5', pillar:'move', age:['7-12'], badge:false,
+      id:'c5', pillar:'move', age:['7-12'], topic:['glaza','zaryadka'], badge:false,
       title:{ru:'Зарядка для глаз', zh:'眼睛也做操'},
       summary:{ru:'Глаза устают от экранов — им нужна своя разминка.', zh:'眼睛看屏幕会累——它们也需要自己的课间操。'},
       body:{
@@ -867,7 +923,7 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
       parents:{ru:'Следите за расстоянием до книги или экрана: примерно длина вытянутой руки.', zh:'注意书本或屏幕的距离：大约一臂长。'}
     },
     {
-      id:'c6', pillar:'friend', age:['4-6','7-12'], badge:false,
+      id:'c6', pillar:'friend', age:['4-6','7-12'], topic:['slova','druzba'], badge:false,
       title:{ru:'Говорим спасибо', zh:'说声谢谢'},
       summary:{ru:'Тёплые слова делают день лучше — и тебе, и другим.', zh:'温暖的话会让这一天更好——对你、对别人都是。'},
       body:{
@@ -932,7 +988,7 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
   }
 
   /* ================= 搜索 / 筛选 ================= */
-  var state = { q:'', pillar:'all', age:'all' };
+  var state = { q:'', pillar:'all', age:'all', topic:'all' };
   var debounceTimer = null;
   var searchInput = document.getElementById('searchInput');
   var cardsGrid = document.getElementById('cardsGrid');
@@ -942,6 +998,7 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
   function matches(item){
     if (state.pillar !== 'all' && item.pillar !== state.pillar) return false;
     if (state.age !== 'all' && item.age.indexOf(state.age) === -1) return false;
+    if (state.topic !== 'all' && item.topic.indexOf(state.topic) === -1) return false;
     if (state.q){
       var q = state.q.toLowerCase();
       var hay = [t(item.title), t(item.summary), item.title.ru, item.title.zh, item.summary.ru, item.summary.zh]
@@ -985,6 +1042,14 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
     countLine.textContent = lang === 'ru'
       ? ('Показано материалов: ' + list.length + ' из ' + CONTENT.length)
       : ('显示内容：' + list.length + ' / ' + CONTENT.length);
+    var chip = document.getElementById('topicChip');
+    if (state.topic !== 'all'){
+      var tm = findTopicMenu(state.topic);
+      chip.hidden = false;
+      chip.textContent = (lang === 'ru' ? 'Тема: ' : '主题：') + (tm ? t(tm) : state.topic) + ' ✕';
+    } else {
+      chip.hidden = true;
+    }
     cardsGrid.querySelectorAll('.content-card').forEach(function(card){
       card.addEventListener('click', function(){ openArticle(card.getAttribute('data-id'), card); });
     });
@@ -1118,7 +1183,7 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
   });
 
   function resetFilters(){
-    state.q = ''; state.pillar = 'all'; state.age = 'all';
+    state.q = ''; state.pillar = 'all'; state.age = 'all'; state.topic = 'all';
     searchInput.value = '';
     document.querySelectorAll('.pill-pillar').forEach(function(b){
       b.setAttribute('aria-pressed', String(b.getAttribute('data-pillar') === 'all'));
@@ -1134,6 +1199,7 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
   document.querySelectorAll('.pill-pillar').forEach(function(btn){
     btn.addEventListener('click', function(){
       state.pillar = btn.getAttribute('data-pillar');
+      state.topic = 'all';
       document.querySelectorAll('.pill-pillar').forEach(function(b){
         b.setAttribute('aria-pressed', String(b === btn));
       });
@@ -1143,6 +1209,7 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
   document.querySelectorAll('.pill-age').forEach(function(btn){
     btn.addEventListener('click', function(){
       state.age = btn.getAttribute('data-age');
+      state.topic = 'all';
       document.querySelectorAll('.pill-age').forEach(function(b){
         b.setAttribute('aria-pressed', String(b === btn));
       });
@@ -1170,6 +1237,81 @@ section{ scroll-margin-top:calc(var(--bar-h) + 84px); }
       menuBtn.setAttribute('aria-expanded', 'false');
     });
   });
+
+  /* ================= 三支柱二级菜单（交互回灌自 04/05） ================= */
+  var PILLAR_MENUS = {
+    move:[
+      { topic:'skakalka', ru:'Игры и прыжки', zh:'跳跃游戏' },
+      { topic:'zaryadka', ru:'Зарядка и разминка', zh:'做操与热身' },
+      { topic:'glaza', ru:'Глаза и экран', zh:'眼睛与屏幕' }
+    ],
+    eat:[
+      { topic:'zavtrak', ru:'Завтрак', zh:'早餐' },
+      { topic:'voda', ru:'Вода и напитки', zh:'喝水' },
+      { topic:'privychki', ru:'Полезные привычки', zh:'好习惯' }
+    ],
+    friend:[
+      { topic:'druzba', ru:'Дружба', zh:'交朋友' },
+      { topic:'ssory', ru:'Ссоры и мир', zh:'吵架与和好' },
+      { topic:'slova', ru:'Тёплые слова', zh:'好好说话' }
+    ]
+  };
+  var PILLAR_LEADS = {
+    move:{ ru:'Каждый день — шевелимся!', zh:'每天都要动一动！' },
+    eat:{ ru:'Кушаем разноцветно!', zh:'吃饭要五颜六色！' },
+    friend:{ ru:'Дружить — это здорово!', zh:'有朋友真开心！' }
+  };
+  var pmKey = 'all';
+
+  function findTopicMenu(topic){
+    var keys = Object.keys(PILLAR_MENUS);
+    for (var i = 0; i < keys.length; i++){
+      var list = PILLAR_MENUS[keys[i]];
+      for (var j = 0; j < list.length; j++){
+        if (list[j].topic === topic) return list[j];
+      }
+    }
+    return null;
+  }
+  function topicCount(topic){
+    return CONTENT.filter(function(c){ return c.topic.indexOf(topic) !== -1; }).length;
+  }
+
+  function openPillarMenu(key){
+    if (!PILLAR_MENUS[key]) return;
+    pmKey = key;
+    document.getElementById('pmTitle').textContent = t(pillarTag(key));
+    document.getElementById('pmLead').textContent = t(PILLAR_LEADS[key]);
+    document.getElementById('pmList').innerHTML = PILLAR_MENUS[key].map(function(m){
+      return '<button class="pmenu-item" data-topic="' + m.topic + '">' +
+        '<span>' + t(m) + '</span>' +
+        '<span class="pm-count">' + (lang === 'ru' ? (topicCount(m.topic) + ' мат.') : (topicCount(m.topic) + ' 篇')) + '</span>' +
+      '</button>';
+    }).join('');
+    document.querySelectorAll('#pmList .pmenu-item').forEach(function(b){
+      b.addEventListener('click', function(){ applyTopic(pmKey, b.getAttribute('data-topic')); });
+    });
+    openModal(document.getElementById('pillarModal'));
+  }
+
+  function applyTopic(pillarKey, topic){
+    state.pillar = pillarKey;
+    state.topic = topic || 'all';
+    state.q = '';
+    searchInput.value = '';
+    document.querySelectorAll('.pill-pillar').forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-pillar') === state.pillar));
+    });
+    renderCards();
+    closeModal(document.getElementById('pillarModal'));
+    document.getElementById('new-content').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  document.querySelectorAll('.pillar-card').forEach(function(card){
+    card.addEventListener('click', function(){ openPillarMenu(card.getAttribute('data-pillar')); });
+  });
+  document.getElementById('pmAll').addEventListener('click', function(){ applyTopic(pmKey, 'all'); });
+  document.getElementById('topicChip').addEventListener('click', function(){ state.topic = 'all'; renderCards(); });
 
   /* ================= 视差（桌面，克制） ================= */
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
