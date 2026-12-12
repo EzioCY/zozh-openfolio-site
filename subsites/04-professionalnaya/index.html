@@ -281,7 +281,13 @@ ul{ list-style:none; }
 }
 .pillar-card:hover{ transform:translate(2px,-2px); }
 .p-move{ background:var(--blue); }
-.p-eat{ background:var(--ink); }
+.p-eat{ background:var(--cream); }
+.p-eat .pillar-body h3{ color:var(--ink); }
+.p-eat .pillar-body .lead{ color:var(--ink-soft); }
+.p-eat .pillar-body li{ color:var(--ink); }
+.p-eat .pillar-body li::before{ background:var(--blue); }
+.p-eat .pillar-menu-btn{ border-color:var(--ink); color:var(--ink); }
+.p-eat .pillar-menu-btn:hover{ background:var(--ink); color:var(--cream); }
 .p-friend{ background:var(--red); }
 .p-move:hover{ box-shadow:6px 6px 0 var(--red); }
 .p-eat:hover{ box-shadow:6px 6px 0 var(--blue); }
@@ -316,7 +322,7 @@ ul{ list-style:none; }
   min-height:120px; border-bottom:2px solid var(--ink);
 }
 .c-move{ background:var(--blue); }
-.c-eat{ background:var(--ink); }
+.c-eat{ background:var(--cream); }
 .c-friend{ background:var(--red); }
 .cc-badge{
   position:absolute; top:10px; left:10px;
@@ -401,17 +407,17 @@ ul{ list-style:none; }
 /* ---------- 4e. 同辈提示（墨黑横幅，钴蓝换气） ---------- */
 .tips-zone{ background:var(--cream); }
 .tips-box{
-  background:var(--ink); border:2px solid var(--ink);
+  background:var(--cream); border:2px solid var(--ink);
   padding:38px 34px 40px; box-shadow:6px 6px 0 var(--blue);
 }
 .tips-box h2{
   font-family:var(--font-head); font-size:clamp(1.6rem,3.6vw,2.3rem);
   font-weight:900; text-transform:uppercase; letter-spacing:-.02em;
-  color:var(--cream);
+  color:var(--ink);
 }
-.tips-box .pb-lead{ margin:10px 0 26px; color:rgba(255,242,214,.88); font-size:1.05rem; }
+.tips-box .pb-lead{ margin:10px 0 26px; color:var(--ink-soft); font-size:1.05rem; }
 .tips-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
-.tip{ border:2px solid var(--cream); padding:20px 20px 22px; background:rgba(21,91,255,.18); }
+.tip{ border:2px solid var(--ink); padding:20px 20px 22px; background:rgba(21,91,255,.08); }
 .tip-num{
   display:inline-flex; align-items:center; justify-content:center;
   width:38px; height:38px; margin-bottom:12px;
@@ -420,9 +426,9 @@ ul{ list-style:none; }
 }
 .tip h3{
   font-family:var(--font-head); font-size:1.15rem; font-weight:900;
-  text-transform:uppercase; letter-spacing:-.01em; color:var(--cream);
+  text-transform:uppercase; letter-spacing:-.01em; color:var(--ink);
 }
-.tip p{ margin-top:8px; font-size:.97rem; line-height:1.55; color:rgba(255,242,214,.95); }
+.tip p{ margin-top:8px; font-size:.97rem; line-height:1.55; color:var(--ink-soft); }
 
 /* ---------- 4f. 公告 + 4g. 编辑部说明 ---------- */
 .announce-list{ display:flex; flex-direction:column; }
@@ -485,6 +491,49 @@ ul{ list-style:none; }
   margin-top:14px; font-size:.88rem; line-height:1.55;
   color:rgba(255,242,214,.72); max-width:720px;
 }
+
+/* ---------- 三支柱二级菜单 + 主题筛选 chip ---------- */
+.pillar-card{ cursor:pointer; }
+.pillar-menu-btn{
+  margin-top:20px; width:100%; min-height:48px;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:10px 16px; border:2px solid var(--cream);
+  font-family:var(--font-head); font-size:.86rem; font-weight:900;
+  text-transform:uppercase; letter-spacing:.03em;
+  color:var(--cream); background:transparent;
+  transition:transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.pillar-menu-btn:hover{ background:var(--cream); color:var(--ink); transform:translate(2px,-2px); box-shadow:3px 3px 0 var(--ink); }
+.topic-chip{
+  display:inline-flex; align-items:center; gap:8px; margin-top:12px;
+  min-height:40px; padding:4px 14px;
+  font-family:var(--font-head); font-size:.72rem; font-weight:900;
+  text-transform:uppercase; letter-spacing:.08em;
+  border:2px solid var(--ink); background:var(--blue); color:var(--cream);
+  transition:transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.topic-chip:hover{ transform:translate(2px,-2px); box-shadow:var(--shadow-red); background:var(--ink); }
+.pmenu-hint{ margin:10px 0 4px; color:var(--ink-soft); font-size:.95rem; }
+.pmenu-list{ display:flex; flex-direction:column; gap:10px; margin:18px 0 24px; }
+.pmenu-item{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  width:100%; min-height:54px; padding:10px 16px; text-align:left;
+  border:2px solid var(--ink); background:var(--cream);
+  font-family:var(--font-head); font-size:.95rem; font-weight:900;
+  text-transform:uppercase; letter-spacing:.01em;
+  transition:transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+.pmenu-item:hover{ background:var(--blue); color:var(--cream); transform:translate(2px,-2px); box-shadow:var(--shadow-red); }
+.pmenu-item .pm-count{ font-size:.72rem; letter-spacing:.08em; border:2px solid currentColor; padding:2px 9px; }
+.pmenu-all{
+  width:100%; min-height:52px; padding:10px 22px;
+  display:flex; align-items:center; justify-content:space-between;
+  font-family:var(--font-head); font-size:.92rem; font-weight:900;
+  text-transform:uppercase; letter-spacing:.02em;
+  border:2px solid var(--ink); background:var(--ink); color:var(--cream);
+  transition:transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
+}
+.pmenu-all:hover{ transform:translate(2px,-2px); box-shadow:var(--shadow-blue); background:var(--blue); color:var(--cream); }
 
 /* ---------- 弹层 ---------- */
 .modal{
@@ -725,6 +774,7 @@ ul{ list-style:none; }
         </div>
       </div>
       <p class="count-line" id="countLine" aria-live="polite"></p>
+      <button class="topic-chip" id="topicChip" hidden></button>
     </div>
   </section>
 
@@ -733,7 +783,7 @@ ul{ list-style:none; }
     <div class="wrap">
       <h2 class="sr-only">Три опоры / 三支柱</h2>
       <div class="pillar-grid">
-        <article class="pillar-card p-move reveal" id="dvizhenie" style="--rd:.05s">
+        <article class="pillar-card p-move reveal" id="dvizhenie" data-pillar="move" style="--rd:.05s">
           <div class="pillar-art">
             <svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true">
               <path d="M10 92 L48 22 L86 92 L124 22" stroke="#FFF2D6" stroke-width="7" fill="none" stroke-linecap="square"/>
@@ -750,14 +800,15 @@ ul{ list-style:none; }
               <li data-ru="Прогулка после обеда" data-zh="午饭后走一走">Прогулка после обеда</li>
               <li data-ru="Лестница вместо лифта" data-zh="走楼梯不坐电梯">Лестница вместо лифта</li>
             </ul>
+            <button class="pillar-menu-btn" data-pillar-menu="move"><span data-ru="Меню направления" data-zh="方向二级菜单">Меню направления</span> →</button>
           </div>
         </article>
 
-        <article class="pillar-card p-eat reveal" id="pitanie" style="--rd:.15s">
+        <article class="pillar-card p-eat reveal" id="pitanie" data-pillar="eat" style="--rd:.15s">
           <div class="pillar-art">
             <svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true">
-              <circle cx="75" cy="55" r="38" fill="none" stroke="#FFF2D6" stroke-width="6"/>
-              <path d="M75 17 L75 93 M37 55 L113 55" stroke="#FFF2D6" stroke-width="5"/>
+              <circle cx="75" cy="55" r="38" fill="none" stroke="#111111" stroke-width="6"/>
+              <path d="M75 17 L75 93 M37 55 L113 55" stroke="#111111" stroke-width="5"/>
               <rect x="97" y="30" width="18" height="18" fill="#FF452B" stroke="#111111" stroke-width="3"/>
             </svg>
           </div>
@@ -769,10 +820,11 @@ ul{ list-style:none; }
               <li data-ru="Вода всегда под рукой" data-zh="水就在手边">Вода всегда под рукой</li>
               <li data-ru="Ужин не в 23:00" data-zh="别拖到 23 点吃晚饭">Ужин не в 23:00</li>
             </ul>
+            <button class="pillar-menu-btn" data-pillar-menu="eat"><span data-ru="Меню направления" data-zh="方向二级菜单">Меню направления</span> →</button>
           </div>
         </article>
 
-        <article class="pillar-card p-friend reveal" id="obschenie" style="--rd:.25s">
+        <article class="pillar-card p-friend reveal" id="obschenie" data-pillar="obschenie" style="--rd:.25s">
           <div class="pillar-art">
             <svg width="150" height="110" viewBox="0 0 150 110" aria-hidden="true">
               <rect x="14" y="16" width="62" height="40" fill="none" stroke="#FFF2D6" stroke-width="5"/>
@@ -790,6 +842,7 @@ ul{ list-style:none; }
               <li data-ru="Работа ≠ вся жизнь" data-zh="工作不等于全部">Работа ≠ вся жизнь</li>
               <li data-ru="Проси о помощи" data-zh="会求助">Проси о помощи</li>
             </ul>
+            <button class="pillar-menu-btn" data-pillar-menu="obschenie"><span data-ru="Меню направления" data-zh="方向二级菜单">Меню направления</span> →</button>
           </div>
         </article>
       </div>
@@ -902,6 +955,19 @@ ul{ list-style:none; }
   </div>
 </div>
 
+<!-- 弹层：三支柱二级菜单 -->
+<div class="modal" id="pillarModal" hidden>
+  <div class="modal-overlay" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <button class="modal-close" data-close aria-label="Закрыть / 关闭">✕</button>
+    <h2 id="pmTitle"></h2>
+    <p id="pmLead" style="margin:10px 0 2px; color:var(--ink-soft);"></p>
+    <p class="pmenu-hint" data-ru="Выберите тему — покажем материалы направления." data-zh="选一个主题，直接看该方向的内容。">Выберите тему — покажем материалы направления.</p>
+    <div class="pmenu-list" id="pmList"></div>
+    <button class="pmenu-all" id="pmAll"><span data-ru="Все материалы направления" data-zh="该方向全部内容">Все материалы направления</span> →</button>
+  </div>
+</div>
+
 <!-- 弹层：活动报名 -->
 <div class="modal" id="signupModal" hidden>
   <div class="modal-overlay" data-close></div>
@@ -935,7 +1001,7 @@ ul{ list-style:none; }
   /* ================= 数据（示例内容） ================= */
   var CONTENT = [
     {
-      id:'c1', pillar:'move', context:['office'], badge:true,
+      id:'c1', pillar:'move', context:['office'], topic:['desk'], badge:true,
       title:{ru:'Микроразминка у стола', zh:'工位微运动'},
       summary:{ru:'Пять минут у стола: шея, плечи, поясница — без коврика и раздевалки.', zh:'工位边五分钟：脖子、肩膀、腰——不用瑜伽垫，不用更衣室。'},
       body:{
@@ -947,7 +1013,7 @@ ul{ list-style:none; }
       hack:{ru:'Поставь напоминание на :50 каждого часа — пять минут движения каждый час.', zh:'每小时 :50 分设个提醒——每小时动五分钟。'}
     },
     {
-      id:'c2', pillar:'eat', context:['office'], badge:true,
+      id:'c2', pillar:'eat', context:['office'], topic:['lunch'], badge:true,
       title:{ru:'Обед без экрана', zh:'午饭不看屏幕'},
       summary:{ru:'Обед за ноутбуком — это не обед. Двадцать минут без экрана меняют и пищеварение, и вечер.', zh:'对着电脑吃的午饭不算午饭。20 分钟不看屏幕，消化和晚上状态都会不一样。'},
       body:{
@@ -959,7 +1025,7 @@ ul{ list-style:none; }
       hack:{ru:'Правило на время обеда: телефон в карман, ноутбук закрыт.', zh:'吃饭时的规矩：手机入袋，电脑合盖。'}
     },
     {
-      id:'c3', pillar:'move', context:['dedlainy'], badge:true,
+      id:'c3', pillar:'move', context:['dedlainy'], topic:['recovery'], badge:true,
       title:{ru:'После дедлайна: разжать тело', zh:'赶工后把身体松开'},
       summary:{ru:'После сдачи проекта тело держит зажим ещё неделями. Разжимай — по короткому протоколу.', zh:'项目交付后，身体的紧绷还会留好几周。用短流程把它松开。'},
       body:{
@@ -971,7 +1037,7 @@ ul{ list-style:none; }
       hack:{ru:'Физически закрой ноутбук и скажи вслух «сдано» — ритуал помогает мозгу переключиться.', zh:'合上电脑，出声说一句「交了」——仪式感能帮大脑切换。'}
     },
     {
-      id:'c4', pillar:'eat', context:['komandirovki'], badge:false,
+      id:'c4', pillar:'eat', context:['komandirovki'], topic:['travel','water'], badge:false,
       title:{ru:'Командировка без фастфуда', zh:'出差也能好好吃饭'},
       summary:{ru:'Отель, вокзал, такси — и всё равно можно есть осознанно. Три простых правила в дороге.', zh:'酒店、车站、出租车——照样可以好好吃。路上三条简单原则。'},
       body:{
@@ -983,7 +1049,7 @@ ul{ list-style:none; }
       hack:{ru:'Смотри меню заранее и выбирай место до голода — голодный выбор всегда дороже.', zh:'提前看菜单、饿之前选好地方——饿着选，永远更贵更油。'}
     },
     {
-      id:'c5', pillar:'obschenie', context:['dedlainy','office'], badge:false,
+      id:'c5', pillar:'obschenie', context:['dedlainy','office'], topic:['burnout'], badge:false,
       title:{ru:'Выгорание: первые сигналы', zh:'倦怠的早期信号'},
       summary:{ru:'Усталость, которая не проходит за выходные — уже не про усталость. Замечай сигналы раньше.', zh:'周末都缓不过来的累，就不只是累了。早点注意到信号。'},
       body:{
@@ -995,7 +1061,7 @@ ul{ list-style:none; }
       hack:{ru:'Раз в неделю записывай три признака своего состояния — так тренд видно раньше.', zh:'每周记下三条自己的状态指标——趋势会更早显形。'}
     },
     {
-      id:'c6', pillar:'move', context:['vyhodnye'], badge:false,
+      id:'c6', pillar:'move', context:['vyhodnye'], topic:['weekend'], badge:false,
       title:{ru:'Восстановление за выходные', zh:'周末两天回血'},
       summary:{ru:'Выходные — не «догнать всё», а восстановиться. Как потратить два дня с умом.', zh:'周末不是「补完所有事」，是恢复。两天怎么花得聪明。'},
       body:{
@@ -1005,6 +1071,30 @@ ul{ list-style:none; }
             '周末的运动是为了开心，不是补课：散步、骑车、游泳。恢复也是保持状态的一部分。']
       },
       hack:{ru:'Планируй выходные в пятницу вечером: два-три пункта, не десять.', zh:'周五晚上就把周末排好：两三件事，不要十件。'}
+    },
+    {
+      id:'c7', pillar:'obschenie', context:['office'], topic:['feedback'], badge:false,
+      title:{ru:'Обратная связь без внутреннего суда', zh:'听反馈，不开内部法庭'},
+      summary:{ru:'Плохая новость про работу — не приговор про тебя. Как слышать критику и не ругать себя.', zh:'关于工作的坏消息不是对你这个人的判决。怎么听批评而不自责。'},
+      body:{
+        ru:['Первый импульс после критики — защищаться или ругать себя. Попробуй третье: уточни, что именно не так и что нужно изменить.',
+            'Отдели задачу от себя: «презентацию переделать» ≠ «я неудачник». Обычно через день уже видна и ценность замечаний.'],
+        zh:['被批评后的第一反应是防御或自责。试试第三条路：问清楚到底哪里不对、要改什么。',
+            '把任务和自己分开：「PPT 要重做」≠「我是失败者」。过一天再看，往往能发现意见的价值。']
+      },
+      hack:{ru:'После встречи запиши три конкретных правки — общие слова превращаются в план.', zh:'会后记下三条具体修改——空话就变成了计划。'}
+    },
+    {
+      id:'c8', pillar:'obschenie', context:['vyhodnye'], topic:['friends'], badge:false,
+      title:{ru:'Друзья вне работы', zh:'工作之外的朋友'},
+      summary:{ru:'Когда всё время занимают проекты, дружба «до лучших времён» тает. Держи её в календаре.', zh:'项目一多，友谊就「等有空再说」——它会悄悄蒸发。把它放进日历。'},
+      body:{
+        ru:['Дружба поддерживает не хуже отпуска: разговор без рабочей повестки возвращает перспективу.',
+            'Одна встреча в две недели — уже поддержка. Не «когда соберёмся», а конкретная дата.'],
+        zh:['朋友的支撑不输假期：不谈工作的聊天能把你拉回更大的视野。',
+            '两周见一次就是有效支撑。别「改天聚」，要定具体日子。']
+      },
+      hack:{ru:'Сразу назначайте дату следующей встречи — не расходитесь без плана.', zh:'见面前就定下次日子——别空手散场。'}
     }
   ];
 
@@ -1060,7 +1150,7 @@ ul{ list-style:none; }
   }
 
   /* ================= 搜索 / 筛选 ================= */
-  var state = { q:'', pillar:'all', context:'all' };
+  var state = { q:'', pillar:'all', context:'all', topic:'all' };
   var debounceTimer = null;
   var searchInput = document.getElementById('searchInput');
   var cardsGrid = document.getElementById('cardsGrid');
@@ -1070,6 +1160,7 @@ ul{ list-style:none; }
   function matches(item){
     if (state.pillar !== 'all' && item.pillar !== state.pillar) return false;
     if (state.context !== 'all' && item.context.indexOf(state.context) === -1) return false;
+    if (state.topic !== 'all' && item.topic.indexOf(state.topic) === -1) return false;
     if (state.q){
       var q = state.q.toLowerCase();
       var hay = [t(item.title), t(item.summary), item.title.ru, item.title.zh, item.summary.ru, item.summary.zh]
@@ -1091,7 +1182,7 @@ ul{ list-style:none; }
 
   function coverArt(p){
     if (p === 'move') return '<svg width="86" height="86" viewBox="0 0 64 64" aria-hidden="true"><path d="M6 52 L20 18 L34 52 L48 18 L62 52" stroke="#FFF2D6" stroke-width="5" fill="none" stroke-linecap="square"/><circle cx="32" cy="30" r="11" fill="none" stroke="#111111" stroke-width="4"/><path d="M32 30 L38 22" stroke="#111111" stroke-width="4"/></svg>';
-    if (p === 'eat') return '<svg width="86" height="86" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="19" fill="none" stroke="#FFF2D6" stroke-width="5"/><path d="M32 13 L32 51 M13 32 L51 32" stroke="#FFF2D6" stroke-width="4"/><rect x="42" y="14" width="9" height="9" fill="#FF452B" stroke="#111111" stroke-width="2.5"/></svg>';
+    if (p === 'eat') return '<svg width="86" height="86" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="19" fill="none" stroke="#111111" stroke-width="5"/><path d="M32 13 L32 51 M13 32 L51 32" stroke="#111111" stroke-width="4"/><rect x="42" y="14" width="9" height="9" fill="#FF452B" stroke="#111111" stroke-width="2.5"/></svg>';
     return '<svg width="86" height="86" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="12" width="30" height="19" fill="none" stroke="#FFF2D6" stroke-width="4.5"/><rect x="25" y="30" width="30" height="19" fill="#FFF2D6" stroke="#111111" stroke-width="3"/><rect x="31" y="37" width="18" height="2.6" fill="#111111"/><rect x="31" y="42" width="11" height="2.6" fill="#111111"/></svg>';
   }
 
@@ -1122,6 +1213,14 @@ ul{ list-style:none; }
     countLine.textContent = lang === 'ru'
       ? ('Показано материалов: ' + list.length + ' из ' + CONTENT.length)
       : ('显示内容：' + list.length + ' / ' + CONTENT.length);
+    var chip = document.getElementById('topicChip');
+    if (state.topic !== 'all'){
+      var tm = findTopicMenu(state.topic);
+      chip.hidden = false;
+      chip.textContent = (lang === 'ru' ? 'Тема: ' : '主题：') + (tm ? t(tm) : state.topic) + ' ✕';
+    } else {
+      chip.hidden = true;
+    }
     cardsGrid.querySelectorAll('.content-card').forEach(function(card){
       card.addEventListener('click', function(){ openArticle(card.getAttribute('data-id')); });
     });
@@ -1271,7 +1370,7 @@ ul{ list-style:none; }
     });
   }
   function resetFilters(){
-    state.q = ''; state.pillar = 'all'; state.context = 'all';
+    state.q = ''; state.pillar = 'all'; state.context = 'all'; state.topic = 'all';
     searchInput.value = '';
     syncPills();
     renderCards();
@@ -1282,6 +1381,7 @@ ul{ list-style:none; }
   document.querySelectorAll('.pill-pillar').forEach(function(btn){
     btn.addEventListener('click', function(){
       state.pillar = btn.getAttribute('data-pillar');
+      state.topic = 'all';
       syncPills();
       renderCards();
     });
@@ -1289,6 +1389,7 @@ ul{ list-style:none; }
   document.querySelectorAll('.pill-context').forEach(function(btn){
     btn.addEventListener('click', function(){
       state.context = btn.getAttribute('data-context');
+      state.topic = 'all';
       syncPills();
       renderCards();
     });
@@ -1298,6 +1399,7 @@ ul{ list-style:none; }
   document.querySelectorAll('[data-jump-context]').forEach(function(link){
     link.addEventListener('click', function(){
       state.context = link.getAttribute('data-jump-context');
+      state.topic = 'all';
       syncPills();
       renderCards();
     });
@@ -1323,6 +1425,79 @@ ul{ list-style:none; }
       menuBtn.setAttribute('aria-expanded', 'false');
     });
   });
+
+  /* ================= 三支柱二级菜单 ================= */
+  var PILLAR_MENUS = {
+    move:[
+      { topic:'desk', ru:'У стола', zh:'工位' },
+      { topic:'recovery', ru:'Разгрузка после дедлайна', zh:'赶工后放松' },
+      { topic:'weekend', ru:'Движение в выходные', zh:'周末动起来' }
+    ],
+    eat:[
+      { topic:'lunch', ru:'Обед в офисе', zh:'办公室午餐' },
+      { topic:'travel', ru:'Еда в дороге', zh:'出差吃' },
+      { topic:'water', ru:'Вода и режим', zh:'水与规律' }
+    ],
+    obschenie:[
+      { topic:'burnout', ru:'Выгорание и сигналы', zh:'倦怠与信号' },
+      { topic:'feedback', ru:'Обратная связь', zh:'听反馈' },
+      { topic:'friends', ru:'Друзья и границы', zh:'朋友与边界' }
+    ]
+  };
+  var PILLAR_LEADS = {
+    move:{ ru:'Компенсируй рабочий стул', zh:'给久坐找补' },
+    eat:{ ru:'Энергия на весь день', zh:'一整天都有电' },
+    obschenie:{ ru:'Границы — это норма', zh:'有边界很正常' }
+  };
+  var pmKey = 'all';
+
+  function findTopicMenu(topic){
+    var keys = Object.keys(PILLAR_MENUS);
+    for (var i = 0; i < keys.length; i++){
+      var list = PILLAR_MENUS[keys[i]];
+      for (var j = 0; j < list.length; j++){
+        if (list[j].topic === topic) return list[j];
+      }
+    }
+    return null;
+  }
+  function topicCount(topic){
+    return CONTENT.filter(function(c){ return c.topic.indexOf(topic) !== -1; }).length;
+  }
+
+  function openPillarMenu(key){
+    if (!PILLAR_MENUS[key]) return;
+    pmKey = key;
+    document.getElementById('pmTitle').textContent = t(pillarTag(key));
+    document.getElementById('pmLead').textContent = t(PILLAR_LEADS[key]);
+    document.getElementById('pmList').innerHTML = PILLAR_MENUS[key].map(function(m){
+      return '<button class="pmenu-item" data-topic="' + m.topic + '">' +
+        '<span>' + t(m) + '</span>' +
+        '<span class="pm-count">' + (lang === 'ru' ? (topicCount(m.topic) + ' мат.') : (topicCount(m.topic) + ' 篇')) + '</span>' +
+      '</button>';
+    }).join('');
+    document.querySelectorAll('#pmList .pmenu-item').forEach(function(b){
+      b.addEventListener('click', function(){ applyTopic(pmKey, b.getAttribute('data-topic')); });
+    });
+    openModal(document.getElementById('pillarModal'));
+  }
+
+  function applyTopic(pillarKey, topic){
+    state.pillar = pillarKey;
+    state.topic = topic || 'all';
+    state.q = '';
+    searchInput.value = '';
+    syncPills();
+    renderCards();
+    closeModal(document.getElementById('pillarModal'));
+    document.getElementById('new-content').scrollIntoView({ behavior:'smooth', block:'start' });
+  }
+
+  document.querySelectorAll('.pillar-card').forEach(function(card){
+    card.addEventListener('click', function(){ openPillarMenu(card.getAttribute('data-pillar')); });
+  });
+  document.getElementById('pmAll').addEventListener('click', function(){ applyTopic(pmKey, 'all'); });
+  document.getElementById('topicChip').addEventListener('click', function(){ state.topic = 'all'; renderCards(); });
 
   /* ================= 滚动揭示（稳健形态） ================= */
   var revealIO = ('IntersectionObserver' in window && window.innerHeight > 0 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
