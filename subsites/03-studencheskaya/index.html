@@ -150,8 +150,9 @@ ul{ list-style:none; }
 .hero-title{
   position:relative; z-index:3;
   font-family:var(--font-head); font-weight:900;
-  font-size:clamp(3.6rem,14vw,10.5rem);
-  line-height:.92; letter-spacing:-.035em;
+  font-size:clamp(2.6rem,8.2vw,6.8rem);
+  max-width:min(92vw,980px); margin:0 auto;
+  line-height:.98; letter-spacing:-.03em;
   text-transform:uppercase; text-align:center;
   text-shadow:4px 4px 0 var(--red);
   -webkit-text-stroke:0;
@@ -425,7 +426,7 @@ ul{ list-style:none; }
 
 /* ---------- 4e. 同辈提示（钴蓝横幅） ---------- */
 .tips-zone{ background:var(--cream); }
-.tips-\boxed{
+.tips-box{
   background:var(--blue); border:2px solid var(--ink);
   padding:38px 34px 40px; box-shadow:var(--shadow-hard);
 }
@@ -666,7 +667,7 @@ ul{ list-style:none; }
       <div class="hero-red torn-a rise d1" aria-hidden="true"></div>
       <div class="hero-blue torn-b rise d1" aria-hidden="true"></div>
 
-      <h1 class="hero-title rise d2"><span id="heroWord" data-ru="ПОГНАЛИ!" data-zh="走起！">ПОГНАЛИ!</span></h1>
+      <h1 class="hero-title rise d2"><span id="heroWord" data-ru="СТУДЕНЧЕСКАЯ БИБЛИОТЕКА" data-zh="大学生分馆">СТУДЕНЧЕСКАЯ БИБЛИОТЕКА</span></h1>
 
       <div class="ribbon-holder rise d3" id="ribbonHolder">
         <svg class="ribbon-svg" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
