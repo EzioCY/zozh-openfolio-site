@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ru" data-lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЗОЖ — Тренировочная видеотека / ЗОЖ 训练视频图书馆</title>
+<meta name="description" content="Тренировки по дням, видео-демонстрации движений и челленджи. ЗОЖ 健康生活方式图书馆 · 训练视频图书馆：按天训练、动作示范、挑战打卡。">
+<style>
+:root{
+  --bg:#FFF2D6; --ink:#111111; --red:#FF3B30; --paper:#FFFFFF;
+  --radius:1px; --fs:17px; --dur:220ms; --ease:cubic-bezier(.2,.8,.2,1);
+  --head:"Arial Black", system-ui, sans-serif;
+  --body:Georgia, "Times New Roman", serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--body);
+  font-size:var(--fs); line-height:1.6; overflow-x:hidden;
+}
+body::before{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--red); outline-offset:2px}
+[data-lang="ru"] .zh{display:none !important}
+[data-lang="zh"] .ru{display:none !important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.head{font-family:var(--head); text-transform:uppercase; letter-spacing:-.01em; overflow-wrap:break-word}
+.num{font-family:var(--head); font-variant-numeric:tabular-nums}
+
+/* ---------- back bar ---------- */
+.back-bar{
+  position:fixed; top:0; left:0; right:0; height:52px; z-index:120;
+  background:var(--red); color:var(--bg); display:flex; align-items:center;
+  text-decoration:none; font-family:var(--head); font-size:14px;
+  text-transform:uppercase; letter-spacing:.02em; padding:0 20px;
+}
+.back-bar .arr{margin-right:10px; transition:transform var(--dur) var(--ease)}
+.back-bar:hover{background:var(--ink)}
+.back-bar:hover .arr{transform:translateX(-4px)}
+.back-bar .zh,.back-bar .ru{font-size:13px;opacity:.92}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky; top:52px; z-index:110; background:var(--bg);
+  border-bottom:2px solid var(--ink);
+}
+.nav-in{display:flex; align-items:center; gap:16px; min-height:56px}
+.logo{font-family:var(--head); font-size:19px; text-transform:uppercase; white-space:nowrap;
+  text-shadow:2px 2px 0 rgba(255,59,48,.55)}
+.nav-links{display:flex; gap:4px; margin-left:auto; flex-wrap:wrap}
+.nav-links a{
+  text-decoration:none; font-family:var(--head); font-size:12.5px;
+  text-transform:uppercase; padding:8px 10px; position:relative;
+}
+.nav-links a::after{
+  content:""; position:absolute; left:10px; right:10px; bottom:4px; height:3px;
+  background:var(--red); transform:scaleX(0); transform-origin:left;
+  transition:transform 160ms var(--ease);
+}
+.nav-links a:hover::after{transform:scaleX(1)}
+.lang-sw{display:flex; border:2px solid var(--ink); margin-left:8px}
+.lang-sw button{padding:6px 10px; font-family:var(--head); font-size:12px}
+.lang-sw button[aria-pressed="true"]{background:var(--ink); color:var(--bg)}
+.burger{display:none; margin-left:auto; border:2px solid var(--ink); padding:8px 12px; font-family:var(--head)}
+
+/* ---------- hero ---------- */
+.hero{background:var(--ink); color:var(--bg); position:relative; overflow:hidden;
+  min-height:620px; padding:70px 0 40px}
+.hero .wrap{position:relative; z-index:3}
+.hero-title{font-family:var(--head); text-transform:uppercase;
+  font-size:clamp(46px, 9vw, 118px); line-height:.92; letter-spacing:-.02em;
+  max-width:12ch; overflow-wrap:break-word}
+.hero-title .accent{color:var(--red)}
+.hero-sub{margin-top:18px; max-width:46ch; font-size:18px; color:#F4E8CE}
+.hero-row{display:flex; gap:28px; align-items:flex-start; flex-wrap:wrap; margin-top:26px}
+.hero-collage{position:relative; width:340px; min-width:250px; flex:0 0 auto}
+.hero-collage img{width:100%; border:2px solid var(--bg); box-shadow:6px 6px 0 var(--red)}
+.hero-collage .c2{position:absolute; top:34%; left:38%; width:64%; transform:rotate(3deg);
+  box-shadow:6px 6px 0 #155BFF; border-color:var(--bg)}
+.hero-collage .c3{position:absolute; top:72%; left:-6%; width:56%; transform:rotate(-2.5deg)}
+.today-teaser{border:2px solid var(--bg); padding:18px 20px; background:rgba(255,242,214,.06)}
+.today-teaser .big{font-family:var(--head); font-size:30px; text-transform:uppercase; color:var(--red)}
+.btn{
+  display:inline-block; margin-top:12px; padding:12px 22px; background:var(--red); color:var(--bg);
+  font-family:var(--head); text-transform:uppercase; text-decoration:none; font-size:15px;
+  box-shadow:4px 4px 0 var(--bg); transition:transform 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+.btn:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--bg)}
+.btn.dark{background:var(--ink); color:var(--bg); box-shadow:4px 4px 0 var(--red)}
+.btn.dark:hover{box-shadow:6px 6px 0 var(--red)}
+.btn.ghost{background:transparent; border:2px solid currentColor; box-shadow:none}
+.btn.ghost:hover{transform:translate(-2px,-2px); box-shadow:4px 4px 0 currentColor}
+/* ribbon */
+.ribbon{position:relative; margin:38px 0 10px; z-index:4}
+.ribbon svg{width:100%; height:64px; display:block}
+.ribbon text{font-family:var(--head); fill:#FFF2D6; font-size:17px; letter-spacing:.08em}
+/* print marks */
+.mark-cross{position:absolute; top:18px; left:18px; opacity:.75}
+.color-bar{position:absolute; bottom:18px; right:20px; display:flex; z-index:4}
+.color-bar i{width:26px; height:12px; display:block}
+.riso-note{position:absolute; bottom:6px; right:20px; font-family:var(--head);
+  font-size:10px; letter-spacing:.2em; opacity:.7; z-index:4}
+
+/* ---------- sections ---------- */
+section{position:relative; z-index:2}
+.sec{padding:72px 0}
+.sec-head{display:flex; align-items:flex-end; gap:18px; flex-wrap:wrap; margin-bottom:30px}
+.sec-title{font-family:var(--head); text-transform:uppercase; font-size:clamp(30px,5vw,54px);
+  line-height:1; overflow-wrap:break-word}
+.sec-title .accent{color:var(--red)}
+.sec-kicker{font-family:var(--head); font-size:12px; letter-spacing:.22em;
+  text-transform:uppercase; color:var(--red)}
+.sec-desc{max-width:60ch}
+
+/* ---------- day tabs + card ---------- */
+.day-tabs{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px}
+.day-tab{border:2px solid var(--ink); padding:10px 20px; font-family:var(--head);
+  text-transform:uppercase; background:var(--bg); transition:all 140ms var(--ease)}
+.day-tab[aria-selected="true"]{background:var(--ink); color:var(--bg); box-shadow:4px 4px 0 var(--red)}
+.day-card{background:var(--paper); border:2px solid var(--ink); box-shadow:8px 8px 0 var(--ink);
+  padding:30px 28px 26px; position:relative}
+.day-card .stamp{
+  position:absolute; top:18px; right:18px; border:3px solid var(--red); color:var(--red);
+  font-family:var(--head); font-size:20px; padding:8px 14px; transform:rotate(-6deg);
+  text-transform:uppercase; opacity:0; transition:opacity 160ms ease-out;
+}
+.day-card.done .stamp{opacity:1}
+.day-top{display:flex; align-items:baseline; gap:18px; flex-wrap:wrap; margin-bottom:6px}
+.day-no{font-family:var(--head); font-size:clamp(44px,7vw,84px); line-height:.9; color:var(--red)}
+.day-name{font-family:var(--head); font-size:22px; text-transform:uppercase}
+.day-meta{font-size:14px; opacity:.75}
+.rule-note{border:2px solid var(--red); padding:10px 14px; margin:14px 0 22px; font-size:15px}
+.rule-note b{font-family:var(--head); text-transform:uppercase; font-size:12px;
+  letter-spacing:.12em; color:var(--red); display:block; margin-bottom:2px}
+.ex-row{display:flex; align-items:center; gap:16px; padding:13px 4px;
+  border-top:1.5px solid var(--ink); flex-wrap:wrap}
+.ex-row:last-child{border-bottom:1.5px solid var(--ink)}
+.plaque{
+  width:44px; height:44px; flex:0 0 auto; display:flex; align-items:center; justify-content:center;
+  font-family:var(--head); font-size:15px;
+}
+.p-a{background:var(--ink); color:var(--bg)}
+.p-v{background:var(--red); color:#FFF2D6}
+.p-s{background:var(--bg); color:var(--ink); border:2px solid var(--ink)}
+.p-d{background:var(--ink); color:var(--red); border:2px solid var(--red)}
+.ex-name{flex:1 1 240px; min-width:200px}
+.ex-name .ru{font-family:var(--head); font-size:16.5px; text-transform:uppercase; display:block}
+.ex-name .zh{display:block; font-size:13.5px; opacity:.8}
+.ex-name .muted{opacity:.55; font-style:italic}
+[data-lang="zh"] .ex-name .zh{font-family:var(--body)}
+.ex-scheme{font-family:var(--head); font-size:26px; min-width:86px; text-align:right}
+.badges{display:flex; gap:6px; flex-wrap:wrap}
+.badge{border:1.5px solid var(--ink); font-family:var(--head); font-size:10.5px;
+  letter-spacing:.06em; text-transform:uppercase; padding:3px 8px; white-space:nowrap}
+.badge.red{border-color:var(--red); color:var(--red)}
+.vid-btn{border:2px solid var(--ink); padding:8px 14px; font-family:var(--head);
+  font-size:12px; text-transform:uppercase; display:inline-flex; gap:8px; align-items:center;
+  transition:all 150ms var(--ease)}
+.vid-btn:hover{background:var(--ink); color:var(--bg)}
+.vid-btn .tri{width:0; height:0; border-left:9px solid currentColor;
+  border-top:6px solid transparent; border-bottom:6px solid transparent}
+.check{
+  width:30px; height:30px; flex:0 0 auto; border:2.5px solid var(--ink); background:var(--paper);
+  display:flex; align-items:center; justify-content:center;
+}
+.check svg{width:20px; height:20px}
+.check .tick{stroke:var(--red); stroke-width:3.4; fill:none; stroke-dasharray:30;
+  stroke-dashoffset:30; transition:stroke-dashoffset 160ms ease-out}
+.check[aria-checked="true"]{box-shadow:3px 3px 0 var(--red)}
+.check[aria-checked="true"] .tick{stroke-dashoffset:0}
+
+/* ---------- video wall ---------- */
+.filters{display:flex; flex-direction:column; gap:10px; margin-bottom:12px}
+.f-row{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+.f-label{font-family:var(--head); font-size:11px; letter-spacing:.16em;
+  text-transform:uppercase; opacity:.7; min-width:96px}
+.chip{border:2px solid var(--ink); padding:7px 13px; font-family:var(--head);
+  font-size:11.5px; text-transform:uppercase; background:var(--bg);
+  transition:all 140ms var(--ease)}
+.chip[aria-pressed="true"]{background:var(--red); color:var(--bg); border-color:var(--red)}
+.chip:hover{box-shadow:3px 3px 0 var(--ink)}
+.count-line{font-family:var(--head); font-size:12px; letter-spacing:.14em;
+  text-transform:uppercase; margin:16px 0 18px; display:flex; gap:14px; align-items:center}
+.count-line button{text-decoration:underline; font-family:var(--head); font-size:11px; letter-spacing:.1em}
+.wall{display:grid; grid-template-columns:repeat(3, 1fr); gap:22px}
+.v-card{background:var(--paper); border:2px solid var(--ink); text-align:left;
+  transition:transform 160ms var(--ease), box-shadow 160ms var(--ease); overflow:hidden}
+.v-card:hover{transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--red)}
+.v-thumb{position:relative}
+.v-thumb img{width:100%; aspect-ratio:3/4; object-fit:cover}
+.v-dur{position:absolute; right:8px; bottom:8px; background:var(--ink); color:var(--bg);
+  font-family:var(--head); font-size:12px; padding:3px 8px}
+.v-play{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:58px; height:58px; background:rgba(17,17,17,.82); display:flex; align-items:center;
+  justify-content:center}
+.v-play .tri{width:0; height:0; border-left:20px solid #FFF2D6;
+  border-top:13px solid transparent; border-bottom:13px solid transparent; margin-left:5px}
+.v-info{padding:14px 15px 16px}
+.v-title{font-family:var(--head); font-size:15px; text-transform:uppercase; line-height:1.25;
+  overflow-wrap:break-word}
+.v-title .zh{font-family:var(--body); font-size:12.5px; text-transform:none; opacity:.8; margin-top:3px}
+.empty{border:2px dashed var(--ink); padding:34px; text-align:center; grid-column:1/-1}
+
+/* ---------- challenge ---------- */
+.chal{background:var(--ink); color:var(--bg)}
+.chal .sec-title{color:var(--bg)}
+.chal .sec-kicker{color:var(--red)}
+.progress{height:22px; border:2px solid var(--bg); margin:24px 0 10px; position:relative}
+.progress i{display:block; height:100%; background:var(--red); width:0;
+  transition:width 300ms var(--ease)}
+.cal{display:grid; grid-template-columns:repeat(7, 1fr); gap:10px; margin-top:22px; max-width:760px}
+.cal-cell{aspect-ratio:1; border:2px solid rgba(255,242,214,.5); display:flex;
+  flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  font-family:var(--head); font-size:15px; position:relative}
+.cal-cell.has{border-color:var(--bg); cursor:pointer; background:rgba(255,242,214,.08)}
+.cal-cell.has:hover{background:var(--red); border-color:var(--red)}
+.cal-cell .st{font-size:9px; letter-spacing:.12em; opacity:.7}
+.cal-cell.dn{background:var(--red); border-color:var(--red)}
+.cal-cell .chk{position:absolute; top:3px; right:5px; font-size:12px; color:var(--bg)}
+
+/* ---------- moves library ---------- */
+.moves{display:grid; grid-template-columns:repeat(2, 1fr); gap:18px}
+.m-card{background:var(--paper); border:2px solid var(--ink); padding:18px 20px;
+  display:flex; gap:16px; align-items:flex-start}
+.m-main{flex:1}
+.m-name{font-family:var(--head); font-size:16px; text-transform:uppercase; line-height:1.3;
+  overflow-wrap:break-word}
+.m-name .zh{display:block; font-family:var(--body); font-size:13px; text-transform:none; opacity:.8}
+.m-meta{font-size:13.5px; margin-top:6px; opacity:.85}
+.m-days{margin-top:8px; display:flex; gap:6px; flex-wrap:wrap}
+
+/* ---------- about / footer ---------- */
+.about-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:28px}
+.note-block{border-left:6px solid var(--red); padding:6px 0 6px 18px; margin:14px 0}
+.disclaimer{background:var(--ink); color:var(--bg); padding:20px 22px; font-size:15px}
+footer{background:var(--ink); color:var(--bg); padding:44px 0 30px; border-top:8px solid var(--red)}
+.foot-row{display:flex; gap:22px; flex-wrap:wrap; align-items:baseline; justify-content:space-between}
+
+/* ---------- modal ---------- */
+.overlay{position:fixed; inset:0; background:rgba(17,17,17,.72); z-index:200;
+  display:flex; align-items:center; justify-content:center; padding:20px;
+  opacity:0; visibility:hidden; transition:opacity 200ms ease-out, visibility 0s 200ms}
+.overlay.open{opacity:1; visibility:visible; transition:opacity 200ms ease-out}
+.overlay.closing{opacity:0}
+.modal{background:var(--bg); border:2px solid var(--ink); max-width:680px; width:100%;
+  max-height:88vh; overflow:auto; padding:24px 24px 28px; position:relative;
+  transform:translateY(14px); transition:transform 200ms var(--ease)}
+.overlay.open .modal{transform:translateY(0)}
+.modal-close{position:absolute; top:10px; right:12px; border:2px solid var(--ink);
+  width:40px; height:40px; font-family:var(--head); font-size:16px; background:var(--bg)}
+.modal-close:hover{background:var(--red); color:var(--bg); border-color:var(--red)}
+.modal video{width:100%; background:var(--ink); border:2px solid var(--ink); margin:14px 0}
+.modal .v-title{font-size:20px; margin-top:6px}
+.modal .m-note{margin-top:12px; font-size:14.5px}
+
+/* ---------- reveal ---------- */
+.rv{opacity:1}
+.js-anim .rv{opacity:0; transform:translateY(16px)}
+.js-anim .rv.seen{opacity:1; transform:none; transition:opacity 260ms ease-out, transform 260ms var(--ease)}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .wall{grid-template-columns:repeat(2, 1fr)}
+  .moves{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr}
+  .hero-collage{width:280px}
+}
+@media (max-width:640px){
+  .back-bar{height:46px}
+  .nav{top:46px}
+  .burger{display:block}
+  .nav-links{display:none; width:100%; flex-direction:column; padding:10px 0 14px}
+  .nav-links.open{display:flex}
+  .nav-in{flex-wrap:wrap}
+  .lang-sw{margin-left:0}
+  .hero{min-height:560px; padding:56px 0 30px}
+  .hero-collage{width:220px}
+  .wall{grid-template-columns:1fr 1fr; gap:12px}
+  .ex-scheme{font-size:22px; min-width:70px}
+  .day-card{padding:22px 16px}
+  .cal{gap:6px}
+  .f-label{min-width:100%}
+}
+@media (prefers-reduced-motion: reduce){
+  *{transition:none !important; animation:none !important}
+  html{scroll-behavior:auto}
+  .js-anim .rv{opacity:1; transform:none}
+}
+</style>
+</head>
+<body>
+
+<a class="back-bar" href="https://eziocy.github.io/zozh-openfolio-site/">
+  <span class="arr">←</span>
+  <span class="ru">Вернуться в главный зал</span>
+  <span class="zh">返回图书馆门厅</span>
+</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <div class="logo">ЗОЖ · Тренировки</div>
+    <button class="burger" id="burger" aria-expanded="false">Меню / 菜单</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#today"><span class="ru">Тренировки</span><span class="zh">训练</span></a>
+      <a href="#wall"><span class="ru">Видеотека</span><span class="zh">视频墙</span></a>
+      <a href="#challenge"><span class="ru">Челленджи</span><span class="zh">挑战</span></a>
+      <a href="#moves"><span class="ru">Движения</span><span class="zh">动作库</span></a>
+      <a href="#about"><span class="ru">О проекте</span><span class="zh">关于</span></a>
+    </nav>
+    <div class="lang-sw" role="group" aria-label="Language / 语言">
+      <button id="langRu" aria-pressed="true">RU</button>
+      <button id="langZh" aria-pressed="false">中文</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="hero">
+  <svg class="mark-cross" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+    <path d="M15 2v26M2 15h26" stroke="#FFF2D6" stroke-width="1.4"/>
+    <circle cx="15" cy="15" r="8" fill="none" stroke="#FF3B30" stroke-width="1.4"/>
+  </svg>
+  <div class="wrap">
+    <h1 class="hero-title">
+      <span class="ru">Включай<br>и <span class="accent">делай</span></span>
+      <span class="zh">打开就练<br><span class="accent">现在开始</span></span>
+    </h1>
+    <p class="hero-sub">
+      <span class="ru">Тренировки по дням, демонстрации движений и челлендж — всё из Telegram-канала тренера, собранное в одну полку.</span>
+      <span class="zh">按天训练、动作示范、挑战打卡——导师 Telegram 频道的训练视频，收进一座馆。</span>
+    </p>
+    <div class="hero-row">
+      <div class="hero-collage" aria-hidden="true">
+        <img src="media/posters/d1-a1-goblet-prised.jpg" alt="">
+        <img class="c2" src="media/posters/d4-s2-vypad-s-rotatsiey.jpg" alt="">
+        <img class="c3" src="media/posters/d2-v2-bird-dog-reach.jpg" alt="">
+      </div>
+      <div class="today-teaser">
+        <div class="head" style="font-size:12px;letter-spacing:.22em;opacity:.8">
+          <span class="ru">План на сегодня</span><span class="zh">今日计划</span>
+        </div>
+        <div class="big"><span class="ru">День 4</span><span class="zh">第 4 天</span></div>
+        <div style="font-size:14px;opacity:.85">
+          <span class="ru">8 движений · суперсеты · без инвентаря и с гантелями</span>
+          <span class="zh">8 个动作 · 超级组 · 哑铃与徒手结合</span>
+        </div>
+        <a class="btn" href="#today">
+          <span class="ru">Начать →</span><span class="zh">开始 →</span>
+        </a>
+      </div>
+    </div>
+    <div class="ribbon" aria-hidden="true">
+      <svg viewBox="0 0 1000 64" preserveAspectRatio="none">
+        <path d="M0,12 L38,7 L120,13 L260,6 L420,12 L580,7 L740,13 L880,6 L1000,11 L1000,54 L860,59 L700,52 L540,58 L380,52 L220,59 L80,53 L0,58 Z" fill="#FF3B30"/>
+        <text x="24" y="39">30 ЛЕТ — 70% ЗДОРОВЬЯ · 30岁 – 70%的健康</text>
+      </svg>
+    </div>
+    <p style="margin-top:10px;font-family:var(--head);font-size:11px;letter-spacing:.18em;opacity:.65">
+      <span class="ru">Листай вниз ↓</span><span class="zh">往下翻 ↓</span>
+    </p>
+  </div>
+  <div class="color-bar" aria-hidden="true">
+    <i style="background:#FF3B30"></i><i style="background:#FFF2D6"></i><i style="background:#111"></i>
+  </div>
+  <div class="riso-note" aria-hidden="true">RISO / 2026</div>
+</section>
+
+<!-- ============ TODAY / DAY PLAN ============ -->
+<section class="sec" id="today">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-kicker"><span class="ru">План дня</span><span class="zh">训练计划</span></div>
+        <h2 class="sec-title"><span class="ru">Тренировка <span class="accent">дня</span></span><span class="zh"><span class="accent">今日</span>训练</span></h2>
+      </div>
+      <p class="sec-desc">
+        <span class="ru">Упражнения под одной буквой — это суперсет: выполняются друг за другом без отдыха. Отмечай выполненные — прогресс сохранится в браузере.</span>
+        <span class="zh">同一字母下的动作组成超级组：一个接一个做，中间不休息。做完勾选打卡，进度存在浏览器里。</span>
+      </p>
+    </div>
+    <div class="day-tabs rv" role="tablist" id="dayTabs"></div>
+    <div class="day-card rv" id="dayCard"></div>
+    <p style="margin-top:14px;font-size:13.5px;opacity:.7">
+      <span class="ru">Источник планов: карточки тренировок из Telegram «Между памперсом и планкой». Демонстрационный контент.</span>
+      <span class="zh">计划来源：Telegram «Между памперсом и планкой» 训练计划卡。示例内容。</span>
+    </p>
+  </div>
+</section>
+
+<!-- ============ VIDEO WALL ============ -->
+<section class="sec" id="wall" style="background:var(--paper);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-kicker"><span class="ru">Видеотека</span><span class="zh">视频墙</span></div>
+        <h2 class="sec-title"><span class="ru">Все <span class="accent">видео</span></span><span class="zh">全部<span class="accent">视频</span></span></h2>
+      </div>
+      <p class="sec-desc">
+        <span class="ru">Демонстрации движений, фрагменты тренировок и разборы. Нажми на карточку — откроется плеер.</span>
+        <span class="zh">动作示范、训练片段、讲解。点卡片打开播放器。</span>
+      </p>
+    </div>
+    <div class="filters rv" id="filters"></div>
+    <div class="count-line rv" id="countLine"></div>
+    <div class="wall" id="wallGrid"></div>
+  </div>
+</section>
+
+<!-- ============ CHALLENGE ============ -->
+<section class="sec chal" id="challenge">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-kicker"><span class="ru">Челлендж</span><span class="zh">挑战</span></div>
+        <h2 class="sec-title"><span class="ru">21 день <span class="accent">до Нового Года</span></span><span class="zh">21 天<span class="accent">迎接新年</span></span></h2>
+      </div>
+      <p class="sec-desc">
+        <span class="ru">Каждый день — одна тренировка. Дни с планами отмечены: нажми, чтобы открыть план. Остальные дни появятся позже.</span>
+        <span class="zh">每天一练。有计划的日期可点开；其余日期稍后补充。</span>
+      </p>
+    </div>
+    <div class="progress rv"><i id="progBar"></i></div>
+    <div class="head rv" style="font-size:13px;letter-spacing:.16em" id="progText"></div>
+    <div class="cal rv" id="cal"></div>
+  </div>
+</section>
+
+<!-- ============ MOVES LIBRARY ============ -->
+<section class="sec" id="moves">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-kicker"><span class="ru">Справочник</span><span class="zh">动作库</span></div>
+        <h2 class="sec-title"><span class="ru">Библиотека <span class="accent">движений</span></span><span class="zh">动作<span class="accent">图书馆</span></span></h2>
+      </div>
+      <p class="sec-desc">
+        <span class="ru">Все движения из планов — с кодом блока, схемой повторов и видео. Блок А — разминка, В — основа, С — кор, D — финиш.</span>
+        <span class="zh">计划中的全部动作：块编码、组次、视频。А 块热身、В 块主训、С 块核心、D 块收尾。</span>
+      </p>
+    </div>
+    <div class="day-tabs rv" id="blockTabs" role="tablist"></div>
+    <div class="moves rv" id="moves"></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="sec" id="about" style="background:var(--paper);border-top:2px solid var(--ink)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div>
+        <div class="sec-kicker"><span class="ru">О проекте</span><span class="zh">关于</span></div>
+        <h2 class="sec-title"><span class="ru">Редакция <span class="accent">и правила</span></span><span class="zh">编辑部<span class="accent">与规则</span></span></h2>
+      </div>
+    </div>
+    <div class="about-grid rv">
+      <div>
+        <div class="note-block">
+          <b class="head" style="font-size:13px;letter-spacing:.14em"><span class="ru">Кто ведёт</span><span class="zh">内容来源</span></b>
+          <p><span class="ru">Видео и планы — из Telegram-канала «Между памперсом и планкой». Публикуются с разрешения автора.</span>
+          <span class="zh">视频与计划来自 Telegram 频道 «Между памперсом и планкой»，经作者授权发布。</span></p>
+        </div>
+        <div class="note-block">
+          <b class="head" style="font-size:13px;letter-spacing:.14em"><span class="ru">Как обновляется</span><span class="zh">更新节奏</span></b>
+          <p><span class="ru">Новые дни и видео добавляются по мере выхода на канале.</span>
+          <span class="zh">频道发布新的训练日与视频后，陆续上架。</span></p>
+        </div>
+        <div class="note-block">
+          <b class="head" style="font-size:13px;letter-spacing:.14em"><span class="ru">Нашли ошибку</span><span class="zh">纠错</span></b>
+          <p><span class="ru">Напишите нам — исправим название упражнения, схему или перевод.</span>
+          <span class="zh">发现动作名、组次或翻译有误，告诉我们即可修正。</span></p>
+        </div>
+      </div>
+      <div>
+        <div class="disclaimer">
+          <b class="head" style="display:block;font-size:13px;letter-spacing:.14em;margin-bottom:8px">
+            <span class="ru">Важно</span><span class="zh">重要提示</span>
+          </b>
+          <p><span class="ru">Информация носит справочный характер и не является медицинской рекомендацией. При травмах, беременности и хронических заболеваниях перед тренировками проконсультируйтесь с врачом. Прекратите занятие при боли.</span>
+          <span class="zh">本站内容仅供参考，不构成医疗建议。有伤病、孕期、慢性病者，请先咨询医生。训练中出现疼痛请立即停止。</span></p>
+          <p style="margin-top:10px;opacity:.85"><span class="ru">Демонстрационный контент: часть материалов отмечена как примерная.</span>
+          <span class="zh">示例内容：部分材料为示意，以正式发布为准。</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>
+      <div class="head" style="font-size:19px">ЗОЖ · Тренировочная видеотека / ЗОЖ 训练视频图书馆</div>
+      <div style="margin-top:8px;opacity:.85">30 лет – 70% здоровья · 30 岁 – 70% 的健康</div>
+      <div style="margin-top:6px;font-size:13px;opacity:.7">
+        <span class="ru">Источник видео: Telegram «Между памперсом и планкой»</span>
+        <span class="zh">视频来源：Telegram «Между памперсом и планкой»</span>
+      </div>
+    </div>
+    <div>
+      <a class="btn ghost" href="https://eziocy.github.io/zozh-openfolio-site/">
+        <span class="ru">Главный зал ←</span><span class="zh">返回主馆 ←</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" id="modal">
+    <button class="modal-close" id="mClose" aria-label="Закрыть / 关闭">✕</button>
+    <div class="sec-kicker" id="mKicker"></div>
+    <div class="v-title head" id="mTitle"></div>
+    <video id="mVideo" controls preload="none" playsinline></video>
+    <div class="badges" id="mBadges" style="margin-bottom:8px"></div>
+    <div class="m-note" id="mNote"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= DATA ================= */
+var V = function(id, ru, zh, dur, type, place, equip, note){ return {id:id, ru:ru, zh:zh, dur:dur, type:type, place:place, equip:equip, note:note || ""}; };
+var VIDEOS = [
+  V("d4-a1-perebros-ganteli","Переброс гантели в наклоне на 1 ноге","单腿俯身换手持铃","0:18","demo","home",["dumbbell"]),
+  V("d4-a2-bokovaya-planka-otryv","Боковая планка с отрывом таза","侧平板抬髋","0:13","demo","home",["mat"]),
+  V("d4-v1-rumynskaya-tyaga-1-noga","Румынская тяга на 1 ноге","单腿罗马尼亚硬拉","0:14","demo","home",["dumbbell"]),
+  V("d4-v2-marsh-s-gantelyu","Марш с гантелью","持铃行进","0:08","demo","home",["dumbbell"]),
+  V("d4-s1-yagodichnyy-most-1-noga","Ягодичный мост на 1 ноге","单腿臀桥","0:10","demo","home",[]),
+  V("d4-s2-vypad-s-rotatsiey","Выпад с ротацией","箭步蹲转体","0:13","demo","home",[]),
+  V("d4-d1-latralnyy-vypad","Латеральный выпад","侧向箭步蹲","0:07","demo","home",[]),
+  V("d4-d2-planka-s-razvorotom","Планка с разворотом на прямой руке","直臂平板转体","0:12","demo","home",[]),
+  V("challenge-21den-title","21 день до Нового Года — анонс","21 天迎接新年 · 挑战预告","0:17","overview","gym",[]),
+  V("d1-a1-goblet-prised","Гоблет присед","高脚杯深蹲","0:17","demo","gym",["dumbbell"]),
+  V("d1-a2-tyaga-v-naklone","Тяга гантелей в наклоне","俯身哑铃划船","0:08","demo","gym",["dumbbell"]),
+  V("d1-v2-zhim-lezha-na-polu","Жим гантелей лёжа на полу","地板哑铃卧推","0:14","demo","gym",["dumbbell","mat"]),
+  V("dead-bug-s-ganteley","Диагональный жук с гантелей","哑铃对角死虫式","0:15","demo","gym",["dumbbell","mat"]),
+  V("d1-d-prohodka-medvedya","Проходка медведя","熊爬行走","0:17","demo","gym",[]),
+  V("d2-a-dyhanie-v-rebra","Дыхание в рёбра","肋间呼吸","0:51","demo","gym",["mat"]),
+  V("d2-v2-bird-dog-reach","Птица-собака с вытягиванием","鸟狗式穿手","0:58","demo","gym",["mat"]),
+  V("d2-s1-bokovaya-planka","Боковая планка с опорным тазом","侧平板支撑（骨盆支撑）","0:39","demo","gym",["mat"]),
+  V("most-yagodichnyy-osnova","Ягодичный мост — основа","臀桥基础","0:49","demo","gym",["mat"]),
+  V("quadruped-start","Исходное положение в упоре на коленях","四足支撑起始位","0:28","demo","gym",["mat"]),
+  V("d2-s2-mertvyy-zhuk-noga","Мёртвый жук с отрывом ноги","死虫式单腿伸展","1:01","demo","gym",["mat"]),
+  V("coach-intro","Разбор тренировки от тренера","教练训练讲解","1:43","overview","gym",[]),
+  V("gym-step-s-gantel","Шаг на степ с гантелью","登阶持铃","0:11","demo","gym",["step","dumbbell"]),
+  V("outdoor-dead-bug-band","Мёртвый жук с резинкой","弹力带死虫式","0:32","demo","street",["band","mat"]),
+  V("outdoor-bokovaya-planka","Боковая планка","侧平板支撑","0:24","demo","street",["mat"]),
+  V("outdoor-bird-dog","Птица-собака","鸟狗式","0:20","demo","street",["band","mat"]),
+  V("outdoor-most-1-noga","Ягодичный мост на 1 ноге · улица","单腿臀桥 · 户外","0:18","demo","street",["mat"]),
+  V("outdoor-zhim-stoya","Жим гантелей стоя","站姿哑铃推举","0:16","demo","street",["dumbbell"]),
+  V("outdoor-vypad","Выпад","箭步蹲","0:17","demo","street",["dumbbell"])
+];
+var DAYS = [
+  {
+    id:"d1", no:1, title_ru:"Полное тело · с гантелями", title_zh:"全身 · 哑铃",
+    meta_ru:"Дом / зал · гантели · коврик", meta_zh:"家 / 健身房 · 哑铃 · 垫子",
+    ex:[
+      {code:"А1", ru:"Гоблет присед", zh:"高脚杯深蹲", scheme:"10×3", eq:"dumbbell", vids:["d1-a1-goblet-prised"]},
+      {code:"А2", ru:"Тяга гантелей в наклоне", zh:"俯身哑铃划船", scheme:"10×3", eq:"dumbbell", vids:["d1-a2-tyaga-v-naklone"]},
+      {code:"В1", ru:"Румынская тяга на 1 ноге", zh:"单腿罗马尼亚硬拉", scheme:"10×3", eq:"dumbbell", vids:["d4-v1-rumynskaya-tyaga-1-noga"]},
+      {code:"В2", ru:"Жим гантелей лёжа на полу", zh:"地板哑铃卧推", scheme:"10×3", eq:"dumbbell", vids:["d1-v2-zhim-lezha-na-polu"]},
+      {code:"С1", ru:"Выпады назад", zh:"后撤箭步蹲", scheme:"10/10×3", eq:"dumbbell", vids:["outdoor-vypad"], approx:true},
+      {code:"С2", ru:"Диагональный жук", zh:"对角死虫式", scheme:"10/10×3", eq:"mat", vids:["dead-bug-s-ganteley"]},
+      {code:"D", ru:"Проходка медведя", zh:"熊爬行走", scheme:"30\"×3", eq:"", vids:["d1-d-prohodka-medvedya"]}
+    ]
+  },
+  {
+    id:"d2", no:2, title_ru:"Кор и дыхание", title_zh:"核心与呼吸",
+    meta_ru:"14 декабря · коврик", meta_zh:"12 月 14 日 · 垫子",
+    ex:[
+      {code:"А", ru:"Дыхание в рёбра", zh:"肋间呼吸", scheme:"10 шагов", eq:"mat", vids:["d2-a-dyhanie-v-rebra"]},
+      {code:"В1", ru:"Марш в высоком мосту", zh:"高位臀桥行进", scheme:"20×2", eq:"mat", vids:["most-yagodichnyy-osnova"], approx:true},
+      {code:"В2", ru:"Птица-собака", zh:"鸟狗式", scheme:"10×2", eq:"mat", vids:["d2-v2-bird-dog-reach","outdoor-bird-dog"]},
+      {code:"С1", ru:"Боковая планка с опорным тазом", zh:"侧平板支撑（骨盆支撑）", scheme:"10/10×2", eq:"mat", vids:["d2-s1-bokovaya-planka","outdoor-bokovaya-planka"]},
+      {code:"С2", ru:"Мёртвый жук", zh:"死虫式", scheme:"20×2", eq:"mat", vids:["d2-s2-mertvyy-zhuk-noga","outdoor-dead-bug-band"]},
+      {code:"С3", ru:"Движение с отрывом колена от пола", zh:"离地抬膝动作", scheme:"10×2", eq:"mat", vids:[], draft:true}
+    ]
+  },
+  {
+    id:"d4", no:4, title_ru:"Ноги, ягодицы и баланс", title_zh:"臀腿与平衡",
+    meta_ru:"Дом · гантель · стул · коврик", meta_zh:"家 · 哑铃 · 椅子 · 垫子",
+    ex:[
+      {code:"А1", ru:"Переброс гантели в наклоне на 1 ноге", zh:"单腿俯身换手持铃", scheme:"10/10×2", eq:"dumbbell", vids:["d4-a1-perebros-ganteli"]},
+      {code:"А2", ru:"Боковая планка с отрывом таза", zh:"侧平板抬髋", scheme:"10/10×2", eq:"mat", vids:["d4-a2-bokovaya-planka-otryv"]},
+      {code:"В1", ru:"Румынская тяга на 1 ноге", zh:"单腿罗马尼亚硬拉", scheme:"10/10×3", eq:"dumbbell", vids:["d4-v1-rumynskaya-tyaga-1-noga"]},
+      {code:"В2", ru:"Марш с гантелью", zh:"持铃行进", scheme:"20/20×3", eq:"dumbbell", vids:["d4-v2-marsh-s-gantelyu"]},
+      {code:"С1", ru:"Ягодичный мост на 1 ноге", zh:"单腿臀桥", scheme:"12/12×3", eq:"", vids:["d4-s1-yagodichnyy-most-1-noga","outdoor-most-1-noga"]},
+      {code:"С2", ru:"Выпад с ротацией", zh:"箭步蹲转体", scheme:"10/10×3", eq:"", vids:["d4-s2-vypad-s-rotatsiey"]},
+      {code:"D1", ru:"Латеральный выпад", zh:"侧向箭步蹲", scheme:"10/10×3", eq:"", vids:["d4-d1-latralnyy-vypad"]},
+      {code:"D2", ru:"Планка с разворотом на прямой руке", zh:"直臂平板转体", scheme:"20×3", eq:"mat", vids:["d4-d2-planka-s-razvorotom"]}
+    ]
+  }
+];
+var EQ_RU = {dumbbell:"гантели", mat:"коврик", band:"резинка", step:"степ"};
+var EQ_ZH = {dumbbell:"哑铃", mat:"垫子", band:"弹力带", step:"台阶"};
+var TYPE_RU = {demo:"демонстрация", train:"тренировка", overview:"разбор"};
+var TYPE_ZH = {demo:"动作示范", train:"训练", overview:"讲解"};
+var PLACE_RU = {home:"дом", gym:"зал", street:"улица"};
+var PLACE_ZH = {home:"家", gym:"健身房", street:"户外"};
+
+/* ================= STATE ================= */
+var lang = "ru";
+try{ var saved = localStorage.getItem("zozh-trener-lang"); if(saved === "zh" || saved === "ru") lang = saved; }catch(e){}
+var progress = {};
+try{ progress = JSON.parse(localStorage.getItem("zozh-trener-progress") || "{}") || {}; }catch(e){ progress = {}; }
+var currentDay = "d4";
+var filters = {type:"all", place:"all", equip:"all"};
+var blockFilter = "all";
+var $ = function(s){ return document.querySelector(s); };
+var byId = function(id){ for(var i=0;i<VIDEOS.length;i++){ if(VIDEOS[i].id === id) return VIDEOS[i]; } return null; };
+var dayById = function(id){ for(var i=0;i<DAYS.length;i++){ if(DAYS[i].id === id) return DAYS[i]; } return null; };
+
+function saveProgress(){ try{ localStorage.setItem("zozh-trener-progress", JSON.stringify(progress)); }catch(e){} }
+function isChecked(dayId, code){ return !!(progress[dayId] && progress[dayId][code]); }
+function dayDone(day){
+  var d = progress[day.id] || {};
+  for(var i=0;i<day.ex.length;i++){ if(!d[day.ex[i].code]) return false; }
+  return true;
+}
+
+/* ================= LANG ================= */
+function applyLang(){
+  document.documentElement.setAttribute("data-lang", lang);
+  document.documentElement.setAttribute("lang", lang === "zh" ? "zh" : "ru");
+  $("#langRu").setAttribute("aria-pressed", lang === "ru" ? "true" : "false");
+  $("#langZh").setAttribute("aria-pressed", lang === "zh" ? "true" : "false");
+}
+$("#langRu").addEventListener("click", function(){ lang = "ru"; try{ localStorage.setItem("zozh-trener-lang","ru"); }catch(e){} applyLang(); renderAll(); });
+$("#langZh").addEventListener("click", function(){ lang = "zh"; try{ localStorage.setItem("zozh-trener-lang","zh"); }catch(e){} applyLang(); renderAll(); });
+
+/* ================= BURGER ================= */
+$("#burger").addEventListener("click", function(){
+  var open = $("#navLinks").classList.toggle("open");
+  this.setAttribute("aria-expanded", open ? "true" : "false");
+});
+
+/* ================= DAY CARD ================= */
+function plaqueClass(code){
+  var c = code.charAt(0);
+  return c === "А" || c === "A" ? "p-a" : c === "В" || c === "B" ? "p-v" : c === "С" || c === "C" ? "p-s" : "p-d";
+}
+function renderDayTabs(){
+  var host = $("#dayTabs"); host.innerHTML = "";
+  DAYS.forEach(function(day){
+    var b = document.createElement("button");
+    b.className = "day-tab"; b.setAttribute("role","tab");
+    b.setAttribute("aria-selected", day.id === currentDay ? "true" : "false");
+    b.innerHTML = '<span class="ru">День ' + day.no + '</span><span class="zh">第 ' + day.no + ' 天</span>';
+    b.addEventListener("click", function(){ currentDay = day.id; renderDayTabs(); renderDayCard(); });
+    host.appendChild(b);
+  });
+}
+function renderDayCard(){
+  var day = dayById(currentDay);
+  var host = $("#dayCard");
+  var rows = day.ex.map(function(ex){
+    var vidBtns = ex.vids.map(function(vidId){
+      var v = byId(vidId); if(!v) return "";
+      return '<button class="vid-btn" data-vid="' + vidId + '"><span class="tri"></span><span class="ru">Видео</span><span class="zh">视频</span>' +
+             (ex.approx ? ' <span class="badge red">≈</span>' : '') + '</button>';
+    }).join("");
+    var eqBadges = ex.eq ? '<span class="badge">' + (lang === "zh" ? EQ_ZH[ex.eq] : EQ_RU[ex.eq]) + '</span>' : "";
+    var draftBadge = ex.draft ? '<span class="badge red"><span class="ru">название уточняется</span><span class="zh">名称待核</span></span>' : "";
+    return '<div class="ex-row">' +
+      '<div class="plaque ' + plaqueClass(ex.code) + '">' + ex.code + '</div>' +
+      '<div class="ex-name"><span class="ru">' + ex.ru + '</span><span class="zh">' + ex.zh + '</span></div>' +
+      '<div class="badges">' + eqBadges + draftBadge + '</div>' +
+      '<div class="ex-scheme num">' + ex.scheme + '</div>' +
+      vidBtns +
+      '<button class="check" role="checkbox" data-code="' + ex.code + '" aria-checked="' +
+        (isChecked(day.id, ex.code) ? "true" : "false") + '" aria-label="' + ex.ru + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="tick" d="M4 13 l5 5 L20 6"/></svg></button>' +
+    '</div>';
+  }).join("");
+  var wasSeen = host.classList.contains("seen");
+  host.className = "day-card rv" + (dayDone(day) ? " done" : "") + (wasSeen ? " seen" : "");
+  host.innerHTML =
+    '<div class="stamp"><span class="ru">Выполнено</span><span class="zh">完成</span></div>' +
+    '<div class="day-top"><div class="day-no num">' + day.no + '</div>' +
+    '<div><div class="day-name"><span class="ru">День ' + day.no + ' · ' + day.title_ru + '</span><span class="zh">第 ' + day.no + ' 天 · ' + day.title_zh + '</span></div>' +
+    '<div class="day-meta"><span class="ru">' + day.meta_ru + '</span><span class="zh">' + day.meta_zh + '</span></div></div></div>' +
+    '<div class="rule-note"><b><span class="ru">Суперсет</span><span class="zh">超级组</span></b>' +
+    '<span class="ru">Упражнения под одной буквой выполняются друг за другом без отдыха.</span>' +
+    '<span class="zh">同一字母下的动作一个接一个完成，中间不休息。</span></div>' +
+    rows;
+  host.querySelectorAll(".check").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var code = btn.getAttribute("data-code");
+      if(!progress[day.id]) progress[day.id] = {};
+      progress[day.id][code] = !progress[day.id][code];
+      btn.setAttribute("aria-checked", progress[day.id][code] ? "true" : "false");
+      host.classList.toggle("done", dayDone(day));
+      saveProgress(); renderChallenge();
+    });
+  });
+  host.querySelectorAll(".vid-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){ openModal(btn.getAttribute("data-vid"), btn); });
+  });
+}
+
+/* ================= VIDEO WALL ================= */
+function renderFilters(){
+  var groups = [
+    {key:"type", label_ru:"Тип", label_zh:"类型", opts:[["all","Всё","全部"],["demo","Демонстрации","动作示范"],["overview","Разбор","讲解"]]},
+    {key:"place", label_ru:"Где", label_zh:"场地", opts:[["all","Всё","全部"],["gym","Зал","健身房"],["home","Дом","家"],["street","Улица","户外"]]},
+    {key:"equip", label_ru:"Инвентарь", label_zh:"器材", opts:[["all","Всё","全部"],["dumbbell","Гантели","哑铃"],["mat","Коврик","垫子"],["band","Резинка","弹力带"],["step","Степ","台阶"]]}
+  ];
+  var host = $("#filters"); host.innerHTML = "";
+  groups.forEach(function(g){
+    var row = document.createElement("div"); row.className = "f-row";
+    row.innerHTML = '<span class="f-label"><span class="ru">' + g.label_ru + '</span><span class="zh">' + g.label_zh + '</span></span>';
+    g.opts.forEach(function(o){
+      var b = document.createElement("button");
+      b.className = "chip";
+      b.setAttribute("aria-pressed", filters[g.key] === o[0] ? "true" : "false");
+      b.innerHTML = '<span class="ru">' + o[1] + '</span><span class="zh">' + o[2] + '</span>';
+      b.addEventListener("click", function(){ filters[g.key] = o[0]; renderFilters(); renderWall(); });
+      row.appendChild(b);
+    });
+    host.appendChild(row);
+  });
+}
+function filteredVideos(){
+  return VIDEOS.filter(function(v){
+    if(filters.type !== "all" && v.type !== filters.type) return false;
+    if(filters.place !== "all" && v.place !== filters.place) return false;
+    if(filters.equip !== "all" && v.equip.indexOf(filters.equip) < 0) return false;
+    return true;
+  });
+}
+function renderWall(){
+  var list = filteredVideos();
+  var cl = $("#countLine");
+  cl.innerHTML = '<span><span class="ru">Найдено: ' + list.length + '</span><span class="zh">找到：' + list.length + ' 条</span></span>';
+  if(filters.type !== "all" || filters.place !== "all" || filters.equip !== "all"){
+    var clear = document.createElement("button");
+    clear.innerHTML = '<span class="ru">Сбросить фильтры ✕</span><span class="zh">清除筛选 ✕</span>';
+    clear.addEventListener("click", function(){
+      filters = {type:"all", place:"all", equip:"all"}; renderFilters(); renderWall();
+    });
+    cl.appendChild(clear);
+  }
+  var host = $("#wallGrid");
+  if(!list.length){
+    host.innerHTML = '<div class="empty"><span class="ru">Ничего не нашлось. Попробуй другие фильтры.</span><span class="zh">没找到，换个筛选试试。</span></div>';
+    return;
+  }
+  host.innerHTML = list.map(function(v){
+    return '<button class="v-card" data-vid="' + v.id + '">' +
+      '<div class="v-thumb"><img src="media/posters/' + v.id + '.jpg" alt="" loading="lazy">' +
+      '<div class="v-play"><span class="tri"></span></div><div class="v-dur num">' + v.dur + '</div></div>' +
+      '<div class="v-info"><div class="v-title"><span class="ru">' + v.ru + '</span><span class="zh">' + v.zh + '</span></div>' +
+      '<div class="badges" style="margin-top:9px">' +
+      '<span class="badge">' + (lang === "zh" ? TYPE_ZH[v.type] : TYPE_RU[v.type]) + '</span>' +
+      '<span class="badge">' + (lang === "zh" ? PLACE_ZH[v.place] : PLACE_RU[v.place]) + '</span>' +
+      v.equip.map(function(e){ return '<span class="badge red">' + (lang === "zh" ? EQ_ZH[e] : EQ_RU[e]) + '</span>'; }).join("") +
+      '</div></div></button>';
+  }).join("");
+  host.querySelectorAll(".v-card").forEach(function(card){
+    card.addEventListener("click", function(){ openModal(card.getAttribute("data-vid"), card); });
+  });
+}
+
+/* ================= CHALLENGE ================= */
+function renderChallenge(){
+  var doneCount = 0;
+  DAYS.forEach(function(d){ if(dayDone(d)) doneCount++; });
+  var bar = $("#progBar"); if(bar) bar.style.width = (doneCount / 21 * 100) + "%";
+  var pt = $("#progText");
+  if(pt) pt.innerHTML = '<span class="ru">Пройдено дней: ' + doneCount + ' / 21</span><span class="zh">已完成天数：' + doneCount + ' / 21</span>';
+  var host = $("#cal"); if(!host) return;
+  var cells = [];
+  for(var i = 1; i <= 21; i++){
+    var day = null;
+    DAYS.forEach(function(d){ if(d.no === i) day = d; });
+    if(day){
+      var dn = dayDone(day);
+      cells.push('<button class="cal-cell has' + (dn ? ' dn' : '') + '" data-day="' + day.id + '">' +
+        (dn ? '<span class="chk">✓</span>' : '') + i +
+        '<span class="st"><span class="ru">план</span><span class="zh">有计划</span></span></button>');
+    } else {
+      cells.push('<div class="cal-cell">' + i + '<span class="st"><span class="ru">скоро</span><span class="zh">待补</span></span></div>');
+    }
+  }
+  host.innerHTML = cells.join("");
+  host.querySelectorAll(".cal-cell.has").forEach(function(c){
+    c.addEventListener("click", function(){
+      currentDay = c.getAttribute("data-day");
+      renderDayTabs(); renderDayCard();
+      document.getElementById("today").scrollIntoView({behavior:"smooth"});
+    });
+  });
+}
+
+/* ================= MOVES ================= */
+function renderBlockTabs(){
+  var host = $("#blockTabs"); if(!host) return;
+  var blocks = [["all","Все блоки","全部块"],["А","Блок А","А 块"],["В","Блок В","В 块"],["С","Блок С","С 块"],["D","Блок D","D 块"]];
+  host.innerHTML = "";
+  blocks.forEach(function(b){
+    var btn = document.createElement("button");
+    btn.className = "day-tab"; btn.setAttribute("role","tab");
+    btn.setAttribute("aria-selected", blockFilter === b[0] ? "true" : "false");
+    btn.innerHTML = '<span class="ru">' + b[1] + '</span><span class="zh">' + b[2] + '</span>';
+    btn.addEventListener("click", function(){ blockFilter = b[0]; renderBlockTabs(); renderMoves(); });
+    host.appendChild(btn);
+  });
+}
+function renderMoves(){
+  var host = $("#moves"); if(!host) return;
+  var items = [];
+  DAYS.forEach(function(day){
+    day.ex.forEach(function(ex){
+      if(blockFilter !== "all" && ex.code.charAt(0) !== blockFilter) return;
+      items.push({ex:ex, day:day});
+    });
+  });
+  host.innerHTML = items.map(function(it){
+    var ex = it.ex, day = it.day;
+    var eq = ex.eq ? '<span class="badge">' + (lang === "zh" ? EQ_ZH[ex.eq] : EQ_RU[ex.eq]) + '</span>' : "";
+    var mainVid = ex.vids.length ? '<button class="vid-btn" data-vid="' + ex.vids[0] + '"><span class="tri"></span><span class="ru">Видео</span><span class="zh">视频</span></button>' :
+      '<span class="badge red"><span class="ru">видео готовится</span><span class="zh">视频待补</span></span>';
+    return '<div class="m-card"><div class="plaque ' + plaqueClass(ex.code) + '">' + ex.code + '</div>' +
+      '<div class="m-main"><div class="m-name"><span class="ru">' + ex.ru + '</span><span class="zh">' + ex.zh + '</span></div>' +
+      '<div class="m-meta num">' + ex.scheme + '</div>' +
+      '<div class="m-days">' + eq +
+      '<button class="badge" data-day="' + day.id + '"><span class="ru">День ' + day.no + '</span><span class="zh">第 ' + day.no + ' 天</span></button>' +
+      mainVid + '</div></div></div>';
+  }).join("");
+  host.querySelectorAll(".vid-btn").forEach(function(b){
+    b.addEventListener("click", function(){ openModal(b.getAttribute("data-vid"), b); });
+  });
+  host.querySelectorAll("[data-day]").forEach(function(b){
+    b.addEventListener("click", function(){
+      currentDay = b.getAttribute("data-day");
+      renderDayTabs(); renderDayCard();
+      document.getElementById("today").scrollIntoView({behavior:"smooth"});
+    });
+  });
+}
+
+/* ================= MODAL ================= */
+var lastFocus = null, closeTimer = null;
+function openModal(vidId, opener){
+  var v = byId(vidId); if(!v) return;
+  lastFocus = opener || document.activeElement;
+  clearTimeout(closeTimer);
+  var ov = $("#overlay");
+  $("#mKicker").innerHTML = '<span class="ru">' + TYPE_RU[v.type] + ' · ' + PLACE_RU[v.place] + '</span><span class="zh">' + TYPE_ZH[v.type] + ' · ' + PLACE_ZH[v.place] + '</span>';
+  $("#mTitle").innerHTML = '<span class="ru">' + v.ru + '</span><span class="zh">' + v.zh + '</span>';
+  $("#mBadges").innerHTML = '<span class="badge">' + v.dur + '</span>' +
+    v.equip.map(function(e){ return '<span class="badge red">' + (lang === "zh" ? EQ_ZH[e] : EQ_RU[e]) + '</span>'; }).join("");
+  $("#mNote").innerHTML = v.note ? v.note :
+    '<span class="ru">Видео из Telegram «Между памперсом и планкой». Демонстрационный контент.</span>' +
+    '<span class="zh">视频来自 Telegram «Между памперсом и планкой»。示例内容。</span>';
+  var vid = $("#mVideo");
+  vid.setAttribute("poster", "media/posters/" + v.id + ".jpg");
+  vid.setAttribute("src", "media/" + v.id + ".mp4");
+  ov.classList.remove("closing");
+  ov.classList.add("open");
+  ov.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  $("#mClose").focus();
+}
+function closeModal(){
+  var ov = $("#overlay");
+  ov.classList.add("closing");
+  closeTimer = setTimeout(function(){
+    ov.classList.remove("open", "closing");
+    ov.setAttribute("aria-hidden", "true");
+    var vid = $("#mVideo");
+    vid.pause(); vid.removeAttribute("src"); vid.load();
+    document.body.style.overflow = "";
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }, 200);
+}
+$("#mClose").addEventListener("click", closeModal);
+$("#overlay").addEventListener("click", function(e){ if(e.target === this) closeModal(); });
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && $("#overlay").classList.contains("open")) closeModal();
+  if(e.key === "Tab" && $("#overlay").classList.contains("open")){
+    var f = $("#modal").querySelectorAll("button, video, [href]");
+    if(!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  }
+});
+
+/* ================= REVEAL (robust) ================= */
+function setupReveal(){
+  if(!("IntersectionObserver" in window) || window.innerHeight <= 0) return;
+  document.body.classList.add("js-anim");
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add("seen"); io.unobserve(en.target); }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+}
+
+/* ================= HERO HEIGHT (vh fallback) ================= */
+function heroHeight(){
+  var hero = document.querySelector(".hero");
+  if(!hero) return;
+  if(window.innerHeight > 0){
+    hero.style.minHeight = Math.round(window.innerHeight * 0.85) + "px";
+  }
+}
+
+/* ================= RENDER ALL ================= */
+function renderAll(){
+  renderDayTabs(); renderDayCard(); renderFilters(); renderWall();
+  renderChallenge(); renderBlockTabs(); renderMoves();
+}
+applyLang();
+renderAll();
+setupReveal();
+heroHeight();
+window.addEventListener("resize", heroHeight);
+</script>
+</body>
+</html>
